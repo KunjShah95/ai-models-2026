@@ -203,6 +203,53 @@ kbd{font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid
 #loading .lb i{transition:width .5s var(--ease-out)}
 #loading.done{opacity:0;pointer-events:none;transition:opacity .6s}
 
+/* ---- film: a directed tour with type laid over the live scene ---- */
+#filmLayer{position:absolute;inset:0;z-index:30;pointer-events:none;display:none;overflow:hidden;--fg:var(--ink)}
+.filming #filmLayer{display:block}
+.filming .top,.filming #strip,.filming #filters,.filming #panel,.filming #list,.filming #hint,.filming #tip{opacity:0!important;pointer-events:none!important;transition:opacity .5s var(--ease-out)}
+.filming #gl{pointer-events:none}
+.fl-vig{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,color-mix(in srgb,var(--bg) 70%,transparent) 100%)}
+.fl-shade{position:absolute;left:0;right:0;bottom:0;height:58%;background:linear-gradient(to top,color-mix(in srgb,var(--bg) 94%,transparent) 0%,color-mix(in srgb,var(--bg) 70%,transparent) 45%,transparent)}
+.fl-dim{position:absolute;inset:0;background:var(--bg);opacity:0}
+.fl-top{position:absolute;inset:0;background:radial-gradient(60% 45% at 0% 0%,color-mix(in srgb,var(--bg) 85%,transparent),transparent 70%)}
+.fl-bar{position:absolute;left:0;right:0;height:0;background:#000}
+.fl-bar.t{top:0}.fl-bar.b{bottom:0}
+.fl-fade{position:absolute;inset:0;background:#000;opacity:1}
+.fl-end{position:absolute;inset:0;background:var(--bg);opacity:0}
+.fl-prog{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--fg);opacity:.5}
+.fl-exit{position:absolute;top:18px;right:18px;pointer-events:auto;border:1px solid color-mix(in srgb,var(--fg) 25%,transparent);background:color-mix(in srgb,var(--bg) 55%,transparent);color:var(--fg);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:999px;height:34px;padding:0 14px;font-weight:600;font-size:13px;display:flex;align-items:center;gap:8px}
+.rec .fl-exit,.rec .fl-prog{display:none}
+.fc{position:absolute;color:var(--fg);opacity:0;will-change:transform,opacity,filter}
+.fc .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em}
+.fc .w>span{display:inline-block;will-change:transform}
+.fc .k{font-size:clamp(11px,1vw,15px);font-weight:700;letter-spacing:.18em;text-transform:uppercase;display:flex;align-items:center;gap:12px;opacity:.85}
+.fc .k::before{content:"";width:28px;height:4px;border-radius:2px;background:var(--c,var(--accent))}
+.fc .h{font-weight:800;letter-spacing:-.035em;line-height:1.02;margin:.25em 0 0}
+.fc .s{font-weight:500;opacity:.78;margin-top:.7em;line-height:1.35}
+.fc.title{left:0;right:0;top:50%;text-align:center;transform:translateY(-50%)}
+.fc.title .h{font-size:clamp(64px,13vw,220px);letter-spacing:-.06em}
+.fc.title .s{font-size:clamp(16px,1.9vw,30px)}
+.fc.title .k{justify-content:center}
+.fc.lower{left:6vw;bottom:15vh;max-width:min(820px,82vw)}
+.fc.lower.r{left:auto;right:6vw;text-align:right}
+.fc.lower.r .k{justify-content:flex-end}
+.fc.lower .h{font-size:clamp(30px,4.2vw,72px)}
+.fc.lower .s{font-size:clamp(14px,1.45vw,24px)}
+.fc.chapter{left:6vw;top:11vh}
+.fc.chapter .h{font-size:clamp(26px,3vw,52px)}
+.fc.chapter .n{font-size:clamp(13px,1.1vw,18px);font-weight:600;opacity:.7;margin-top:.35em;font-variant-numeric:tabular-nums}
+.fc.stat{left:0;right:0;top:50%;transform:translateY(-50%);text-align:center}
+.fc.stat .row{display:flex;justify-content:center;gap:clamp(28px,6vw,110px);margin-top:.5em}
+.fc.stat .num{font-size:clamp(56px,9vw,160px);font-weight:800;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+.fc.stat .k,.fc.end .k{justify-content:center}
+.fc.stat .lab{font-size:clamp(12px,1.1vw,18px);font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.7;margin-top:.5em}
+.fc.end{left:0;right:0;top:50%;transform:translateY(-50%);text-align:center}
+.fc.end .h{font-size:clamp(40px,6.4vw,112px)}
+.fc.end .s{font-size:clamp(15px,1.6vw,26px)}
+.fc.end .u{display:inline-block;margin-top:1.6em;font-weight:700;font-size:clamp(14px,1.3vw,22px);padding:.6em 1.1em;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--fg) 30%,transparent)}
+.fl-mark{display:block;margin:0 auto 1.4em;width:clamp(40px,4vw,64px);height:auto}
+@media (max-width:820px){ .fc.lower{left:6vw;right:6vw;bottom:16vh} .fc.chapter{top:9vh} }
+
 @media (max-width:820px){
   :root{--top:104px;--strip:68px}
   .top{flex-wrap:wrap;height:var(--top);padding:10px 12px;gap:8px 8px;align-content:center}
@@ -237,9 +284,11 @@ kbd{font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
 </style>
+<!--__JSONLD__-->
 </head>
 <body>
 <div id="app">
+  <!--__SEO__-->
   <header class="top">
     <div class="brand">
       <svg class="mark" viewBox="0 0 30 30" aria-hidden="true"><path d="M3 22 L11 14 H19 L27 6" fill="none" stroke="#e6261f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 8 H12 L20 16 H27" fill="none" stroke="#0a5cff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15" cy="14" r="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="2.2"/></svg>
@@ -256,6 +305,7 @@ kbd{font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid
     </div>
     <button class="tbtn" id="listBtn" aria-pressed="false" aria-controls="list"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="lbl">List</span></button>
     <button class="tbtn" id="filtersBtn" aria-pressed="false" aria-controls="filters"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M4.5 8h7M7 12h2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="lbl">Filters</span><span class="n" id="fcount"></span></button>
+    <button class="tbtn wide" id="filmBtn" aria-label="Watch the film: the year in one minute"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6.5 6v4l3.5-2z" fill="currentColor"/></svg><span class="lbl">Film</span></button>
     <button class="tbtn icon" id="themeBtn" aria-label="Switch to dark theme"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" id="themeIcon"></svg></button>
   </header>
 
@@ -274,7 +324,7 @@ kbd{font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid
     <button class="reset" id="reset">Clear all filters</button>
     <div class="keys" aria-hidden="true"><span><kbd>/</kbd> search</span><span><kbd>&larr;</kbd> <kbd>&rarr;</kbd> step</span><span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> views</span><span><kbd>Space</kbd> play</span></div>
     <div class="legend">
-      <b>Reading the map.</b> Each lab is one line. Each stop is a release, placed on its date. Bigger stops are flagships. The stop's shape shows what the model mainly makes, A second dark ring means open source, and a second grey ring means open weights under a licence with limits.
+      <p style="margin:0 0 10px"><a href="/models/">Every release as a page</a> &middot; <a href="/data/models.csv">Data</a> &middot; <a href="/film/">Film</a></p><b>Reading the map.</b> Each lab is one line. Each stop is a release, placed on its date. Bigger stops are flagships. The stop's shape shows what the model mainly makes, A second dark ring means open source, and a second grey ring means open weights under a licence with limits.
     </div>
   </aside>
 
@@ -297,6 +347,7 @@ kbd{font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid
   <div id="list" hidden aria-label="All releases as a list"></div>
 
   <div id="tip" aria-hidden="true"></div>
+  <div id="filmLayer" aria-live="polite"><div class="fl-vig"></div><div class="fl-shade"></div><div class="fl-top"></div><div class="fl-dim"></div><div class="fl-end"></div><div id="filmCues"></div><div class="fl-bar t"></div><div class="fl-bar b"></div><div class="fl-fade"></div><div class="fl-prog"></div><button class="fl-exit" id="filmExit">Exit film <kbd>Esc</kbd></button></div>
   <div id="hint" class="gone">Scroll or drag to move through the year. Tap a stop to open it.</div>
 
   <footer id="strip">
@@ -632,6 +683,7 @@ addEventListener('hashchange', ()=>readHash(true));
 
 /* ---- keyboard ---- */
 addEventListener('keydown', e=>{
+  if (document.body.classList.contains('filming')){ if (e.key==='Escape' && scene3d) scene3d.stopFilm(); return; }
   if (e.target.tagName==='INPUT') { if (e.key==='Escape') e.target.blur(); return; }
   if (e.key==='ArrowRight'){ e.preventDefault(); stopPlay(); step(1); }
   else if (e.key==='ArrowLeft'){ e.preventDefault(); stopPlay(); step(-1); }
@@ -642,6 +694,8 @@ addEventListener('keydown', e=>{
 });
 
 if (location.hash.length > 1) readHash(false);
+$('filmBtn').onclick = ()=>{ if (scene3d) scene3d.startFilm(); };
+$('filmExit').onclick = ()=>{ if (scene3d) scene3d.stopFilm(); };
 
 /* ---- load three ---- */
 function loadMsg(t,p){ $('loadMsg').textContent=t; $('loadBar').style.width=p+'%'; }
@@ -1000,7 +1054,8 @@ function init3D(){
     onSelChange(){ stations.forEach(st=>{ st.selT = st.m===state.sel ? 1 : 0; }); },
     onFilter(){ computeVis(); },
     onView(){ freeMap = null; morphTo(state.view==='ring'?1:0); if (state.view==='ride') userRide = rideDefaults(); showHint(); },
-    wake(){ wake(); }
+    wake(){ wake(); },
+    startFilm(){ filmStart(); }, stopFilm(){ filmStop(); }
   };
   computeVis();
 
@@ -1120,13 +1175,123 @@ function init3D(){
   relayout(); applyReveal();
   if (state.sel){ scene3d.onSelect(state.sel, true); scene3d.onSelChange(); }
   let introDone = reduce;
-  const t0 = performance.now();
+  let t0 = performance.now();
   if (reduce){ viewGoal(); cam.target.copy(goal.target); cam.dist=goal.dist; cam.yaw=goal.yaw; cam.pitch=goal.pitch; }
   else { // start high above the hub, then glide down
     cam.target.set(-120, 0, 0); cam.dist = 900; cam.yaw = -0.2; cam.pitch = 1.2;
   }
   $('loading').classList.add('done'); loadMsg('Ready', 100);
   if (reduce){ showHint(); }
+
+  /* ================= FILM =================
+     A one-minute directed tour: the camera rides the year like a train, easing into the stations
+     that tell the story, then pulls up to the map and bends it into the ring. Type is set over the
+     live scene. Everything is driven by film time, so a frame-by-frame recording matches playback. */
+  const F = { on:false, t:0, cues:[], acts:[], rec:/[?&]rec\b/.test(location.search) };
+  const FL = $('filmLayer'), FC = $('filmCues');
+  if (F.rec) document.body.classList.add('rec');
+  const FILM_LEN = 62;
+  const byName = n => MODELS.find(m=>m.name===n);
+  const clamp01 = x => x<0?0:x>1?1:x;
+  const smooth = x => { x = clamp01(x); return x*x*(3-2*x); };
+  const easeO = x => 1 - Math.pow(1-clamp01(x), 3);
+  const easeIO = x => { x = clamp01(x); return x<.5 ? 4*x*x*x : 1-Math.pow(-2*x+2,3)/2; };
+  // the ride: [film seconds, day of the year]. Each key is a station the camera slows into.
+  const RIDE = [[8,0],[11,28],[13.6,42],[16.2,52],[19.2,112],[21.6,113],[24.4,195],[26.8,196],[29,245],[31.4,290],[33.8,320],[36.2,348]];
+  function rideDay(t){ if (t<=RIDE[0][0]) return 0; for (let i=1;i<RIDE.length;i++){ const [t1,d1]=RIDE[i-1],[t2,d2]=RIDE[i]; if (t<=t2) return d1+(d2-d1)*easeIO((t-t1)/(t2-t1)); } return TODAY; }
+  const labC = k => labColor(labIndex[k]);
+  function addWords(el, text){ text.split(' ').forEach(w=>{ const o=document.createElement('span'); o.className='w'; const i=document.createElement('span'); i.textContent=w; o.appendChild(i); el.append(o, ' '); }); }
+  // a cue is a block of type that comes in word by word and leaves together
+  function cue(a, b, cls, parts, color){
+    const el = document.createElement('div'); el.className = 'fc '+cls; if (color) el.style.setProperty('--c', color);
+    parts.forEach(([tag, cl, text, n])=>{ const e = document.createElement(tag); e.className = cl;
+      if (n != null){ e.dataset.n = n; e.textContent = '0'; } else if (cl === 'h' || cl === 's' || cl === 'num') addWords(e, text); else e.textContent = text; el.appendChild(e); });
+    FC.appendChild(el); F.cues.push({a, b, el, words:[...el.querySelectorAll('.w>span')], blocks:[...el.children], nums:[...el.querySelectorAll('[data-n]')]});
+  }
+  function buildFilm(){
+    FC.textContent = ''; F.cues = [];
+    const N = MODELS.length, labsN = new Set(MODELS.map(labName)).size;
+    const openH1 = MODELS.filter(m=>m.access!=='closed' && m.day < 181).length, openH2 = MODELS.filter(m=>m.access!=='closed' && m.day >= 181).length;
+    const monthN = mo => MODELS.filter(m=>new Date(START+m.day*DAY).getUTCMonth()===mo).length;
+    cue(0.6, 4.1, 'title', [['div','k','A year of AI, on one map'],['h1','h','2026'],['p','s',N+' releases. '+labsN+' labs. One year.']]);
+    cue(4.5, 7.8, 'lower', [['div','k','How to read it'],['h2','h','Every lab is a line.'],['p','s','Every release is a stop on it, placed on the day it shipped.']]);
+    [[1,'February',11.6,15.8],[3,'April',17.2,23.4],[6,'July',23.6,28.6],[8,'September',28.8,31.4],[10,'November',31.8,36]].forEach(([mo,name,a,b])=>
+      cue(a, b, 'chapter', [['div','h',name],['div','n',monthN(mo)+' releases']]));
+    cue(13.4, 16, 'lower r', [['div','k','February 12'],['h2','h','Five releases in one day.'],['p','s','GLM-5, Seedance 2.0, MiniMax M2.5, GPT-5.3-Codex-Spark, Gemini 3 Deep Think.']], labC('zai'));
+    cue(19, 23.4, 'lower r', [['div','k','April 23 and 24'],['h2','h','Two flagships, a day apart.'],['p','s','OpenAI ships GPT-5.5. DeepSeek answers with V4 Pro and Flash, open source.']], labC('deepseek'));
+    cue(24.2, 28.4, 'lower r', [['div','k','July 15 and 16'],['h2','h','Open weights keep coming.'],['p','s','Thinking Machines Inkling, then Moonshot\'s Kimi K3: two open models in two days.']], labC('moonshot'));
+    cue(28.8, 31.2, 'lower r', [['div','k','September 3'],['h2','h','GPT-6 Astra.'],['p','s','A new generation on the OpenAI line.']], labC('openai'));
+    cue(33.4, 36.2, 'lower r', [['div','k','The busiest month'],['h2','h','November: '+monthN(10)+' releases.'],['p','s','Gemini 4, Claude Fable 5.2, Qwen4-Max and GLM-5.4 among them.']], labC('google'));
+    cue(37, 43.4, 'lower', [['div','k','Pull back'],['h2','h','And the year becomes a map.'],['p','s',LABS.length+' lines, '+labsN+' labs, '+N+' stops, January to December.']]);
+    cue(45.2, 50.6, 'lower', [['div','k','Bend it'],['h2','h','And it becomes a clock.'],['p','s','The year runs clockwise from the top. Each ring is one lab.']]);
+    cue(51, 55.6, 'stat', [['div','k','Releases you can download'],['div','row',''],], labC('deepseek'));
+    { const row = F.cues[F.cues.length-1].el.querySelector('.row');
+      [[openH1,'January to June'],[openH2,'July to December']].forEach(([v,l])=>{ const d=document.createElement('div'); const n=document.createElement('div'); n.className='num'; n.dataset.n=v; n.textContent='0'; const t=document.createElement('div'); t.className='lab'; t.textContent=l; d.append(n,t); row.appendChild(d); });
+      const c = F.cues[F.cues.length-1]; c.nums = [...c.el.querySelectorAll('[data-n]')]; }
+    cue(56.2, 62, 'end', [['div','mk',''],['h2','h','Every AI model released in 2026.'],['p','s','Ride it yourself. Open any stop.'],['div','u','ai-models-2026.pages.dev']]);
+    F.cues[F.cues.length-1].el.querySelector('.mk').innerHTML = document.querySelector('.mark').outerHTML.replace('class="mark"','class="fl-mark"');
+    // timed actions on the scene
+    const sel = n => ()=>{ const m = byName(n); if (m){ state.sel = m; fillPanel(m); $('panel').classList.remove('closed'); refreshSel(); } };
+    const unsel = ()=>{ state.sel = null; $('panel').classList.add('closed'); refreshSel(); };
+    F.acts = [[13.2, sel('GLM-5')],[16.4, unsel],[19.1, sel('GPT-5.5')],[21.4, sel('DeepSeek V4 Pro and Flash')],[23.4, unsel],
+      [24.3, sel('Thinking Machines Inkling')],[26.6, sel('Kimi K3')],[28.5, unsel],[28.9, sel('GPT-6 Astra')],[31.2, unsel],
+      [36.4, ()=>{ unsel(); setView('map'); }],[44.4, ()=>setView('ring')]].map(([t,f])=>({t, f, done:false}));
+  }
+  function filmStart(){
+    if (F.on) return;
+    hashBusy = true; stopPlay();
+    setPanel(false); setList(false); setFilters(false); $('reset').click();
+    if (state.view !== 'ride') setView('ride');
+    buildFilm(); F.t = 0; F.on = true; document.body.classList.add('filming'); $('hint').classList.add('gone');
+    setT(0); replayIntro(); wake();
+  }
+  function filmStop(){
+    if (!F.on) return;
+    F.on = false; document.body.classList.remove('filming'); FC.textContent = '';
+    state.sel = null; $('panel').classList.add('closed'); refreshSel();
+    hashBusy = false; if (state.view !== 'ride') setView('ride'); else { writeHash(); scene3d.onView(); }
+    if (location.hash === '#film') history.replaceState(null, '', location.pathname + location.search);
+    window.__filmDone = true; wake();
+  }
+  function replayIntro(){
+    if (reduce) return;
+    introDone = false; t0 = performance.now() + 400; reveal = HUB; stations.forEach(st=>{ st.pop = 0; }); applyReveal();
+    cam.target.set(-120, 0, 0); cam.dist = 900; cam.yaw = -0.2; cam.pitch = 1.2;
+  }
+  function filmTick(dt){
+    F.t += dt; const t = F.t;
+    F.acts.forEach(a=>{ if (!a.done && t >= a.t){ a.done = true; a.f(); } });
+    if (t >= 8 && t < 36.4 && state.view === 'ride') setT(rideDay(t));
+    // type
+    F.cues.forEach(c=>{
+      if (t < c.a - 0.05 || t > c.b + 0.05){ c.el.style.opacity = 0; return; }
+      const out = easeO((c.b - t)/0.55), inn = easeO((t - c.a)/0.5);
+      c.el.style.opacity = Math.min(inn, out);
+      c.el.style.filter = out < 1 ? 'blur('+((1-out)*8).toFixed(2)+'px)' : 'none';
+      c.el.style.translate = '0 '+((1-out)*-14).toFixed(2)+'px';
+      c.words.forEach((w,i)=>{ const p = easeO((t - c.a - 0.08 - i*0.055)/0.75); w.style.transform = 'translateY('+((1-p)*105).toFixed(2)+'%)'; });
+      c.blocks.forEach((b,i)=>{ if (b.querySelector('.w') || b.classList.contains('row')) return; const p = easeO((t - c.a - 0.05 - i*0.14)/0.7); b.style.opacity = p; b.style.transform = 'translateY('+((1-p)*14).toFixed(2)+'px)'; });
+      c.nums.forEach(n=>{ const p = easeO((t - c.a - 0.25)/1.4); n.textContent = Math.round(+n.dataset.n * p); });
+    });
+    // letterbox, fades and progress
+    const bar = (innerWidth <= 820 ? 4 : 7.5) * smooth(t/1.4);
+    FL.querySelector('.fl-bar.t').style.height = FL.querySelector('.fl-bar.b').style.height = bar+'vh';
+    FL.querySelector('.fl-fade').style.opacity = t < 0.9 ? 1 - easeO(t/0.9) : t > FILM_LEN - 1.2 ? smooth((t - (FILM_LEN-1.2))/1.2) : 0;
+    FL.querySelector('.fl-end').style.opacity = 0.9 * smooth((t - 55.6)/1.1);
+    FL.querySelector('.fl-dim').style.opacity = Math.max(0.62 * (1 - smooth((t - 3.6)/1.2)), 0.55 * (smooth((t - 50.8)/0.8) - smooth((t - 55.4)/0.8)));
+    FL.querySelector('.fl-shade').style.opacity = t > 8 && t < 55 ? 1 : 0.6;
+    FL.querySelector('.fl-prog').style.width = (t/FILM_LEN*100)+'%';
+    if (t >= FILM_LEN) filmStop();
+  }
+  // camera direction layered over each view's own framing
+  function filmCam(){
+    const t = F.t;
+    if (t < 36.4){ const r = smooth((t-8)/28.4); goal.dist *= 1 - 0.16*r; goal.yaw += 0.22*Math.sin(r*Math.PI) - 0.06*r; goal.pitch += -0.05*Math.sin(r*Math.PI); }
+    else if (t < 44.4){ const r = smooth((t-36.4)/8); goal.yaw += -0.16 + 0.26*r; goal.dist *= 0.98 - 0.16*r; goal.pitch -= 0.06*(1-r); goal.target.z += 40; }
+    else { const r = (t-44.4)/(FILM_LEN-44.4), e = smooth((t-44.4)/2.2), c = smooth((t-51)/1.4) - smooth((t-55.6)/1.2);
+      // ring sits on the right while the caption reads on the left, comes to the centre under the numbers, then settles behind the end card
+      const side = innerWidth <= 820 ? 0 : 1; goal.target.x -= 300*e*side*(1 - c); goal.yaw += 0.06*r; goal.pitch -= 0.26*e; goal.dist *= 1.02 - 0.12*smooth(r); }
+  }
 
   /* ---- render loop: runs only while something moves, then sleeps until the next input ---- */
   const IDLE = 12000; // trains and the selection pulse rest after 12 s without input
@@ -1139,6 +1304,7 @@ function init3D(){
     const ambient = !reduce && (state.playing || now - lastInput < IDLE);
     const adt = ambient ? dt : 0; atime += adt;
     let busy = ambient || pointers.size > 0;
+    if (F.on){ busy = true; lastInput = now; filmTick(dt); }
     // intro reveal
     if (!introDone){
       busy = true;
@@ -1156,7 +1322,7 @@ function init3D(){
     // play
     if (state.playing){ busy = true; setT(state.T + dt*24); if (state.T>=TODAY){ stopPlay(); } }
     // camera
-    viewGoal();
+    viewGoal(); if (F.on) filmCam();
     if (cam.target.distanceToSquared(goal.target) > 1e-4 || !near(cam.dist, goal.dist, 0.01) || !near(cam.yaw, goal.yaw, 1e-4) || !near(cam.pitch, goal.pitch, 1e-4)){
       busy = true;
       const camK = reduce ? 1 : 1 - Math.exp(-dt * (introDone ? 4.2 : 1.6));
@@ -1219,7 +1385,7 @@ function init3D(){
     const ms = state.view==='ride' ? 1 : Math.max(1, cam.dist/480);
     monthLabels.forEach(o=>o.sprite.scale.set(o.canvas.width/o.canvas.height*o.h*ms, o.h*ms, 1));
     // lab names sit at the line starts, which all meet in the middle of the ring, so they fade out there
-    labNameA = approach(labNameA, state.view==='ring' ? 0 : 1, reduce?1:Math.min(1,dt*6), 0.003); if (labNameA !== (state.view==='ring'?0:1)) busy = true;
+    labNameA = approach(labNameA, (state.view==='ring' || F.on) ? 0 : 1, reduce?1:Math.min(1,dt*6), 0.003); if (labNameA !== ((state.view==='ring'||F.on)?0:1)) busy = true;
     labLabels.forEach((o,i)=>{ o.sprite.scale.set(o.canvas.width/o.canvas.height*o.h*ms, o.h*ms, 1); o.sprite.material.opacity = lines[i].op*labNameA; o.sprite.visible = reveal > HUB+30 && labNameA > 0.02; });
     // selection halo and beam
     if (state.sel){
@@ -1246,7 +1412,7 @@ function init3D(){
       tr.car.visible = reveal > t && L.op > 0.5; tr.mat.opacity = L.op;
     });
     fitShadow();
-    renderer.render(scene, camera);
+    if (!window.__skipRender) renderer.render(scene, camera); // a recorder fast-forwards without drawing
     frames++;
     if (busy) requestAnimationFrame(frame); else running = false;
   }
@@ -1254,6 +1420,7 @@ function init3D(){
   function backOut(x){ const c1=1.70158, c3=c1+1; return 1 + c3*Math.pow(x-1,3) + c1*Math.pow(x-1,2); }
   wake();
   window.__ready = true;
+  if (location.hash === '#film' || F.rec) filmStart();
 }
 }
 </script>

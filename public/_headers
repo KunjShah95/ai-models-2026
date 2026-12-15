@@ -20,3 +20,13 @@
 # Preview deployments should not be indexed
 https://:branch.ai-models-2026.pages.dev/*
   X-Robots-Tag: noindex
+
+/data/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600
+
+/llms*.txt
+  Cache-Control: public, max-age=3600
+
+/film/*
+  Cache-Control: public, max-age=604800

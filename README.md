@@ -12,9 +12,31 @@ An interactive 3D map of AI model releases from January 1 to December 15, 2026, 
 
 Built with [Three.js](https://threejs.org) 0.160, loaded from jsDelivr. No build step is needed to host it: `index.html` is the whole site.
 
+## The film
+
+A one-minute directed tour, built into the page: press **Film** in the header or open `/#film`. The camera rides the year like a train and eases into the stations that tell the story (February 12, five releases in a day; GPT-5.5 and DeepSeek V4 a day apart; two open models in two days in July; GPT-6 Astra; November, the busiest month), pulls up to the map, bends it into the ring, and counts the open releases in each half of the year. Type comes in word by word over the live scene, with letterboxing, vignette and fades. Every number in it is computed from `src/data.js`.
+
+The same timeline renders to video, frame by frame, at `/film/` (1080p, 30 fps):
+
+```bash
+tools/film/render.sh
+```
+
+## Search, answer engines and AI assistants
+
+`python3 src/build.py` also generates a crawlable site around the 3D map:
+
+- `/models/`: every release by month, a lab table, and short factual answers to common questions (FAQPage, Dataset and ItemList structured data)
+- `/models/<slug>/`: one page per release with its details, scores, same-day releases and neighbours (SoftwareApplication and BreadcrumbList)
+- `/labs/<key>/`: one page per lab line
+- `/film/`: the film with VideoObject structured data
+- `/data/models.json` and `/data/models.csv`: the dataset, MIT, open to cross-origin requests
+- `/llms.txt` and `/llms-full.txt`: plain-text guides for AI assistants, with citable facts
+- `sitemap.xml` listing every page; the home page carries WebSite, WebApplication, Dataset and FAQPage data and a summary with links
+
 ## Edit the data
 
-Model data lives in `src/data.js` and the page template in `src/app.html`. Static files (headers, favicon, social image, robots, sitemap) live in `public/`. After editing, rebuild:
+Model data lives in `src/data.js` and the page template in `src/app.html`. Static files (headers, favicon, social image, robots, the film) live in `public/`. After editing, rebuild:
 
 ```bash
 python3 src/build.py
@@ -46,7 +68,7 @@ python3 src/build.py && npx wrangler pages deploy dist --project-name ai-models-
 
 Using Cloudflare's Git integration instead of Actions? Use build command `python3 src/build.py` and output directory `dist`.
 
-`public/_headers` sets security headers (a CSP that allows only jsDelivr for three.js and Google Fonts), caching, and `noindex` on preview URLs. If the project ends up with a different name or a custom domain, update the URLs in `src/app.html` (canonical and Open Graph), `public/robots.txt` and `public/sitemap.xml`.
+`public/_headers` sets security headers (a CSP that allows only jsDelivr for three.js and Google Fonts), caching, and `noindex` on preview URLs. If the project ends up with a different name or a custom domain, update `SITE` in `src/build.py`, the canonical and Open Graph URLs in `src/app.html`, the end card in the film, and `public/robots.txt`.
 
 ## Tests
 
