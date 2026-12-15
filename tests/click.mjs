@@ -1,0 +1,21 @@
+import chromium from '@sparticuz/chromium';
+import puppeteer from 'puppeteer-core';
+import fs from 'fs';
+const three = fs.readFileSync('node_modules/three/build/three.min.js');
+const html = fs.readFileSync(new URL('../index.html', import.meta.url));
+const b = await puppeteer.launch({ executablePath: await chromium.executablePath(), args:[...chromium.args,'--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'], headless:'shell' });
+const p = await b.newPage(); await p.setViewport({width:1440,height:900});
+await p.setRequestInterception(true);
+p.on('request', r=>{ const u=r.url(); if (u==='https://app.test/') return r.respond({status:200, contentType:'text/html', body:html}); if (u.includes('three.min.js')) return r.respond({status:200, contentType:'application/javascript', body:three}); if (u.includes('fonts.g')) return r.abort(); r.continue(); });
+await p.goto('https://app.test/'); await p.waitForFunction('window.__ready===true'); await new Promise(r=>setTimeout(r,4500));
+await p.mouse.move(748,462); await new Promise(r=>setTimeout(r,300));
+console.log('tip:', await p.$eval('#tip', e=>e.classList.contains('on')+' '+e.textContent));
+await p.mouse.click(748,462); await new Promise(r=>setTimeout(r,800));
+console.log('panel:', await p.$eval('#pname', e=>e.textContent), await p.$eval('#panel', e=>e.className));
+// filter test
+await p.click('#filtersBtn'); await p.type('#q','open'); await new Promise(r=>setTimeout(r,400));
+await p.click('#openOnly'); await new Promise(r=>setTimeout(r,1200));
+console.log('ticks off:', await p.$$eval('.ticks i.off', e=>e.length));
+await p.click('[data-view="map"]'); await new Promise(r=>setTimeout(r,2500));
+await p.screenshot({path:'shots/filtered-map.png'});
+await b.close();
