@@ -16,7 +16,7 @@ Built with [Three.js](https://threejs.org) 0.160, loaded from jsDelivr. No build
 
 A one-minute directed tour, built into the page: press **Film** in the header or open `/#film`. The camera rides the year like a train and eases into the stations that tell the story (February 12, five releases in a day; GPT-5.5 and DeepSeek V4 a day apart; two open models in two days in July; GPT-6 Astra; November, the busiest month), pulls up to the map, bends it into the ring, and counts the open releases in each half of the year. Type comes in word by word over the live scene, with letterboxing, vignette and fades. Every number in it is computed from `src/data.js`.
 
-The same timeline renders to video, frame by frame (1080p, 30 fps), into `media/ai-models-2026-film.mp4`. The video stays in the repo and is not deployed; `/film/` on the site plays the film live in 3D.
+The same timeline renders to video, frame by frame (1080p, 30 fps), into `media/ai-models-2026-film.mp4`. It has a voiceover by ElevenLabs and a music bed composed in code; the script, timings, mix notes and credits are in `media/film-voiceover.md`, subtitles in `media/film-voiceover.srt`, and the audio tools in `tools/film/` (`voice.py`, `music.py`). The video stays in the repo and is not deployed; `/film/` on the site plays the film live in 3D.
 
 ```bash
 tools/film/render.sh
