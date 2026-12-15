@@ -27,6 +27,3 @@ https://:branch.ai-models-2026.pages.dev/*
 
 /llms*.txt
   Cache-Control: public, max-age=3600
-
-/film/*
-  Cache-Control: public, max-age=604800

@@ -7,7 +7,7 @@
      models/                    every release as a list, with answers to common questions
      models/<slug>/             one page per release
      labs/<key>/                one page per lab line
-     film/                      the one-minute film, if public/film/ holds it
+     film/                      the one-minute film, played live in 3D
      data/models.json, .csv     the dataset, for anyone to cite or reuse
      llms.txt, llms-full.txt    plain-text guides for AI assistants and answer engines
      sitemap.xml, robots.txt, _headers, favicon, social image
@@ -354,23 +354,17 @@ page('/models/', f'All {N} AI models released in 2026, by month and lab',
      f'Every AI model released in 2026: {N} releases from {len(makers)} labs, with dates, access, licences and answers to common questions.',
      '\n'.join(body), [faq_ld, dataset_ld, all_list], [('3D map', '/'), ('All releases', '/models/')])
 
-# film page, when the film has been rendered into public/film/
-film_mp4 = root / 'public' / 'film' / 'ai-models-2026.mp4'
-if film_mp4.exists():
-    video_ld = {'@context': 'https://schema.org', '@type': 'VideoObject', 'name': 'AI in 2026, in one minute',
-                'description': f'A one-minute film of the year in AI: {N} model releases from {len(makers)} labs, ridden as a metro line, seen as a map and bent into a ring.',
-                'thumbnailUrl': [SITE + '/film/poster.jpg'], 'uploadDate': UPDATED.isoformat(), 'duration': 'PT1M2S',
-                'contentUrl': SITE + '/film/ai-models-2026.mp4', 'embedUrl': SITE + '/film/'}
-    body = ('<h1>AI in 2026, in one minute</h1>'
-            f'<p class="lede">{N} releases from {len(makers)} labs. The camera rides the year like a train, stops at the days that mattered, then pulls back to the map and bends it into a ring.</p>'
-            '<video controls playsinline preload="metadata" poster="/film/poster.jpg" style="width:100%;border-radius:14px;border:1px solid var(--line);background:#000;aspect-ratio:16/9">'
-            '<source src="/film/ai-models-2026.mp4" type="video/mp4"></video>'
-            '<p><a class="cta" href="/#film">Watch it live in 3D <span aria-hidden="true">&rarr;</span></a></p>'
-            '<h2>What happens in it</h2><dl class="faq">'
-            '<dt>0:00</dt><dd>The lines draw out from one hub, one per lab.</dd>'
-            '<dt>0:08</dt><dd>The ride through the year: February 12 (five releases in a day), GPT-5.5 and DeepSeek V4 a day apart in April, two open models in two days in July, GPT-6 Astra in September, and November, the busiest month.</dd>'
-            '<dt>0:36</dt><dd>Pull back: the year as a map.</dd><dt>0:44</dt><dd>Bend it: the year as a ring, and how many releases you can download in each half of the year.</dd></dl>')
-    page('/film/', 'AI in 2026, in one minute: the film', video_ld['description'], body, [video_ld], [('3D map', '/'), ('Film', '/film/')])
+# film page: the film plays live in the 3D page; the rendered MP4 lives in media/ and is not deployed
+body = ('<h1>AI in 2026, in one minute</h1>'
+        f'<p class="lede">{N} releases from {len(makers)} labs. The camera rides the year like a train, stops at the days that mattered, then pulls back to the map and bends it into a ring.</p>'
+        '<p><a class="cta" href="/#film">Play the film in 3D <span aria-hidden="true">&rarr;</span></a></p>'
+        '<h2>What happens in it</h2><dl class="faq">'
+        '<dt>0:00</dt><dd>The lines draw out from one hub, one per lab.</dd>'
+        '<dt>0:08</dt><dd>The ride through the year: February 12 (five releases in a day), GPT-5.5 and DeepSeek V4 a day apart in April, two open models in two days in July, GPT-6 Astra in September, and November, the busiest month.</dd>'
+        '<dt>0:36</dt><dd>Pull back: the year as a map.</dd><dt>0:44</dt><dd>Bend it: the year as a ring, and how many releases you can download in each half of the year.</dd></dl>')
+page('/film/', 'AI in 2026, in one minute: the film',
+     f'A one-minute film of the year in AI: {N} model releases from {len(makers)} labs, ridden as a metro line, seen as a map and bent into a ring.',
+     body, [], [('3D map', '/'), ('Film', '/film/')])
 
 # data downloads
 fields = ['name', 'maker_name', 'lab', 'date', 'monthOnly', 'access', 'license', 'makes', 'tier', 'summary', 'capabilities', 'scores', 'price', 'context', 'source', 'checked']
@@ -432,7 +426,7 @@ html = (src / 'app.html').read_text().replace('/*__DATA__*/', data_js) \
 (dist / 'index.html').write_text(html)
 
 # sitemap
-urls = [('/', '1.0'), ('/models/', '0.9')] + ([('/film/', '0.7')] if film_mp4.exists() else []) + \
+urls = [('/', '1.0'), ('/models/', '0.9'), ('/film/', '0.7')] + \
        [(f"/labs/{l['key']}/", '0.7') for l in LABS] + [(f"/models/{m['slug']}/", '0.6') for m in by_date]
 (dist / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
                                   ''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{UPDATED.isoformat()}</lastmod><priority>{p}</priority></url>\n' for u, p in urls) + '</urlset>\n')
