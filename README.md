@@ -7,21 +7,46 @@ An interactive 3D map of AI model releases from January 1 to December 15, 2026, 
 - Filters for lab, what the model makes, access and how each release was checked
 - Shareable links: `#gpt-5-5` opens a model, `#map` or `#ring` opens a view, `#ring-kimi-k2-5` does both
 - Renders only while something moves, so it sits idle at zero frames
-- Soft shadows, studio reflections and glossy stops, with light and dark themes and reduced motion support
+- Soft shadows, studio reflections and glossy stops, with light and dark themes (toggle, remembered per visitor) and reduced motion support
+- Copy-a-link button on every model, keyboard shortcuts (`/` search, arrows step, `1` `2` `3` views, Space plays)
 
 Built with [Three.js](https://threejs.org) 0.160, loaded from jsDelivr. No build step is needed to host it: `index.html` is the whole site.
 
 ## Edit the data
 
-Model data lives in `src/data.js` and the page template in `src/app.html`. After editing, rebuild:
+Model data lives in `src/data.js` and the page template in `src/app.html`. Static files (headers, favicon, social image, robots, sitemap) live in `public/`. After editing, rebuild:
 
 ```bash
 python3 src/build.py
 ```
 
+That writes `index.html` (the whole site in one file) and assembles `dist/`, which is what Cloudflare Pages serves. Commit `index.html` too: CI fails if it is stale.
+
 ## Deploy on Cloudflare Pages
 
-Framework preset: None. Build command: empty. Build output directory: `/`.
+**Live:** https://ai-models-2026.pages.dev (once the first deploy has run)
+
+Every push deploys automatically through `.github/workflows/deploy.yml`:
+
+| Push to | Goes to |
+| --- | --- |
+| `main` | production, `https://ai-models-2026.pages.dev` |
+| any other branch | a preview at `https://<branch>.ai-models-2026.pages.dev`, linked in a comment on the branch's open pull request |
+
+One-time setup, in the GitHub repo under Settings → Secrets and variables → Actions:
+
+- `CLOUDFLARE_API_TOKEN`: create at dash.cloudflare.com → My Profile → API Tokens, with the **Cloudflare Pages: Edit** permission
+- `CLOUDFLARE_ACCOUNT_ID`: shown on the right of the Workers & Pages overview page
+
+The workflow creates the Pages project on its first run. To deploy by hand instead:
+
+```bash
+python3 src/build.py && npx wrangler pages deploy dist --project-name ai-models-2026
+```
+
+Using Cloudflare's Git integration instead of Actions? Use build command `python3 src/build.py` and output directory `dist`.
+
+`public/_headers` sets security headers (a CSP that allows only jsDelivr for three.js and Google Fonts), caching, and `noindex` on preview URLs. If the project ends up with a different name or a custom domain, update the URLs in `src/app.html` (canonical and Open Graph), `public/robots.txt` and `public/sitemap.xml`.
 
 ## Tests
 
