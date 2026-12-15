@@ -1067,7 +1067,7 @@ function init3D(){
     const lab = labIndex[m.lab];
     const st = {m, lab, shape: GEO[m.makes[0]] ? m.makes[0] : 'text', s: SIZE[m.tier] || 2.3, ph: m.tier===1 ? 13 + (m.id%3)*4 : 0,
       col: new THREE.Color(labColor(lab)), base: new THREE.Vector3(), sc: 0, lift: 0, label: null,
-      vis:1, visT:1, la:1, pop: reduce ? 1 : 0, hover:0, hoverT:0, sel:0, selT:0, phase:Math.random()*6.28};
+      vis:1, visT:1, labA:1, pop: reduce ? 1 : 0, hover:0, hoverT:0, sel:0, selT:0, phase:Math.random()*6.28};
     if (m.tier===1) st.label = makeLabel(m.name, {size:26, h:5, pill:true, bar:true, barColor:()=>labColor(lab)});
     m.st = st; stations.push(st);
   });
@@ -1399,7 +1399,7 @@ function init3D(){
     // keep labels from stacking: closest to the playhead wins, the picked and hovered stops always win, and a label already showing keeps its place
     camera.updateMatrixWorld();
     const cands = labelled.filter(st=>st.want);
-    const rank = st => st.selT ? -3 : st.hoverT ? -2 : (st.la > 0.5 ? -1 : 0) * 1 + Math.abs(st.d)/1000;
+    const rank = st => st.selT ? -3 : st.hoverT ? -2 : (st.labA > 0.5 ? -1 : 0) * 1 + Math.abs(st.d)/1000;
     cands.sort((a,b)=> rank(a) - rank(b));
     const taken = [], ppu = canvas.clientHeight / (2*Math.tan(camera.fov*Math.PI/360));
     cands.forEach(st=>{
@@ -1412,8 +1412,8 @@ function init3D(){
       taken.push(r);
     });
     labelled.forEach(st=>{
-      st.la = approach(st.la, st.want, k, 0.002); if (st.la !== st.want) busy = true;
-      const lv = st.vis * st.pe * st.la;
+      st.labA = approach(st.labA, st.want, k, 0.002); if (st.labA !== st.want) busy = true;
+      const lv = st.vis * st.pe * st.labA;
       st.label.sprite.visible = lv > 0.05; st.label.sprite.material.opacity = lv;
     });
     writeStations();
