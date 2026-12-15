@@ -1,0 +1,78 @@
+name: Deploy to Cloudflare Pages
+
+# main -> production (https://ai-models-2026.pages.dev)
+# any other branch or pull request -> preview (https://<branch>.ai-models-2026.pages.dev)
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  deployments: write
+  pull-requests: write
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      PROJECT: ai-models-2026
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Build
+        run: python3 src/build.py
+
+      - name: Check the build matches the committed page
+        run: |
+          git diff --exit-code index.html || { echo "index.html is stale. Run python3 src/build.py and commit it."; exit 1; }
+
+      - name: Create the Pages project if it does not exist yet
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages project create ${{ env.PROJECT }} --production-branch=main
+        continue-on-error: true
+
+      - name: Deploy
+        id: deploy
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=${{ env.PROJECT }} --branch=${{ github.ref_name }} --commit-hash=${{ github.sha }}
+
+      - name: Summary
+        run: |
+          {
+            echo "### Deployed to Cloudflare Pages"
+            echo ""
+            echo "- This deployment: ${{ steps.deploy.outputs.deployment-url }}"
+            echo "- Branch alias: ${{ steps.deploy.outputs.pages-deployment-alias-url }}"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Comment the preview link on the branch's open pull request
+        if: github.ref_name != 'main'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const prs = await github.rest.pulls.list({ owner, repo, state: 'open', head: `${owner}:${context.ref.replace('refs/heads/','')}` });
+            if (!prs.data.length) return;
+            const issue_number = prs.data[0].number;
+            const url = '${{ steps.deploy.outputs.deployment-url }}';
+            const alias = '${{ steps.deploy.outputs.pages-deployment-alias-url }}';
+            const marker = '<!-- cf-pages-preview -->';
+            const body = `${marker}\n**Preview ready**\n\n- Latest: ${alias || url}\n- This commit (${context.sha.slice(0,7)}): ${url}`;
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number });
+            const mine = comments.find(c => c.body && c.body.includes(marker));
+            if (mine) await github.rest.issues.updateComment({ owner, repo, comment_id: mine.id, body });
+            else await github.rest.issues.createComment({ owner, repo, issue_number, body });
