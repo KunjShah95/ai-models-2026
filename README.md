@@ -42,33 +42,24 @@ Model data lives in `src/data.js` and the page template in `src/app.html`. Stati
 python3 src/build.py
 ```
 
-That writes `index.html` (the whole site in one file) and assembles `dist/`, which is what Cloudflare Pages serves. Commit `index.html` too: CI fails if it is stale.
+That writes `index.html` (the whole site in one file) and assembles `dist/`, which is what Cloudflare serves. Commit `index.html` too: CI fails if it is stale.
 
-## Deploy on Cloudflare Pages
+## Deploy on Cloudflare (Workers Builds)
 
-**Live:** https://ai-models-2026.pages.dev (once the first deploy has run)
+The repo is connected to Cloudflare Workers Builds as the worker `modelsrelease2026`. Every push to `main` deploys to production, and other branches get preview versions. `wrangler.toml` holds everything the build needs:
 
-Every push deploys automatically through `.github/workflows/deploy.yml`:
+- `[build] command = "python3 src/build.py"` builds `dist/` before deploy, so the dashboard's build command can stay empty and the deploy command stays `npx wrangler deploy`.
+- `[assets] directory = "./dist"` serves the site as static assets, with `404.html` for unknown paths and clean trailing-slash URLs.
 
-| Push to | Goes to |
-| --- | --- |
-| `main` | production, `https://ai-models-2026.pages.dev` |
-| any other branch | a preview at `https://<branch>.ai-models-2026.pages.dev`, linked in a comment on the branch's open pull request |
-
-One-time setup, in the GitHub repo under Settings → Secrets and variables → Actions:
-
-- `CLOUDFLARE_API_TOKEN`: create at dash.cloudflare.com → My Profile → API Tokens, with the **Cloudflare Pages: Edit** permission
-- `CLOUDFLARE_ACCOUNT_ID`: shown on the right of the Workers & Pages overview page
-
-The workflow creates the Pages project on its first run. To deploy by hand instead:
+To deploy by hand:
 
 ```bash
-python3 src/build.py && npx wrangler pages deploy dist --project-name ai-models-2026
+npx wrangler deploy
 ```
 
-Using Cloudflare's Git integration instead of Actions? Use build command `python3 src/build.py` and output directory `dist`.
+Set the site's public URL (used for canonical links, the sitemap, JSON-LD and `llms.txt`) with the build variable `SITE_URL` in the worker's Settings → Build → Variables, for example `https://modelsrelease2026.<subdomain>.workers.dev` or a custom domain. Also update the canonical and Open Graph URLs in `src/app.html` and `public/robots.txt` to match.
 
-`public/_headers` sets security headers (a CSP that allows only jsDelivr for three.js and Google Fonts), caching, and `noindex` on preview URLs. If the project ends up with a different name or a custom domain, update `SITE` in `src/build.py`, the canonical and Open Graph URLs in `src/app.html`, the end card in the film, and `public/robots.txt`.
+`public/_headers` sets security headers (a CSP that allows only jsDelivr for three.js and Google Fonts), caching, and CORS on `/data/*`.
 
 ## Tests
 

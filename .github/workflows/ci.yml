@@ -1,0 +1,24 @@
+name: Build check
+
+# Cloudflare Workers Builds deploys main. This only checks that the site builds
+# and that the committed index.html matches src/.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build
+        run: python3 src/build.py
+      - name: Check index.html is up to date
+        run: |
+          git diff --exit-code index.html || { echo "index.html is stale. Run python3 src/build.py and commit it."; exit 1; }

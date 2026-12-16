@@ -18,7 +18,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" as="script" crossorigin="anonymous">
-<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script>try{var t=localStorage.getItem('theme');document.documentElement.setAttribute('data-theme',(t==='light'||t==='dark')?t:'dark');}catch(e){document.documentElement.setAttribute('data-theme','dark');}</script>
 <meta name="claude:search" content="An interactive 3D map of AI model releases from January 1 to December 15, 2026, drawn as a metro system with one line per lab and one stop per model. Ride through the year, switch to a map or a year ring, filter by lab, modality and access (closed, open weights or open source), and open any model to see its capabilities, reported scores and how its details were checked.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -114,6 +114,8 @@ kbd{font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid
 
 /* detail panel */
 #panel{position:absolute;right:16px;top:calc(var(--top) + 16px);width:368px;max-height:calc(100% - var(--top) - var(--strip) - 32px);overflow:auto;overscroll-behavior:contain;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);z-index:4;transform-origin:top right;transition:transform var(--slow) var(--ease-out),opacity var(--med) var(--ease-out)}
+[data-theme="dark"] #panel{background:radial-gradient(120% 55% at 0% 0%,color-mix(in srgb,var(--lab,transparent) 16%,transparent),transparent 62%),var(--surface);box-shadow:0 0 0 1px color-mix(in srgb,var(--lab,transparent) 22%,transparent),0 24px 60px -12px color-mix(in srgb,var(--lab,#000) 30%,transparent),var(--shadow)}
+[data-theme="dark"] .bench .bar i{box-shadow:0 0 12px color-mix(in srgb,var(--lab,#fff) 70%,transparent)}
 #panel.closed{transform:translateX(16px) scale(.97);opacity:0;pointer-events:none;visibility:hidden;transition:transform var(--med) var(--ease-out),opacity var(--fast) var(--ease-out),visibility 0s var(--med)}
 /* content settles in, one beat after another, each time a stop opens */
 #panel .rise{animation:rise var(--slow) var(--ease-out) both;animation-delay:calc(var(--i,0) * 35ms)}
@@ -1003,6 +1005,21 @@ function init3D(){
   const dotsMat = new THREE.PointsMaterial({color:TC.line, size:2.2, sizeAttenuation:true, transparent:true, opacity:.9});
   const dots = new THREE.Points(dotsGeo, dotsMat); scene.add(dots);
 
+  /* ---- atmosphere: one set of uniforms shared by every effect ---- */
+  const FX = { t:{value:0}, dark:{value:isDark()?1:0} };
+  const FXC = () => isDark()
+    ? {top:'#02040a', hor:'#0b1222', glow:'#1d2f63', grid:'#4f7bd1', mote:1.0, line:1.0, emis:0.45, exp:1.12}
+    : {top:'#dfe6f2', hor:'#f7f5f1', glow:'#ffffff', grid:'#8d9bb0', mote:0.45, line:0.22, emis:0.0, exp:1.05};
+  const glowVS = `attribute vec2 aUV; varying vec2 vUV; void main(){ vUV = aUV; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`;
+  // a soft band around each line with pulses of light running forward through the year
+  const glowFS = `uniform vec3 uColor; uniform float uOp, uTime, uSeed, uStrength, uDark; varying vec2 vUV;
+    void main(){ float edge = 1.0 - abs(vUV.y); float core = pow(edge, 2.4);
+      float f = fract(vUV.x*0.011 - uTime*0.22 + uSeed); float pulse = pow(f, 22.0) + 0.35*pow(fract(f*3.0), 40.0);
+      float a = (core*0.22 + pulse*pow(edge,1.2)*0.9) * uOp * uStrength;
+      gl_FragColor = vec4(uColor*(1.0 + pulse*(0.8 + uDark)), a);
+      #include <colorspace_fragment>
+    }`;
+
   /* ---- lab lines as flat ribbons ---- */
   const lines = [];
   const W = 1.5, STEP = 1.5;
@@ -1020,7 +1037,14 @@ function init3D(){
     const mesh = new THREE.Mesh(geo, mat); mesh.renderOrder = 1; mesh.receiveShadow = true; scene.add(mesh);
     // end cap
     const cap = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.8, 7), mat); cap.castShadow = true; scene.add(cap);
-    lines.push({lab:l, ts, geo, P, mat, mesh, cap, end, n, op:1, opT:1});
+    // glow band: same path, four times wider, drawn after the ribbon
+    const ggeo = new THREE.BufferGeometry(); const G = new Float32Array(n*2*3); ggeo.setAttribute('position', new THREE.BufferAttribute(G,3));
+    const UV = new Float32Array(n*2*2); for (let i=0;i<n;i++){ UV[i*4]=ts[i]; UV[i*4+1]=1; UV[i*4+2]=ts[i]; UV[i*4+3]=-1; } ggeo.setAttribute('aUV', new THREE.BufferAttribute(UV,2));
+    ggeo.setIndex(idx);
+    const gmat = new THREE.ShaderMaterial({vertexShader:glowVS, fragmentShader:glowFS, transparent:true, depthWrite:false, side:THREE.DoubleSide,
+      uniforms:{uColor:{value:new THREE.Color(labColor(l))}, uOp:{value:1}, uTime:FX.t, uDark:FX.dark, uSeed:{value:Math.random()}, uStrength:{value:1}}});
+    const gmesh = new THREE.Mesh(ggeo, gmat); gmesh.renderOrder = 2; gmesh.frustumCulled = false; scene.add(gmesh);
+    lines.push({lab:l, ts, geo, P, mat, mesh, cap, end, n, op:1, opT:1, ggeo, G, gmat});
   });
   const tmp = new THREE.Vector3(), tmp2 = new THREE.Vector3(), tmp3 = new THREE.Vector3();
   function layoutLine(L){
@@ -1032,8 +1056,10 @@ function init3D(){
       const nx = -dz*W, nz = dx*W;
       P[i*6]=tmp.x+nx; P[i*6+1]=y; P[i*6+2]=tmp.z+nz;
       P[i*6+3]=tmp.x-nx; P[i*6+4]=y; P[i*6+5]=tmp.z-nz;
+      const G = L.G, gx = nx*4.2, gz = nz*4.2;
+      G[i*6]=tmp.x+gx; G[i*6+1]=y+0.08; G[i*6+2]=tmp.z+gz; G[i*6+3]=tmp.x-gx; G[i*6+4]=y+0.08; G[i*6+5]=tmp.z-gz;
     }
-    L.geo.attributes.position.needsUpdate = true; L.geo.computeBoundingSphere();
+    L.geo.attributes.position.needsUpdate = true; L.geo.computeBoundingSphere(); L.ggeo.attributes.position.needsUpdate = true;
     pos(L.lab.i, L.end, tmp); pos(L.lab.i, L.end-1, tmp2);
     L.cap.position.set(tmp.x, 0.4, tmp.z); L.cap.rotation.y = -Math.atan2(tmp.z-tmp2.z, tmp.x-tmp2.x);
   }
@@ -1176,6 +1202,81 @@ function init3D(){
     });
   }
 
+  /* ---- atmosphere ---- */
+  // sky: a dome that follows the camera, dark at the top, lit at the horizon
+  const skyMat = new THREE.ShaderMaterial({side:THREE.BackSide, depthWrite:false, fog:false,
+    uniforms:{top:{value:new THREE.Color()}, hor:{value:new THREE.Color()}, glow:{value:new THREE.Color()}},
+    vertexShader:`varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
+    fragmentShader:`uniform vec3 top, hor, glow; varying vec3 vP; void main(){ float h = normalize(vP).y;
+      vec3 c = mix(hor, top, smoothstep(-0.02, 0.55, h)); c += glow * exp(-abs(h)*9.0) * 0.55; gl_FragColor = vec4(c, 1.0);
+      #include <colorspace_fragment>
+    }`});
+  const sky = new THREE.Mesh(new THREE.SphereGeometry(2600, 32, 16), skyMat); sky.renderOrder = -10; scene.add(sky);
+  // floor: a fine light grid that fades out around the view
+  const gridMat = new THREE.ShaderMaterial({transparent:true, depthWrite:false, fog:false, extensions:{derivatives:true},
+    uniforms:{uColor:{value:new THREE.Color()}, uCenter:{value:new THREE.Vector2()}, uA:{value:0.3}, uR:{value:700}},
+    vertexShader:`varying vec2 vW; void main(){ vec4 w = modelMatrix * vec4(position,1.0); vW = w.xz; gl_Position = projectionMatrix * viewMatrix * w; }`,
+    fragmentShader:`uniform vec3 uColor; uniform vec2 uCenter; uniform float uA, uR; varying vec2 vW;
+      float grid(vec2 p, float s){ vec2 g = abs(fract(p/s - 0.5) - 0.5) / fwidth(p/s); return 1.0 - min(min(g.x, g.y), 1.0); }
+      void main(){ float l = grid(vW, 20.0)*0.45 + grid(vW, 100.0)*0.9; float f = 1.0 - smoothstep(uR*0.25, uR, distance(vW, uCenter));
+        gl_FragColor = vec4(uColor, l * f * uA);
+        #include <colorspace_fragment>
+      }`});
+  const gridFloor = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000), gridMat); gridFloor.rotation.x = -Math.PI/2; gridFloor.position.y = -0.4; gridFloor.renderOrder = -1; scene.add(gridFloor);
+  dots.visible = false;
+  // a soft glow under every stop; flagships breathe
+  const SG = stations.length, sgPos = new Float32Array(SG*3), sgCol = new Float32Array(SG*3), sgSize = new Float32Array(SG), sgA = new Float32Array(SG), sgPh = new Float32Array(SG);
+  stations.forEach((st,i)=>{ sgPh[i] = st.m.tier===1 ? 1 + i*0.37 : 0; });
+  const sgGeo = new THREE.BufferGeometry();
+  sgGeo.setAttribute('position', new THREE.BufferAttribute(sgPos,3)); sgGeo.setAttribute('aColor', new THREE.BufferAttribute(sgCol,3));
+  sgGeo.setAttribute('aSize', new THREE.BufferAttribute(sgSize,1)); sgGeo.setAttribute('aA', new THREE.BufferAttribute(sgA,1)); sgGeo.setAttribute('aPh', new THREE.BufferAttribute(sgPh,1));
+  const sgMat = new THREE.ShaderMaterial({transparent:true, depthWrite:false, fog:false, uniforms:{uScale:{value:600}, uTime:FX.t, uStrength:{value:1}},
+    vertexShader:`attribute vec3 aColor; attribute float aSize, aA, aPh; uniform float uScale, uTime; varying vec3 vC; varying float vA;
+      void main(){ vC = aColor; float b = aPh > 0.0 ? 1.0 + 0.18*sin(uTime*1.7 + aPh) : 1.0; vA = aA * (aPh > 0.0 ? 0.85 + 0.15*b : 1.0);
+        vec4 mv = modelViewMatrix * vec4(position,1.0); gl_PointSize = aSize * b * uScale / -mv.z; gl_Position = projectionMatrix * mv; }`,
+    fragmentShader:`uniform float uStrength; varying vec3 vC; varying float vA; void main(){ float d = length(gl_PointCoord - 0.5)*2.0; if (d > 1.0) discard;
+      float a = exp(-d*d*5.0) * (1.0 - d); gl_FragColor = vec4(vC * (1.0 + exp(-d*d*30.0)), a * vA * uStrength);
+      #include <colorspace_fragment>
+    }`});
+  const stopGlow = new THREE.Points(sgGeo, sgMat); stopGlow.frustumCulled = false; stopGlow.renderOrder = 3; scene.add(stopGlow);
+  function updateGlows(){
+    stations.forEach((st,i)=>{ sgPos[i*3]=st.base.x; sgPos[i*3+1]=st.lift + 1.2*st.sc; sgPos[i*3+2]=st.base.z;
+      sgCol[i*3]=st.col.r; sgCol[i*3+1]=st.col.g; sgCol[i*3+2]=st.col.b;
+      sgSize[i] = st.s * 7.5 * st.sc; sgA[i] = st.vis * Math.min(1, st.pop) * (0.55 + 0.6*st.hover + 0.45*st.sel); });
+    ['position','aColor','aSize','aA'].forEach(k=> sgGeo.attributes[k].needsUpdate = true);
+  }
+  // motes: slow light dust drifting up through the scene, animated entirely on the GPU
+  const MN = innerWidth <= 820 ? 260 : 520, moP = new Float32Array(MN*3), moC = new Float32Array(MN*3), moS = new Float32Array(MN);
+  for (let i=0;i<MN;i++){ moP[i*3] = (Math.random()-0.45)*1100; moP[i*3+1] = Math.random(); moP[i*3+2] = (Math.random()-0.5)*560; moS[i] = Math.random();
+    const c = new THREE.Color(labColor(LABS[i % LABS.length])).lerp(new THREE.Color('#ffffff'), 0.45); moC[i*3]=c.r; moC[i*3+1]=c.g; moC[i*3+2]=c.b; }
+  const moGeo = new THREE.BufferGeometry(); moGeo.setAttribute('position', new THREE.BufferAttribute(moP,3)); moGeo.setAttribute('aColor', new THREE.BufferAttribute(moC,3)); moGeo.setAttribute('aS', new THREE.BufferAttribute(moS,1));
+  const moMat = new THREE.ShaderMaterial({transparent:true, depthWrite:false, fog:false, uniforms:{uTime:FX.t, uScale:{value:600}, uA:{value:1}},
+    vertexShader:`attribute vec3 aColor; attribute float aS; uniform float uTime, uScale; varying vec3 vC; varying float vA;
+      void main(){ vC = aColor; float y = mod(position.y*90.0 + uTime*(2.0 + aS*4.0), 90.0); vec3 p = vec3(position.x + sin(uTime*0.2 + aS*40.0)*6.0, y, position.z + cos(uTime*0.17 + aS*30.0)*6.0);
+        vA = smoothstep(0.0, 12.0, y) * (1.0 - smoothstep(60.0, 90.0, y)) * (0.55 + 0.45*sin(uTime*1.3 + aS*60.0));
+        vec4 mv = modelViewMatrix * vec4(p,1.0); gl_PointSize = (0.9 + aS*1.6) * uScale / -mv.z; gl_Position = projectionMatrix * mv; }`,
+    fragmentShader:`uniform float uA; varying vec3 vC; varying float vA; void main(){ float d = length(gl_PointCoord - 0.5)*2.0; if (d > 1.0) discard; gl_FragColor = vec4(vC, (1.0-d)*(1.0-d)*vA*uA);
+      #include <colorspace_fragment>
+    }`});
+  const motes = new THREE.Points(moGeo, moMat); motes.frustumCulled = false; motes.renderOrder = 4; if (!reduce) scene.add(motes);
+  // ripple: a ring that keeps opening out from the picked stop
+  const rippleMat = new THREE.MeshBasicMaterial({color:0xffffff, transparent:true, opacity:0, side:THREE.DoubleSide, depthWrite:false});
+  const ripple = new THREE.Mesh(new THREE.RingGeometry(0.94, 1, 72), rippleMat); ripple.rotation.x = -Math.PI/2; ripple.visible = false; scene.add(ripple);
+  function applyFX(){
+    const c = FXC(), dark = isDark(); FX.dark.value = dark ? 1 : 0;
+    skyMat.uniforms.top.value.set(c.top); skyMat.uniforms.hor.value.set(c.hor); skyMat.uniforms.glow.value.set(c.glow);
+    scene.background = null; scene.fog.color.set(c.hor);
+    gridMat.uniforms.uColor.value.set(c.grid); gridMat.uniforms.uA.value = dark ? 0.32 : 0.22;
+    const add = dark ? THREE.AdditiveBlending : THREE.NormalBlending;
+    lines.forEach(L=>{ L.gmat.blending = add; L.gmat.uniforms.uStrength.value = c.line; L.gmat.uniforms.uColor.value.set(labColor(L.lab)); L.gmat.needsUpdate = true;
+      L.mat.emissive.set(labColor(L.lab)); L.mat.emissiveIntensity = c.emis; });
+    sgMat.blending = add; sgMat.uniforms.uStrength.value = dark ? 0.9 : 0.42; sgMat.needsUpdate = true;
+    moMat.blending = add; moMat.uniforms.uA.value = c.mote; moMat.needsUpdate = true;
+    rippleMat.blending = add; rippleMat.needsUpdate = true;
+    renderer.toneMappingExposure = c.exp;
+  }
+  function fxResize(){ const k = renderer.getPixelRatio() * canvas.clientHeight / (2*Math.tan(camera.fov*Math.PI/360)); sgMat.uniforms.uScale.value = k; moMat.uniforms.uScale.value = k; }
+
   /* selection halo and beam */
   const haloMat = new THREE.MeshBasicMaterial({color:TC.ink, transparent:true, opacity:0, side:THREE.DoubleSide, depthWrite:false});
   const halo = new THREE.Mesh(new THREE.RingGeometry(0.86, 1, 64), haloMat); halo.rotation.x = -Math.PI/2; scene.add(halo);
@@ -1201,7 +1302,7 @@ function init3D(){
   function applyReveal(){
     lines.forEach(L=>{
       let n = L.n; if (reveal < L.end){ n = 0; while (n < L.n && L.ts[n] <= reveal) n++; }
-      L.geo.setDrawRange(0, Math.max(0, (n-1))*6);
+      L.geo.setDrawRange(0, Math.max(0, (n-1))*6); L.ggeo.setDrawRange(0, Math.max(0, (n-1))*6);
       L.cap.visible = reveal >= L.end;
     });
   }
@@ -1348,13 +1449,13 @@ function init3D(){
   /* ---- theme changes ---- */
   function retheme(){
     TC = themeColors();
-    scene.background.copy(TC.bg); scene.fog.color.copy(TC.bg);
+    /* sky + fog set by applyFX */
     dotsMat.color.copy(TC.line); mMat.color.copy(TC.muted); gMat.color.copy(TC.ink); gateFill.material.color.copy(TC.ink);
     hubMat.color.copy(TC.body); hubRingMat.color.copy(TC.ink); haloMat.color.copy(TC.ink); beamMat.color.copy(TC.ink);
     stations.forEach(st=> st.col.set(labColor(st.lab)));
     lines.forEach(L=> L.mat.color.set(labColor(L.lab)));
     trains.forEach(tr=>{ tr.mat.color.set(labColor(tr.L.lab)); });
-    shadowFloor.material.opacity = isDark() ? 0.5 : 0.22;
+    shadowFloor.material.opacity = isDark() ? 0.5 : 0.22; applyFX();
     sprites.forEach(drawLabel);
     buildFilters(); byDate.forEach(m=>m.tick.style.background = labColor(labIndex[m.lab]));
     if (state.sel) fillPanel(state.sel);
@@ -1366,7 +1467,7 @@ function init3D(){
   /* ---- resize ---- */
   function resize(){
     const w = canvas.clientWidth, h = canvas.clientHeight;
-    renderer.setSize(w, h, false); camera.aspect = w/h; camera.updateProjectionMatrix();
+    renderer.setSize(w, h, false); camera.aspect = w/h; camera.updateProjectionMatrix(); fxResize();
     wake();
   }
   addEventListener('resize', resize); resize();
@@ -1375,6 +1476,7 @@ function init3D(){
   scene.traverse(o=>{ const m = o.material; if (m && (m.isMeshBasicMaterial || m.isSpriteMaterial || m.isPointsMaterial || m.isLineBasicMaterial)) m.toneMapped = false; });
 
   /* ---- start ---- */
+  applyFX(); fxResize();
   K = kTo = state.view==='ring' ? 1 : 0;
   relayout(); applyReveal();
   if (state.sel){ scene3d.onSelect(state.sel, true); scene3d.onSelChange(); }
@@ -1582,7 +1684,9 @@ function init3D(){
       const lv = st.vis * st.pe * st.labA;
       st.label.sprite.visible = lv > 0.05; st.label.sprite.material.opacity = lv;
     });
-    writeStations();
+    writeStations(); updateGlows();
+    FX.t.value = atime; sky.position.copy(camera.position); gridMat.uniforms.uCenter.value.set(cam.target.x, cam.target.z); gridMat.uniforms.uR.value = Math.max(420, cam.dist*2.2);
+    lines.forEach(L=>{ L.gmat.uniforms.uOp.value = L.op; });
     // month labels: far side while riding, near side on the map and ring
     const mo = state.view==='ride' ? -(EDGE+16) : EDGE+10;
     if (mo !== mOff){ busy = true; mOff = approach(mOff, mo, reduce?1:Math.min(1,dt*5), 0.01); layoutMonths(); }
@@ -1600,8 +1704,9 @@ function init3D(){
       beam.position.set(st.base.x, 30, st.base.z); beam.scale.set(1, 60, 1); beamMat.color.copy(st.col);
       beamMat.opacity = approach(beamMat.opacity, 0.13, reduce?1:0.1, 0.003); if (beamMat.opacity !== 0.13) busy = true;
       beam.visible = halo.visible = true;
+      if (!reduce){ const p = (atime*0.55) % 1; ripple.visible = true; ripple.position.set(st.base.x, 0.5, st.base.z); ripple.scale.setScalar(st.s*(2.4 + 7*p)); rippleMat.color.copy(st.col); rippleMat.opacity = (1-p)*(1-p)*0.7; }
     } else {
-      haloMat.opacity = 0; halo.visible = false;
+      haloMat.opacity = 0; halo.visible = false; ripple.visible = false;
       beamMat.opacity = beamMat.opacity > 0.01 ? beamMat.opacity*0.85 : 0; beam.visible = beamMat.opacity > 0;
       if (beam.visible) busy = true;
     }

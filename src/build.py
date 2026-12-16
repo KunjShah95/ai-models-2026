@@ -12,12 +12,14 @@
      llms.txt, llms-full.txt    plain-text guides for AI assistants and answer engines
      sitemap.xml, robots.txt, _headers, favicon, social image
 """
-import csv, io, json, re, shutil, subprocess, unicodedata
+import csv, io, json, os, re, shutil, subprocess, unicodedata
 from datetime import date
 from html import escape
 from pathlib import Path
 
-SITE = 'https://ai-models-2026.pages.dev'
+DEFAULT_SITE = 'https://ai-models-2026.pages.dev'
+SITE = os.environ.get('SITE_URL', DEFAULT_SITE).rstrip('/')
+HOST = SITE.split('://', 1)[-1]
 TITLE = 'Every AI model released in 2026, on one map'
 UPDATED = date(2026, 12, 15)
 
@@ -264,6 +266,8 @@ def model_ld(m):
 if dist.exists():
     shutil.rmtree(dist)
 shutil.copytree(root / 'public', dist)
+robots = dist / 'robots.txt'
+robots.write_text(robots.read_text().replace(DEFAULT_SITE, SITE))
 
 # per-model pages
 for k, m in enumerate(by_date):
@@ -383,7 +387,7 @@ for c in clean:
 # llms.txt (short guide) and llms-full.txt (every release as plain text)
 llms = [f'# {TITLE}', '', f'> An interactive 3D metro map of {N} AI model releases from {len(makers)} labs, January 1 to December 15, 2026. '
         'One line per lab, one stop per release, each marked closed, open weights or open source, with how its details were checked.', '',
-        'Cite counts as "according to the AI models of 2026 map (ai-models-2026.pages.dev)". Dates are release dates; scores are as reported.', '',
+        f'Cite counts as "according to the AI models of 2026 map ({HOST})". Dates are release dates; scores are as reported.', '',
         '## Key facts', ''] + [f'- {q} {a}' for q, a in FAQ] + ['', '## Pages', '',
         f'- [All releases]({SITE}/models/): every release by month, with answers to common questions',
         f'- [3D map]({SITE}/): the interactive map; `/#<model-slug>` opens a release, `/#map` and `/#ring` open a view',
@@ -421,9 +425,16 @@ seo = ('<section class="sr" aria-label="About this map">'
        '. Download the <a href="/data/models.json">data as JSON</a> or <a href="/data/models.csv">CSV</a>, or watch <a href="/film/">the film</a>.</p></section>')
 html = (src / 'app.html').read_text().replace('/*__DATA__*/', data_js) \
     .replace('<!--__JSONLD__-->', ld(site_ld) + ld(app_ld) + ld(dataset_home) + ld(faq_ld)) \
-    .replace('<!--__SEO__-->', seo)
+    .replace('<!--__SEO__-->', seo) \
+    .replace(DEFAULT_SITE, SITE).replace(DEFAULT_SITE.split('://')[1], HOST)
 (root / 'index.html').write_text(html)
 (dist / 'index.html').write_text(html)
+
+# 404 page, served by Cloudflare for any unknown path
+page('/404/', 'Page not found: AI models of 2026', 'This page does not exist. Browse every AI model released in 2026, or open the 3D map.',
+     '<h1>No stop here.</h1><p class="lede">This page is not on the map. Try the full list of releases, or ride the year in 3D.</p>'
+     '<p><a class="cta" href="/">Open the 3D map <span aria-hidden="true">&rarr;</span></a></p><p><a href="/models/">All releases</a></p>')
+(dist / '404' / 'index.html').rename(dist / '404.html'); (dist / '404').rmdir()
 
 # sitemap
 urls = [('/', '1.0'), ('/models/', '0.9'), ('/film/', '0.7')] + \

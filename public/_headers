@@ -17,10 +17,6 @@
 /og.png
   Cache-Control: public, max-age=86400
 
-# Preview deployments should not be indexed
-https://:branch.ai-models-2026.pages.dev/*
-  X-Robots-Tag: noindex
-
 /data/*
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=3600
