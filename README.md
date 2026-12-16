@@ -12,41 +12,54 @@ An interactive 3D map of AI model releases from January 1 to December 15, 2026, 
 
 Built with [Three.js](https://threejs.org) 0.160, loaded from jsDelivr. No build step is needed to host it: `index.html` is the whole site.
 
+## The film
+
+A one-minute directed tour, built into the page: press **Film** in the header or open `/#film`. The camera rides the year like a train and eases into the stations that tell the story (February 12, five releases in a day; GPT-5.5 and DeepSeek V4 a day apart; two open models in two days in July; GPT-6 Astra; November, the busiest month), pulls up to the map, bends it into the ring, and counts the open releases in each half of the year. Type comes in word by word over the live scene, with letterboxing, vignette and fades. Every number in it is computed from `src/data.js`.
+
+The same timeline renders to video, frame by frame (1080p, 30 fps), into `media/ai-models-2026-film.mp4`. It has a voiceover by ElevenLabs and a music bed composed in code; the script, timings, mix notes and credits are in `media/film-voiceover.md`, subtitles in `media/film-voiceover.srt`, and the audio tools in `tools/film/` (`voice.py`, `music.py`). The video stays in the repo and is not deployed; `/film/` on the site plays the film live in 3D.
+
+```bash
+tools/film/render.sh
+```
+
+## Search, answer engines and AI assistants
+
+`python3 src/build.py` also generates a crawlable site around the 3D map:
+
+- `/models/`: every release by month, a lab table, and short factual answers to common questions (FAQPage, Dataset and ItemList structured data)
+- `/models/<slug>/`: one page per release with its details, scores, same-day releases and neighbours (SoftwareApplication and BreadcrumbList)
+- `/labs/<key>/`: one page per lab line
+- `/film/`: what happens in the film, with a link that plays it live
+- `/data/models.json` and `/data/models.csv`: the dataset, MIT, open to cross-origin requests
+- `/llms.txt` and `/llms-full.txt`: plain-text guides for AI assistants, with citable facts
+- `sitemap.xml` listing every page; the home page carries WebSite, WebApplication, Dataset and FAQPage data and a summary with links
+
 ## Edit the data
 
-Model data lives in `src/data.js` and the page template in `src/app.html`. Static files (headers, favicon, social image, robots, sitemap) live in `public/`. After editing, rebuild:
+Model data lives in `src/data.js` and the page template in `src/app.html`. Static files (headers, favicon, social image, robots) live in `public/`. After editing, rebuild:
 
 ```bash
 python3 src/build.py
 ```
 
-That writes `index.html` (the whole site in one file) and assembles `dist/`, which is what Cloudflare Pages serves. Commit `index.html` too: CI fails if it is stale.
+That writes `index.html` (the whole site in one file) and assembles `dist/`, which is what Cloudflare serves. Commit `index.html` too: CI fails if it is stale.
 
-## Deploy on Cloudflare Pages
+## Deploy on Cloudflare (Workers Builds)
 
-**Live:** https://ai-models-2026.pages.dev (once the first deploy has run)
+The repo is connected to Cloudflare Workers Builds as the worker `modelsrelease2026`. Every push to `main` deploys to production, and other branches get preview versions. `wrangler.toml` holds everything the build needs:
 
-Every push deploys automatically through `.github/workflows/deploy.yml`:
+- `[build] command = "python3 src/build.py"` builds `dist/` before deploy, so the dashboard's build command can stay empty and the deploy command stays `npx wrangler deploy`.
+- `[assets] directory = "./dist"` serves the site as static assets, with `404.html` for unknown paths and clean trailing-slash URLs.
 
-| Push to | Goes to |
-| --- | --- |
-| `main` | production, `https://ai-models-2026.pages.dev` |
-| any other branch | a preview at `https://<branch>.ai-models-2026.pages.dev`, linked in a comment on the branch's open pull request |
-
-One-time setup, in the GitHub repo under Settings → Secrets and variables → Actions:
-
-- `CLOUDFLARE_API_TOKEN`: create at dash.cloudflare.com → My Profile → API Tokens, with the **Cloudflare Pages: Edit** permission
-- `CLOUDFLARE_ACCOUNT_ID`: shown on the right of the Workers & Pages overview page
-
-The workflow creates the Pages project on its first run. To deploy by hand instead:
+To deploy by hand:
 
 ```bash
-python3 src/build.py && npx wrangler pages deploy dist --project-name ai-models-2026
+npx wrangler deploy
 ```
 
-Using Cloudflare's Git integration instead of Actions? Use build command `python3 src/build.py` and output directory `dist`.
+Set the site's public URL (used for canonical links, the sitemap, JSON-LD and `llms.txt`) with the build variable `SITE_URL` in the worker's Settings → Build → Variables, for example `https://modelsrelease2026.<subdomain>.workers.dev` or a custom domain. Also update the canonical and Open Graph URLs in `src/app.html` and `public/robots.txt` to match.
 
-`public/_headers` sets security headers (a CSP that allows only jsDelivr for three.js and Google Fonts), caching, and `noindex` on preview URLs. If the project ends up with a different name or a custom domain, update the URLs in `src/app.html` (canonical and Open Graph), `public/robots.txt` and `public/sitemap.xml`.
+`public/_headers` sets security headers (a CSP that allows only jsDelivr for three.js and Google Fonts), caching, and CORS on `/data/*`.
 
 ## Tests
 
