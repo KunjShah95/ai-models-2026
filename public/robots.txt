@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ai-models-2026.pages.dev/sitemap.xml
+Sitemap: https://modelsrelease2026.gujrera-docs-worker.workers.dev/sitemap.xml

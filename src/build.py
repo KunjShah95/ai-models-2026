@@ -1,8 +1,9 @@
 """Builds the site.
 
-1. Puts the model data (data.js) into the page template (app.html), adds structured data and a
-   crawlable summary, and writes index.html at the repo root.
-2. Assembles dist/, which Cloudflare Pages serves:
+1. Takes the React app's single-file build (web/dist/index.html), stamps in structured data and a
+   crawlable summary, and writes index.html at the repo root. Build the app first:
+   npm --prefix web run build
+2. Assembles dist/, which Cloudflare serves:
      index.html                 the 3D map
      models/                    every release as a list, with answers to common questions
      models/<slug>/             one page per release
@@ -17,18 +18,17 @@ from datetime import date
 from html import escape
 from pathlib import Path
 
-DEFAULT_SITE = 'https://ai-models-2026.pages.dev'
+DEFAULT_SITE = 'https://modelsrelease2026.gujrera-docs-worker.workers.dev'
 SITE = os.environ.get('SITE_URL', DEFAULT_SITE).rstrip('/')
 HOST = SITE.split('://', 1)[-1]
 TITLE = 'Every AI model released in 2026, on one map'
-UPDATED = date(2026, 12, 15)
+UPDATED = date(2026, 12, 18)
 
 src = Path(__file__).resolve().parent
 root = src.parent
 dist = root / 'dist'
 
 # ---------- data ----------
-data_js = (src / 'data.js').read_text()
 raw = subprocess.run(['node', '-e', 'global.window={};eval(require("fs").readFileSync(process.argv[1],"utf8"));'
                       'process.stdout.write(JSON.stringify({labs:window.LABS,models:window.MODELS}))', str(src / 'data.js')],
                      check=True, capture_output=True, text=True).stdout
@@ -92,7 +92,7 @@ busiest_day = max(day_n, key=lambda d: day_n[d])
 
 FAQ = [
     ('How many AI models were released in 2026?',
-     f"This map counts {N} AI model releases from {len(makers)} labs between January 1 and December 15, 2026: "
+     f"This map counts {N} AI model releases from {len(makers)} labs between January 1 and December 18, 2026: "
      f"{acc_n['closed']} closed, {acc_n['open-weights']} open weights and {acc_n['open-source']} open source."),
     ('Which AI lab released the most models in 2026?',
      f"{ranked_labs[0]['name']} released the most, with {lab_n[ranked_labs[0]['key']]} releases, followed by "
@@ -222,14 +222,14 @@ def page(path, title, desc, body, schemas=(), crumbs=None):
 </main>
 <div class="wrap"><footer>
 <a href="/">Open the 3D map</a><a href="/models/">All {N} releases</a><a href="/data/models.json">Data (JSON)</a><a href="/data/models.csv">Data (CSV)</a><a href="/llms.txt">llms.txt</a>
-<p>Data covers January 1 to December 15, 2026, last updated {UPDATED:%B %-d, %Y}. Each release says how its details were checked. MIT licence.</p>
+<p>Data covers January 1 to December 18, 2026, last updated {UPDATED:%B} {UPDATED.day}, {UPDATED.year}. Each release says how its details were checked. MIT licence.</p>
 </footer></div>
 </body>
 </html>
 """
     out = dist / path.strip('/') / 'index.html' if path != '/' else dist / 'index.html'
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(html)
+    out.write_text(html, encoding='utf-8')
     return url
 
 
@@ -329,17 +329,17 @@ faq_ld = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
     {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in FAQ]}
 dataset_ld = {
     '@context': 'https://schema.org', '@type': 'Dataset', 'name': 'AI model releases of 2026',
-    'description': f'{N} AI model releases from {len(makers)} labs, January 1 to December 15, 2026, with release date, lab, access (closed, open weights or open source), '
+    'description': f'{N} AI model releases from {len(makers)} labs, January 1 to December 18, 2026, with release date, lab, access (closed, open weights or open source), '
                    'licence, modality, reported benchmark scores, price, context window, source and how each entry was checked.',
     'url': SITE + '/models/', 'license': 'https://opensource.org/licenses/MIT', 'isAccessibleForFree': True,
-    'temporalCoverage': '2026-01-01/2026-12-15', 'dateModified': UPDATED.isoformat(),
+    'temporalCoverage': '2026-01-01/2026-12-18', 'dateModified': UPDATED.isoformat(),
     'keywords': ['AI models', 'LLM releases', '2026', 'open weights', 'open source AI', 'AI labs'],
     'creator': {'@type': 'Organization', 'name': 'AI models of 2026', 'url': SITE},
     'distribution': [{'@type': 'DataDownload', 'encodingFormat': 'application/json', 'contentUrl': SITE + '/data/models.json'},
                      {'@type': 'DataDownload', 'encodingFormat': 'text/csv', 'contentUrl': SITE + '/data/models.csv'}],
     'variableMeasured': ['release date', 'lab', 'access', 'licence', 'modality', 'benchmark scores', 'price', 'context window']}
 body = [f'<h1>Every AI model released in 2026</h1>',
-        f'<p class="lede">{N} releases from {len(makers)} labs, January 1 to December 15, 2026: {acc_n["closed"]} closed, '
+        f'<p class="lede">{N} releases from {len(makers)} labs, January 1 to December 18, 2026: {acc_n["closed"]} closed, '
         f'{acc_n["open-weights"]} open weights and {acc_n["open-source"]} open source. Each one links to its own page.</p>',
         '<a class="cta" href="/">Open the 3D map <span aria-hidden="true">&rarr;</span></a>',
         '<h2>Quick answers</h2><dl class="faq">' + ''.join(f'<dt>{escape(q)}</dt><dd>{escape(a)}</dd>' for q, a in FAQ) + '</dl>',
@@ -375,17 +375,17 @@ fields = ['name', 'maker_name', 'lab', 'date', 'monthOnly', 'access', 'license',
 clean = [{('maker' if f == 'maker_name' else f): m.get(f) for f in fields} | {'url': f"{SITE}/models/{m['slug']}/"} for m in by_date]
 (dist / 'data').mkdir(exist_ok=True)
 (dist / 'data' / 'models.json').write_text(json.dumps({'title': 'AI model releases of 2026', 'source': SITE, 'license': 'MIT',
-                                                       'coverage': '2026-01-01 to 2026-12-15', 'updated': UPDATED.isoformat(), 'count': N, 'models': clean}, indent=1, ensure_ascii=False))
+                                                       'coverage': '2026-01-01 to 2026-12-18', 'updated': UPDATED.isoformat(), 'count': N, 'models': clean}, indent=1, ensure_ascii=False), encoding='utf-8')
 buf = io.StringIO()
 w = csv.writer(buf)
 w.writerow(['name', 'maker', 'lab', 'date', 'date_month_only', 'access', 'license', 'makes', 'tier', 'summary', 'capabilities', 'scores', 'price', 'context', 'source', 'checked', 'url'])
 for c in clean:
     w.writerow([c['name'], c['maker'], c['lab'], c['date'], bool(c['monthOnly']), c['access'], c['license'] or '', ';'.join(c['makes']), c['tier'], c['summary'],
                 ';'.join(c['capabilities'] or []), ';'.join(f'{a}={b}' for a, b in (c['scores'] or [])), c['price'] or '', c['context'] or '', c['source'] or '', c['checked'], c['url']])
-(dist / 'data' / 'models.csv').write_text(buf.getvalue())
+(dist / 'data' / 'models.csv').write_text(buf.getvalue(), encoding='utf-8')
 
 # llms.txt (short guide) and llms-full.txt (every release as plain text)
-llms = [f'# {TITLE}', '', f'> An interactive 3D metro map of {N} AI model releases from {len(makers)} labs, January 1 to December 15, 2026. '
+llms = [f'# {TITLE}', '', f'> An interactive 3D metro map of {N} AI model releases from {len(makers)} labs, January 1 to December 18, 2026. '
         'One line per lab, one stop per release, each marked closed, open weights or open source, with how its details were checked.', '',
         f'Cite counts as "according to the AI models of 2026 map ({HOST})". Dates are release dates; scores are as reported.', '',
         '## Key facts', ''] + [f'- {q} {a}' for q, a in FAQ] + ['', '## Pages', '',
@@ -395,8 +395,8 @@ llms = [f'# {TITLE}', '', f'> An interactive 3D metro map of {N} AI model releas
        [f'- [{l["name"]}]({SITE}/labs/{l["key"]}/): {lab_n[l["key"]]} releases' for l in LABS] + \
        ['', '## Data', '', f'- [models.json]({SITE}/data/models.json)', f'- [models.csv]({SITE}/data/models.csv)', '',
         '## Optional', '', f'- [llms-full.txt]({SITE}/llms-full.txt): every release as plain text']
-(dist / 'llms.txt').write_text('\n'.join(llms) + '\n')
-full = [f'# {TITLE}: every release', '', f'{N} releases, {UPDATED:%B %-d, %Y}. Source: {SITE}', '']
+(dist / 'llms.txt').write_text('\n'.join(llms) + '\n', encoding='utf-8')
+full = [f'# {TITLE}: every release', '', f'{N} releases, {UPDATED:%B} {UPDATED.day}, {UPDATED.year}. Source: {SITE}', '']
 for mo in range(12):
     ms = [m for m in by_date if m['d'].month == mo + 1]
     full += [f'## {MONTHS[mo]} 2026 ({len(ms)})', '']
@@ -409,7 +409,7 @@ for mo in range(12):
         if m.get('price'):
             full.append(f"Price per 1M tokens (in/out): {m['price']}.")
         full.append(f"{CHECK[m['checked']]} {SITE}/models/{m['slug']}/\n")
-(dist / 'llms-full.txt').write_text('\n'.join(full))
+(dist / 'llms-full.txt').write_text('\n'.join(full), encoding='utf-8')
 
 # home page: the 3D map, with structured data and a crawlable summary
 site_ld = {'@context': 'https://schema.org', '@type': 'WebSite', 'name': TITLE, 'url': SITE + '/', 'inLanguage': 'en',
@@ -423,12 +423,18 @@ seo = ('<section class="sr" aria-label="About this map">'
        '<p>Browse <a href="/models/">every release as a page</a>, by lab: ' +
        ', '.join(f'<a href="/labs/{l["key"]}/">{escape(l["name"])}</a>' for l in LABS) +
        '. Download the <a href="/data/models.json">data as JSON</a> or <a href="/data/models.csv">CSV</a>, or watch <a href="/film/">the film</a>.</p></section>')
-html = (src / 'app.html').read_text().replace('/*__DATA__*/', data_js) \
+# The interactive map is the React + TypeScript app in web/. Its Vite build writes one
+# self-contained index.html; this step only stamps in the structured data and SEO block.
+web_index = root / 'web' / 'dist' / 'index.html'
+if not web_index.exists():
+    raise SystemExit('web/dist/index.html is missing. Build the React app first: npm --prefix web run build')
+html = web_index.read_text(encoding='utf-8') \
     .replace('<!--__JSONLD__-->', ld(site_ld) + ld(app_ld) + ld(dataset_home) + ld(faq_ld)) \
     .replace('<!--__SEO__-->', seo) \
     .replace(DEFAULT_SITE, SITE).replace(DEFAULT_SITE.split('://')[1], HOST)
-(root / 'index.html').write_text(html)
-(dist / 'index.html').write_text(html)
+# Force LF: CI rebuilds on Linux and checks that the committed index.html is byte-identical.
+(root / 'index.html').write_text(html, encoding='utf-8', newline='\n')
+(dist / 'index.html').write_text(html, encoding='utf-8', newline='\n')
 
 # 404 page, served by Cloudflare for any unknown path
 page('/404/', 'Page not found: AI models of 2026', 'This page does not exist. Browse every AI model released in 2026, or open the 3D map.',
@@ -440,7 +446,7 @@ page('/404/', 'Page not found: AI models of 2026', 'This page does not exist. Br
 urls = [('/', '1.0'), ('/models/', '0.9'), ('/film/', '0.7')] + \
        [(f"/labs/{l['key']}/", '0.7') for l in LABS] + [(f"/models/{m['slug']}/", '0.6') for m in by_date]
 (dist / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-                                  ''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{UPDATED.isoformat()}</lastmod><priority>{p}</priority></url>\n' for u, p in urls) + '</urlset>\n')
+                                  ''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{UPDATED.isoformat()}</lastmod><priority>{p}</priority></url>\n' for u, p in urls) + '</urlset>\n', encoding='utf-8')
 
 pages = sum(1 for _ in dist.rglob('index.html'))
 print(f'wrote {root / "index.html"} and {dist}: {pages} pages, {len(urls)} sitemap urls')

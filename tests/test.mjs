@@ -1,9 +1,9 @@
 import chromium from '@sparticuz/chromium';
 import puppeteer from 'puppeteer-core';
 import fs from 'fs';
-const three = fs.readFileSync('node_modules/three/build/three.min.js');
+const three = fs.readFileSync('web/node_modules/three/build/three.min.js');
 const html = fs.readFileSync(new URL('../index.html', import.meta.url));
-const out = '/home/user/browsertest/shots'; fs.mkdirSync(out,{recursive:true});
+const out = 'shots'; fs.mkdirSync(out,{recursive:true});
 const b = await puppeteer.launch({ executablePath: await chromium.executablePath(), args:[...chromium.args,'--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'], headless:'shell' });
 async function run(name, vp, opts={}){
   const p = await b.newPage(); await p.setViewport(vp);

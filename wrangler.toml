@@ -4,7 +4,7 @@ name = "modelsrelease2026"
 compatibility_date = "2026-12-01"
 
 [build]
-command = "python3 src/build.py"
+command = "npm --prefix web ci && npm --prefix web run build && python3 src/build.py"
 
 [assets]
 directory = "./dist"

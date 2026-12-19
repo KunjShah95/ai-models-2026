@@ -1,7 +1,7 @@
 import chromium from '@sparticuz/chromium';
 import puppeteer from 'puppeteer-core';
 import fs from 'fs';
-const three = fs.readFileSync('node_modules/three/build/three.min.js');
+const three = fs.readFileSync('web/node_modules/three/build/three.min.js');
 const html = fs.readFileSync(new URL('../index.html', import.meta.url));
 const b = await puppeteer.launch({ executablePath: await chromium.executablePath(), args:[...chromium.args,'--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'], headless:'shell' });
 const sleep = ms=>new Promise(r=>setTimeout(r,ms));
