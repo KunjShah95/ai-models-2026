@@ -48,7 +48,7 @@ For UI work, `npm --prefix web run dev` serves the app with fast refresh. Static
 
 ## Deploy
 
-The repo is connected to Cloudflare Workers Builds as the worker `modelsrelease2026`; every push to `main` deploys, and other branches get previews. `wrangler.toml` holds the build:
+GitHub Actions deploys every push to `main` to the Cloudflare Worker `modelsrelease2026` (`.github/workflows/deploy.yml`, needs the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets). `wrangler.toml` holds the build:
 
 ```toml
 [build]
