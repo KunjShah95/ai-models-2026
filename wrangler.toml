@@ -2,6 +2,7 @@
 # `npx wrangler deploy` on every push to main: the build below writes dist/, which is served as-is.
 name = "modelsrelease2026"
 compatibility_date = "2026-12-01"
+preview_urls = true
 
 [build]
 command = "npm --prefix web ci && npm --prefix web run build && python3 src/build.py"
