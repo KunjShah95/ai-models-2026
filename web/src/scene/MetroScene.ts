@@ -186,7 +186,7 @@ export class MetroScene implements SceneHandle {
         bg: new THREE.Color(css('--bg')),
         ink: new THREE.Color(css('--ink')),
         muted: new THREE.Color(css('--muted')),
-        line: new THREE.Color(css('--line')),
+        line: new THREE.Color(css('--line-3d')),
         surface: new THREE.Color(css('--surface')),
         body: new THREE.Color(isDark() ? '#e9edf2' : '#ffffff'),
       };
@@ -756,7 +756,8 @@ export class MetroScene implements SceneHandle {
     const goal = { target: new THREE.Vector3(), dist: 200, yaw: -0.55, pitch: 0.42 };
     const rideDefaults = () => (innerWidth <= 820 ? { pitch: 0.62, yaw: -0.95, dist: 250 } : { pitch: 0.55, yaw: -0.55, dist: 215 });
     let userRide = rideDefaults();
-    let freeMap: { target: THREE.Vector3; dist: number; yaw: number; pitch: number } | null = null;
+    // follow: a station the camera keeps tracking (its position is only known once the frame loop has laid it out, and moves while views morph)
+    let freeMap: { target: THREE.Vector3; dist: number; yaw: number; pitch: number; follow?: Station } | null = null;
 
     function fitDist(halfW: number, halfH: number) {
       const vfov = (camera.fov * Math.PI) / 180, a = camera.aspect;
@@ -775,6 +776,7 @@ export class MetroScene implements SceneHandle {
         goal.yaw = userRide.yaw;
         goal.pitch = userRide.pitch;
       } else if (freeMap) {
+        if (freeMap.follow) freeMap.target.copy(freeMap.follow.base);
         goal.target.copy(freeMap.target);
         goal.dist = freeMap.dist;
         goal.yaw = freeMap.yaw;
@@ -832,7 +834,7 @@ export class MetroScene implements SceneHandle {
         userRide.dist = Math.min(userRide.dist, innerWidth <= 820 ? 230 : 185);
       } else if (fly) {
         const st = stationOf.get(m)!;
-        freeMap = { target: st.base.clone(), dist: Math.min(goal.dist, 240), yaw: cam.yaw, pitch: Math.min(cam.pitch, 1.1) };
+        freeMap = { target: st.base.clone(), dist: Math.min(goal.dist, 240), yaw: cam.yaw, pitch: Math.min(cam.pitch, 1.1), follow: st };
       }
     };
     this._onSelChange = () => { stations.forEach((st) => { st.selT = st.m === store.ui.sel ? 1 : 0; }); };
@@ -1009,6 +1011,7 @@ export class MetroScene implements SceneHandle {
     }
     function panBy(dx: number, dy: number) {
       ensureFree();
+      freeMap!.follow = undefined;
       const s = (freeMap!.dist / innerHeight) * 0.85;
       const cy = Math.cos(freeMap!.yaw), sy = Math.sin(freeMap!.yaw);
       freeMap!.target.x -= (dx * cy + (dy * sy) / Math.max(0.3, Math.sin(freeMap!.pitch))) * s;

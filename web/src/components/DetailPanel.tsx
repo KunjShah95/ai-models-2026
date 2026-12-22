@@ -18,11 +18,10 @@ function Score({ k, v }: { k: string; v: string }) {
     <>
       <span className="k">{k}</span>
       <span className="v">{v}</span>
-      {pct !== null && (
-        <div className="bar" aria-hidden="true">
-          <i style={{ '--w': pct + '%' } as CSSProperties} />
-        </div>
-      )}
+      {/* Only percentages get a fill: an index or a multiple has no common scale, so it keeps a bare track for rhythm. */}
+      <div className={'bar' + (pct === null ? ' bare' : '')} aria-hidden="true">
+        {pct !== null && <i style={{ '--w': pct + '%' } as CSSProperties} />}
+      </div>
     </>
   );
 }

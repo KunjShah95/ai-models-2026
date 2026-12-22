@@ -37,6 +37,7 @@
   --ink: #0d1117;
   --muted: #5d6675;
   --line: rgba(13, 17, 23, .09);
+  --line-3d: #d9dee5;   /* opaque, for the WebGL scene */
   --soft: rgba(13, 17, 23, .05);
   --accent: #e4412f;
   --focus: #2f64f0;
@@ -60,6 +61,7 @@
   --ink: #eef2f8;
   --muted: #8d98a9;
   --line: rgba(255, 255, 255, .08);
+  --line-3d: #242c39;   /* opaque, for the WebGL scene */
   --soft: rgba(255, 255, 255, .055);
   --accent: #ff7157;
   --focus: #86adff;
@@ -342,6 +344,7 @@ kbd {
   transform-origin: left; animation: growBar 900ms var(--ease-out) both;
   box-shadow: 0 0 12px color-mix(in srgb, var(--lab, #fff) 60%, transparent);
 }
+.bench .bar.bare { height: 1px; background: var(--line); margin-top: 2px; }
 @keyframes growBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
 .facts { display: grid; grid-template-columns: auto 1fr; gap: 7px 14px; font-size: 12.5px; }
