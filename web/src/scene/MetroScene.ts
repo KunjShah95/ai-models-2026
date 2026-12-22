@@ -215,6 +215,7 @@ export class MetroScene implements SceneHandle {
 
     let shadowKey = '';
     const cam = { target: new THREE.Vector3(), dist: 200, yaw: -0.55, pitch: 0.42 };
+    let viewShift = 0, viewW = 0, viewH = 0;
 
     function fitShadow() {
       const half = Math.max(90, Math.min(560, cam.dist * 0.62));
@@ -768,8 +769,8 @@ export class MetroScene implements SceneHandle {
       if (store.ui.view === 'ride') {
         pos(null, store.T, tmp);
         const panelOpen = store.ui.panelOpen;
-        const tz = store.ui.sel ? stationOf.get(store.ui.sel)!.base.z * 0.7 : narrow ? 10 : 0;
-        goal.target.set(tmp.x + (narrow ? 34 : panelOpen ? 70 : 40), 0, tz);
+        const tz = store.ui.sel ? stationOf.get(store.ui.sel)!.base.z : narrow ? 10 : 0;
+        goal.target.set(tmp.x + (narrow ? 34 : panelOpen ? 0 : 40), 0, tz);
         goal.dist = userRide.dist;
         goal.yaw = userRide.yaw;
         goal.pitch = userRide.pitch;
@@ -780,12 +781,12 @@ export class MetroScene implements SceneHandle {
         goal.pitch = freeMap.pitch;
       } else if (store.ui.view === 'map') {
         // keep the year centred in the space the detail panel leaves free
-        goal.target.set(-46 - (store.ui.panelOpen && !narrow ? 75 : 0), 0, 12);
+        goal.target.set(-46, 0, 12);
         goal.yaw = 0;
         goal.pitch = narrow ? 1.25 : 1.08;
         goal.dist = fitDist(415, 130);
       } else {
-        goal.target.set(store.ui.panelOpen && !narrow ? -110 : 0, 0, 22);
+        goal.target.set(0, 0, 22);
         goal.yaw = 0;
         goal.pitch = 1.45;
         goal.dist = Math.max(fitDist(350, 0) * (narrow ? 1.2 : 1.06), fitDist(0, 350) * 1.42);
@@ -1367,6 +1368,23 @@ export class MetroScene implements SceneHandle {
         cam.dist = goal.dist;
         cam.yaw = goal.yaw;
         cam.pitch = goal.pitch;
+      }
+      // Frame the scene in the space the open panels leave free: shift the projection centre, not the world.
+      {
+        const wide = innerWidth > 820 && !store.ui.film;
+        const edge = 26; // viewport edge + bezel
+        const left = wide && store.ui.filtersOpen ? 304 + edge : 0;
+        const right = wide && store.ui.panelOpen ? Math.min(392, innerWidth * 0.34) + edge : 0;
+        const want = (right - left) / 2;
+        const prev = viewShift;
+        viewShift = reduce || Math.abs(want - viewShift) < 0.4 ? want : viewShift + (want - viewShift) * (1 - Math.exp(-dt * 5));
+        if (viewShift !== want) busy = true;
+        const w = canvas.clientWidth, h = canvas.clientHeight;
+        if (viewShift !== prev || viewW !== w || viewH !== h) {
+          viewW = w; viewH = h;
+          if (Math.abs(viewShift) < 0.01) camera.clearViewOffset();
+          else camera.setViewOffset(w, h, viewShift, 0, w, h);
+        }
       }
       applyCam();
       const fog = scene.fog as THREE.Fog;

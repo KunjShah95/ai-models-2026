@@ -119,49 +119,54 @@ FAQ = [
 
 # ---------- shared page shell ----------
 CSS = """
-:root{--bg:#f6f7f9;--surface:#fff;--ink:#111418;--muted:#5a6270;--line:#e1e4e8;--soft:#eef0f3;--focus:#0a5cff;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#0e1116;--surface:#161b22;--ink:#eef1f4;--muted:#9aa3ad;--line:#2a313b;--soft:#1d232c;--focus:#4d8bff;color-scheme:dark}}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+:root{--bg:#eef0f3;--surface:#fff;--ink:#0d1117;--muted:#5d6675;--line:rgba(13,17,23,.1);--soft:rgba(13,17,23,.05);--focus:#2f64f0;--accent:#e4412f;--glass:rgba(250,251,253,.78);--shell:rgba(18,24,36,.045);color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#080b10;--surface:#0f141b;--ink:#eef2f8;--muted:#8d98a9;--line:rgba(255,255,255,.09);--soft:rgba(255,255,255,.055);--focus:#86adff;--accent:#ff7157;--glass:rgba(10,14,20,.7);--shell:rgba(255,255,255,.045);color-scheme:dark}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;
+ background-image:radial-gradient(60% 40% at 50% -8%,color-mix(in srgb,var(--accent) 12%,transparent),transparent 70%);background-repeat:no-repeat}
 a{color:inherit;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);text-underline-offset:3px}
 a:hover{text-decoration-color:currentColor}
-:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:6px}
 .wrap{max-width:860px;margin:0 auto;padding:0 20px}
-header.site{border-bottom:1px solid var(--line);background:var(--surface)}
-header.site .wrap{display:flex;align-items:center;gap:12px;height:60px}
-header.site .home{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;text-decoration:none}
-header.site nav{margin-left:auto;display:flex;gap:18px;font-size:14px;font-weight:600;color:var(--muted)}
-header.site nav a{text-decoration:none}header.site nav a:hover{color:var(--ink)}
-.crumbs{font-size:13px;color:var(--muted);margin:28px 0 0}
+header.site{position:sticky;top:14px;z-index:5;margin:14px auto 0;max-width:880px;width:calc(100% - 24px);border-radius:22px;background:var(--glass);
+ -webkit-backdrop-filter:blur(24px) saturate(1.5);backdrop-filter:blur(24px) saturate(1.5);box-shadow:0 0 0 1px var(--line),0 0 0 5px var(--shell),0 0 0 6px var(--line)}
+header.site .wrap{display:flex;align-items:center;gap:12px;height:56px}
+header.site .home{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.02em;text-decoration:none}
+header.site nav{margin-left:auto;display:flex;gap:6px;font-size:13px;font-weight:550;color:var(--muted)}
+header.site nav a{text-decoration:none;padding:7px 13px;border-radius:999px;transition:background .25s cubic-bezier(.23,1,.32,1),color .25s}
+header.site nav a:hover{color:var(--ink);background:var(--soft)}
+.crumbs{font:500 11px/1.4 "Geist Mono",ui-monospace,monospace;letter-spacing:.04em;color:var(--muted);margin:44px 0 0}
 .crumbs a{text-decoration:none}.crumbs a:hover{text-decoration:underline}
-h1{font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-.035em;margin:10px 0 8px;font-weight:800}
-h2{font-size:22px;letter-spacing:-.02em;margin:40px 0 12px}
-.lede{font-size:19px;color:var(--muted);margin:0 0 20px;max-width:62ch}
-.meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
-.tag{font-size:13px;font-weight:700;border-radius:6px;padding:3px 9px;background:var(--soft)}
-.tag.os{background:var(--ink);color:var(--bg)}.tag.ow{border:1.5px dashed var(--ink);background:none;padding:1.5px 7.5px}
+h1{font-size:clamp(36px,6vw,64px);line-height:1;letter-spacing:-.045em;margin:14px 0 12px;font-weight:600;text-wrap:balance}
+h2{font-size:24px;letter-spacing:-.03em;margin:56px 0 14px;font-weight:600}
+.lede{font-size:19px;color:var(--muted);margin:0 0 22px;max-width:62ch;text-wrap:pretty}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.tag{font:500 11.5px "Geist Mono",ui-monospace,monospace;letter-spacing:.03em;border-radius:999px;padding:5px 12px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
+.tag.os{background:var(--ink);color:var(--bg)}.tag.ow{box-shadow:inset 0 0 0 1px var(--ink);background:none}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:1px;background:var(--c)}
 @media (prefers-color-scheme:dark){.dot{background:var(--cd,var(--c))}}
-.cta{display:inline-flex;align-items:center;gap:10px;margin:8px 0 6px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;padding:11px 18px;border-radius:10px;transition:transform .14s}
-.cta:hover{transform:translateY(-1px)}.cta:active{transform:scale(.98)}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:6px 20px;margin:12px 0}
-dl.facts{display:grid;grid-template-columns:minmax(120px,auto) 1fr;gap:10px 20px;margin:14px 0}
-dl.facts dt{color:var(--muted)}dl.facts dd{margin:0;font-weight:600}
+.cta{display:inline-flex;align-items:center;gap:10px;margin:8px 0 6px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;padding:12px 22px;border-radius:999px;
+ transition:transform .35s cubic-bezier(.32,.72,0,1),box-shadow .35s;box-shadow:0 10px 28px -12px color-mix(in srgb,var(--ink) 60%,transparent)}
+.cta:hover{transform:translateY(-2px)}.cta:active{transform:scale(.97)}
+.card{background:var(--surface);border-radius:22px;padding:8px 24px;margin:14px 0;box-shadow:0 0 0 1px var(--line),0 0 0 6px var(--shell),0 24px 60px -34px rgba(0,0,0,.35)}
+dl.facts{display:grid;grid-template-columns:minmax(120px,auto) 1fr;gap:12px 22px;margin:16px 0}
+dl.facts dt{color:var(--muted)}dl.facts dd{margin:0;font-weight:550}
 table{width:100%;border-collapse:collapse;font-size:15px}
-td,th{padding:10px 8px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
-th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-top:0}
-td.n{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+td,th{padding:11px 8px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+th{font:500 10.5px "Geist Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border-top:0}
+td.n{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
 .list{list-style:none;padding:0;margin:0}
-.list li{display:grid;grid-template-columns:76px 1fr auto;gap:12px;align-items:baseline;padding:10px 0;border-top:1px solid var(--line)}
+.list li{display:grid;grid-template-columns:76px 1fr auto;gap:12px;align-items:baseline;padding:11px 0;border-top:1px solid var(--line)}
 .list li:first-child{border-top:0}
-.list .d{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.list .d{color:var(--muted);font:500 12px "Geist Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
 .list .x{color:var(--muted);font-size:13px;text-align:right}
-.list a{font-weight:700;text-decoration:none}.list a:hover{text-decoration:underline}
-.faq dt{font-weight:700;margin-top:18px}.faq dd{margin:4px 0 0;color:var(--muted)}
-.pager{display:flex;justify-content:space-between;gap:12px;margin:36px 0 0;font-weight:600}
-footer{margin:64px 0 40px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.list a{font-weight:600;text-decoration:none}.list a:hover{text-decoration:underline}
+.faq dt{font-weight:600;margin-top:20px}.faq dd{margin:4px 0 0;color:var(--muted)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin:40px 0 0;font-weight:550}
+footer{margin:72px 0 40px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
 footer a{margin-right:14px}
-@media (max-width:560px){.list li{grid-template-columns:62px 1fr}.list .x{grid-column:2;text-align:left;margin-top:-6px}header.site nav{gap:12px}}
+@media (max-width:560px){.list li{grid-template-columns:62px 1fr}.list .x{grid-column:2;text-align:left;margin-top:-6px}header.site nav a{padding:7px 9px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 """
 
 MARK = ('<svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true"><path d="M3 22 L11 14 H19 L27 6" fill="none" stroke="#e6261f" stroke-width="4" '
@@ -209,7 +214,7 @@ def page(path, title, desc, body, schemas=(), crumbs=None):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>{CSS}</style>
 {''.join(ld(s) for s in schemas)}
 </head>

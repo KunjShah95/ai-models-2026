@@ -550,6 +550,9 @@ kbd {
   }
 }
 
+/* the hint would sit under an open panel: drop it while one is showing */
+#app:has(#panel:not(.closed)) #hint, #app:has(#filters:not(.closed)) #hint, #app:has(#list) #hint { opacity: 0; pointer-events: none; }
+
 /* ---------- film ---------- */
 #filmLayer {
   position: absolute; inset: 0; z-index: 30; pointer-events: none; display: none; overflow: hidden;
