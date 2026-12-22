@@ -529,6 +529,27 @@ kbd {
 #loading .lb { width: 220px; height: 4px; border-radius: 3px; background: var(--soft); overflow: hidden; }
 #loading .lb i { display: block; height: 100%; width: 34%; border-radius: 3px; background: var(--accent); transition: width .5s var(--ease-out); }
 
+/* ---------- signature: the moving border + cursor spotlight ----------
+   One loud idea (a lab-coloured light orbiting the open station card),
+   one quiet one (a soft spotlight under the cursor on glass surfaces). */
+@property --ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+#panel::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none; z-index: 2;
+  background: conic-gradient(from var(--ang), transparent 0 58%, color-mix(in srgb, var(--lab, var(--accent)) 85%, transparent) 80%, #fff 90%, transparent 96%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: orbitBorder 6s linear infinite;
+}
+#panel.closed::after { animation: none; }
+@keyframes orbitBorder { to { --ang: 360deg; } }
+
+@media (hover: hover) and (pointer: fine) {
+  .bento-tile:hover, .tbtn:not([aria-pressed="true"]):not(.wide):hover, .chip:hover, .lrow:hover, .caps li:hover, .seg:hover {
+    background-image: radial-gradient(150px circle at var(--mx, 50%) var(--my, 50%),
+      color-mix(in srgb, var(--lab, var(--accent)) 20%, transparent), transparent 72%);
+  }
+}
+
 /* ---------- film ---------- */
 #filmLayer {
   position: absolute; inset: 0; z-index: 30; pointer-events: none; display: none; overflow: hidden;

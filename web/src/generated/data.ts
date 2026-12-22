@@ -1623,6 +1623,31 @@ export const MODELS: Model[] = [
   "checked": "official"
  },
  {
+  "name": "Muse Realtime Voice 1.0",
+  "lab": "meta",
+  "date": "2026-12-17",
+  "access": "closed",
+  "makes": [
+   "audio"
+  ],
+  "tier": 2,
+  "summary": "Speech-to-speech model for agent conversations that keeps talking while a Muse model or your own agent works in the background.",
+  "capabilities": [
+   "Asynchronous delegation to a text model or your own agent",
+   "200+ preset voices, trained on 70+ languages",
+   "Meta Model API, LiveKit and Pipecat"
+  ],
+  "scores": [
+   [
+    "Artificial Analysis Speech-to-Speech Index",
+    "87"
+   ]
+  ],
+  "price": "$1.41 per hour of input audio",
+  "source": "research.meta.ai",
+  "checked": "official"
+ },
+ {
   "name": "Muse Ember",
   "lab": "meta",
   "date": "2026-11-09",
@@ -2883,6 +2908,24 @@ export const MODELS: Model[] = [
   "checked": "trackers"
  },
  {
+  "name": "Seedance 2.6 Flash",
+  "lab": "bytedance",
+  "date": "2026-12-18",
+  "access": "closed",
+  "makes": [
+   "video"
+  ],
+  "tier": 3,
+  "summary": "Seedance 2.6 quality in less time and at lower cost.",
+  "capabilities": [
+   "Up to 30 seconds at 720p or 1080p",
+   "Image, video and audio references",
+   "Video from $0.10 per second"
+  ],
+  "source": "llmgateway.io",
+  "checked": "trackers"
+ },
+ {
   "name": "Seed Audio 1.5",
   "lab": "bytedance",
   "date": "2026-11-30",
@@ -3685,6 +3728,25 @@ export const MODELS: Model[] = [
    "Agent and Orchestrator API"
   ],
   "source": "Hugging Face card",
+  "checked": "official"
+ },
+ {
+  "name": "Deepgram Flux 1.5",
+  "lab": "others",
+  "maker": "Deepgram",
+  "date": "2026-12-17",
+  "access": "closed",
+  "makes": [
+   "audio"
+  ],
+  "tier": 3,
+  "summary": "Streaming speech-to-text with cross-turn context and a multilingual model covering 55 languages.",
+  "capabilities": [
+   "flux-general-multi-v1.5 supports 55 languages, up from 10",
+   "flux-general-en-v1.5 for English",
+   "Versioned model names"
+  ],
+  "source": "developers.deepgram.com",
   "checked": "official"
  },
  {

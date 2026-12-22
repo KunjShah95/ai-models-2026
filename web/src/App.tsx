@@ -76,6 +76,22 @@ export default function App() {
     return () => removeEventListener('keydown', onKey);
   }, []);
 
+  // Cursor-follow spotlight: one delegated listener writes --mx/--my onto the hovered surface.
+  useEffect(() => {
+    const el = app.current;
+    if (!el || matchMedia('(hover: none)').matches) return;
+    const SPOT = '.bento-tile, .tbtn, .chip, .lrow, .caps li, .seg';
+    const onMove = (e: PointerEvent) => {
+      const t = (e.target as HTMLElement).closest<HTMLElement>(SPOT);
+      if (!t) return;
+      const r = t.getBoundingClientRect();
+      t.style.setProperty('--mx', e.clientX - r.left + 'px');
+      t.style.setProperty('--my', e.clientY - r.top + 'px');
+    };
+    el.addEventListener('pointermove', onMove, { passive: true });
+    return () => el.removeEventListener('pointermove', onMove);
+  }, []);
+
   return (
     <div id="app" ref={app}>
       <canvas id="gl" ref={canvas} aria-hidden="true" />
