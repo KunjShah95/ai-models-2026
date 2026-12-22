@@ -438,6 +438,9 @@ html = web_index.read_text(encoding='utf-8') \
     .replace('<!--__SEO__-->', seo) \
     .replace(DEFAULT_SITE, SITE).replace(DEFAULT_SITE.split('://')[1], HOST)
 # Force LF: CI rebuilds on Linux and checks that the committed index.html is byte-identical.
+# Vite's output differs by platform in blank lines (CRLF checkouts on Windows): normalise so CI's freshness check matches.
+html = re.sub(r'\r\n?', '\n', html)
+html = re.sub(r'\n[ \t]*\n(?=</body>)', '\n', html)
 (root / 'index.html').write_text(html, encoding='utf-8', newline='\n')
 (dist / 'index.html').write_text(html, encoding='utf-8', newline='\n')
 
