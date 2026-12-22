@@ -826,6 +826,14 @@ export class MetroScene implements SceneHandle {
     function computeVis() {
       stations.forEach((st) => { st.visT = store.visible(st.m) ? 1 : 0; });
       lines.forEach((L) => { L.opT = store.filters.labs.has(L.lab.key) ? 1 : 0.12; });
+      // Month filter on the map itself: picked months keep their labels, the rest fade; trains pause while filtered.
+      const months = store.filters.months;
+      monthLabels.forEach((o, i) => {
+        const mat = o.sprite.material as THREE.SpriteMaterial;
+        mat.transparent = true;
+        mat.opacity = months.has(i) ? 1 : 0.15;
+      });
+      trains.forEach((tr) => { tr.car.visible = months.size === 12; });
     }
 
     this._onSelect = (m: Release, fly: boolean) => {
