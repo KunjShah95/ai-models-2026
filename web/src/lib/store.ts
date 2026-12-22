@@ -1,12 +1,13 @@
 import { useReducer, useEffect } from 'react';
 import type { Access, Checked, Make, Release, View } from '../types';
-import { ACCESS_KEYS, BY_DATE, BY_SLUG, LABS, RELEASES, TODAY, VER_KEYS, MAKES } from './models';
+import { ACCESS_KEYS, BY_DATE, BY_SLUG, LABS, RELEASES, TODAY, VER_KEYS, MAKES, monthOf } from './models';
 
 export interface Filters {
   labs: Set<string>;
   mods: Set<Make>;
   access: Set<Access>;
   ver: Set<Checked>;
+  months: Set<number>; // 0 = January
   q: string;
 }
 
@@ -46,6 +47,7 @@ const initialFilters = (): Filters => ({
   mods: new Set(MAKES.map((m) => m.k)),
   access: new Set(ACCESS_KEYS),
   ver: new Set(VER_KEYS),
+  months: new Set(Array.from({ length: 12 }, (_, i) => i)),
   q: '',
 });
 
@@ -121,6 +123,7 @@ export class Store {
     if (!m.makes.some((x) => f.mods.has(x))) return false;
     if (!f.access.has(m.access)) return false;
     if (!f.ver.has(m.checked)) return false;
+    if (!f.months.has(monthOf(m.day))) return false;
     if (f.q) {
       const hay = `${m.name} ${m.maker || ''} ${LABS.find((l) => l.key === m.lab)?.name || ''} ${m.summary} ${(m.capabilities || []).join(' ')} ${m.makes.join(' ')} ${m.access}`.toLowerCase();
       if (!f.q.split(/\s+/).every((w) => hay.includes(w))) return false;
@@ -135,6 +138,7 @@ export class Store {
     if (f.mods.size !== MAKES.length) n++;
     if (f.access.size !== 3) n++;
     if (f.ver.size !== 3) n++;
+    if (f.months.size !== 12) n++;
     if (f.q) n++;
     return n;
   }

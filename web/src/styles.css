@@ -263,6 +263,24 @@ kbd {
 .chip svg { width: 14px; height: 14px; flex: none; }
 .chip[aria-pressed="false"] .sw, .chip[aria-pressed="false"] svg { opacity: .38; }
 
+.months-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.mchip {
+  position: relative; overflow: hidden; border: 0; border-radius: 12px; padding: 7px 9px 9px; text-align: left;
+  background: var(--soft); box-shadow: inset 0 0 0 1px var(--line); color: var(--muted);
+  display: flex; justify-content: space-between; align-items: baseline; gap: 4px;
+  transition: background var(--fast) var(--ease-out), color var(--fast) var(--ease-out), transform var(--fast) var(--ease-spring);
+}
+.mchip .mn { font-size: 12.5px; font-weight: 550; }
+.mchip .mc { font: 500 10px var(--mono); opacity: .75; font-variant-numeric: tabular-nums; }
+.mchip i {
+  position: absolute; left: 9px; right: 9px; bottom: 4px; height: 2px; border-radius: 2px; transform-origin: left;
+  background: var(--accent); opacity: .35; transition: opacity var(--fast);
+}
+.mchip:hover { color: var(--ink); background: var(--hover); }
+.mchip:active { transform: scale(.96); }
+.mchip[aria-pressed="true"] { color: var(--ink); background: color-mix(in srgb, var(--ink) 9%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 28%, transparent), var(--inset); }
+.mchip[aria-pressed="true"] i { opacity: .9; }
+
 .reset {
   margin-top: 14px; width: 100%; height: var(--ch); border: 0; box-shadow: inset 0 0 0 1px var(--line);
   background: transparent; border-radius: 999px; padding: 0 8px; font-weight: 650; font-size: 12.5px;

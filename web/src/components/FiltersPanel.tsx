@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import type { Access, Checked, Make } from '../types';
 import type { Store } from '../lib/store';
 import { useStore } from '../lib/store';
-import { ACCESS, ACCESS_KEYS, LABS, MAKES, RELEASES, VER, VER_KEYS, labColor } from '../lib/models';
+import { ACCESS, ACCESS_KEYS, LABS, MAKES, MONTHS, MONTH_COUNTS, RELEASES, VER, VER_KEYS, labColor } from '../lib/models';
 import { ACC_SVG, IconClose, IconSearch, SHAPE_SVG } from './Icons';
 
 function Chip({ label, pressed, icon, onClick, extraClass, data }: { label: ReactNode; pressed: boolean; icon?: ReactNode; onClick: () => void; extraClass?: string; data?: Record<string, string> }) {
@@ -53,6 +53,14 @@ export function FiltersPanel({ store }: { store: Store }) {
     store.setFilters({ ...f, ver });
   };
 
+  const allMonths = f.months.size === 12;
+  const maxMonth = Math.max(...MONTH_COUNTS);
+  const toggleMonth = (i: number) => {
+    const months = new Set(f.months);
+    months.has(i) ? months.delete(i) : months.add(i);
+    store.setFilters({ ...f, months });
+  };
+
   return (
     <aside id="filters" className={open ? '' : 'closed'} aria-label="Filters" aria-hidden={!open}>
       <div className="fhead">
@@ -88,6 +96,25 @@ export function FiltersPanel({ store }: { store: Store }) {
         <div className="chips" id="modChips">
           {MAKES.map((m) => (
             <Chip key={m.k} label={m.name} pressed={f.mods.has(m.k)} icon={<ShapeIcon k={m.k} />} onClick={() => toggleMod(m.k)} />
+          ))}
+        </div>
+      </div>
+
+      <div className="fgroup">
+        <h3>
+          Month
+          <button onClick={() => store.setFilters({ ...f, months: allMonths ? new Set() : new Set(MONTHS.map((_, i) => i)) })}>
+            {allMonths ? 'Hide all' : 'Show all'}
+          </button>
+        </h3>
+        <div className="months-grid" id="monthChips">
+          {MONTHS.map((name, i) => (
+            <button key={name} className="mchip" aria-pressed={f.months.has(i)} onClick={() => toggleMonth(i)}
+              aria-label={`${name}: ${MONTH_COUNTS[i]} releases`}>
+              <span className="mn">{name}</span>
+              <span className="mc">{MONTH_COUNTS[i]}</span>
+              <i style={{ transform: `scaleX(${MONTH_COUNTS[i] / maxMonth})` }} aria-hidden="true" />
+            </button>
           ))}
         </div>
       </div>
