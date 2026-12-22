@@ -5,31 +5,31 @@ const base = (p: SVGProps<SVGSVGElement>) => ({
 });
 
 export const IconList = (p: SVGProps<SVGSVGElement>) => (
-  <svg {...base(p)}><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
+  <svg {...base(p)}><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" /></svg>
 );
 export const IconFilter = (p: SVGProps<SVGSVGElement>) => (
-  <svg {...base(p)}><path d="M2 4h12M4.5 8h7M7 12h2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
+  <svg {...base(p)}><path d="M2 4h12M4.5 8h7M7 12h2" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" /></svg>
 );
 export const IconFilm = (p: SVGProps<SVGSVGElement>) => (
-  <svg {...base(p)}><rect x="1.5" y="3" width="13" height="10" rx="2.5" fill="none" stroke="currentColor" strokeWidth="1.8" /><path d="M6.5 6v4l3.5-2z" fill="currentColor" /></svg>
+  <svg {...base(p)}><rect x="1.5" y="3" width="13" height="10" rx="2.5" fill="none" stroke="currentColor" strokeWidth="1.3" /><path d="M6.5 6v4l3.5-2z" fill="currentColor" /></svg>
 );
 export const IconSun = (p: SVGProps<SVGSVGElement>) => (
-  <svg {...base(p)}><circle cx="8" cy="8" r="3" fill="currentColor" /><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9L13 13M3 13l1.1-1.1M11.9 4.1L13 3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
+  <svg {...base(p)}><circle cx="8" cy="8" r="3" fill="currentColor" /><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9L13 13M3 13l1.1-1.1M11.9 4.1L13 3" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" /></svg>
 );
 export const IconMoon = (p: SVGProps<SVGSVGElement>) => (
   <svg {...base(p)}><path d="M13.5 9.6A5.6 5.6 0 016.4 2.5a5.6 5.6 0 107.1 7.1z" fill="currentColor" /></svg>
 );
 export const IconClose = (p: SVGProps<SVGSVGElement>) => (
-  <svg {...base({ viewBox: '0 0 14 14', ...p })}><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
+  <svg {...base({ viewBox: '0 0 14 14', ...p })}><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" /></svg>
 );
 export const IconShare = (p: SVGProps<SVGSVGElement>) => (
-  <svg {...base({ viewBox: '0 0 14 14', ...p })}><path d="M5.8 8.2l2.4-2.4M6.3 3.7l1-1a2.5 2.5 0 013.5 3.5l-1 1M7.7 10.3l-1 1a2.5 2.5 0 01-3.5-3.5l1-1" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" /></svg>
+  <svg {...base({ viewBox: '0 0 14 14', ...p })}><path d="M5.8 8.2l2.4-2.4M6.3 3.7l1-1a2.5 2.5 0 013.5 3.5l-1 1M7.7 10.3l-1 1a2.5 2.5 0 01-3.5-3.5l1-1" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" /></svg>
 );
 export const IconCheck = (p: SVGProps<SVGSVGElement>) => (
-  <svg {...base({ viewBox: '0 0 14 14', ...p })}><path d="M2.5 7.5l3 3 6-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+  <svg {...base({ viewBox: '0 0 14 14', ...p })}><path d="M2.5 7.5l3 3 6-7" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
 );
 export const IconSearch = (p: SVGProps<SVGSVGElement>) => (
-  <svg {...base(p)}><circle cx="7" cy="7" r="4.4" fill="none" stroke="currentColor" strokeWidth="1.8" /><path d="M10.4 10.4L14 14" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
+  <svg {...base(p)}><circle cx="7" cy="7" r="4.4" fill="none" stroke="currentColor" strokeWidth="1.3" /><path d="M10.4 10.4L14 14" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" /></svg>
 );
 export const IconPlay = (p: SVGProps<SVGSVGElement>) => (
   <svg {...base({ viewBox: '0 0 22 22', ...p })}><path d="M6 3.5v15l12-7.5z" fill="currentColor" /></svg>
@@ -38,20 +38,20 @@ export const IconPause = (p: SVGProps<SVGSVGElement>) => (
   <svg {...base({ viewBox: '0 0 22 22', ...p })}><rect x="5" y="4" width="4" height="14" rx="1" fill="currentColor" /><rect x="13" y="4" width="4" height="14" rx="1" fill="currentColor" /></svg>
 );
 export const IconArrowLeft = (p: SVGProps<SVGSVGElement>) => (
-  <svg {...base(p)}><path d="M10 3L5 8l5 5M5 8h7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+  <svg {...base(p)}><path d="M10 3L5 8l5 5M5 8h7" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" /></svg>
 );
 export const IconArrowRight = (p: SVGProps<SVGSVGElement>) => (
-  <svg {...base(p)}><path d="M6 3l5 5-5 5M11 8H4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+  <svg {...base(p)}><path d="M6 3l5 5-5 5M11 8H4" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" /></svg>
 );
 
 export const IconRotateLeft = (p: SVGProps<SVGSVGElement>) => (
-  <svg {...base(p)}><path d="M3.2 6.2A5.2 5.2 0 118 13.2" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" /><path d="M3 2.6v3.9h3.9" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
+  <svg {...base(p)}><path d="M3.2 6.2A5.2 5.2 0 118 13.2" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" /><path d="M3 2.6v3.9h3.9" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" /></svg>
 );
 export const IconRotateRight = (p: SVGProps<SVGSVGElement>) => (
-  <svg {...base(p)}><path d="M12.8 6.2A5.2 5.2 0 108 13.2" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" /><path d="M13 2.6v3.9H9.1" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
+  <svg {...base(p)}><path d="M12.8 6.2A5.2 5.2 0 108 13.2" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" /><path d="M13 2.6v3.9H9.1" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" /></svg>
 );
 export const IconReset = (p: SVGProps<SVGSVGElement>) => (
-  <svg {...base(p)}><circle cx="8" cy="8" r="4.4" fill="none" stroke="currentColor" strokeWidth="1.7" /><path d="M8 1.2v2.2M8 12.6v2.2M1.2 8h2.2M12.6 8h2.2" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" /><circle cx="8" cy="8" r="1.2" fill="currentColor" /></svg>
+  <svg {...base(p)}><circle cx="8" cy="8" r="4.4" fill="none" stroke="currentColor" strokeWidth="1.3" /><path d="M8 1.2v2.2M8 12.6v2.2M1.2 8h2.2M12.6 8h2.2" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" /><circle cx="8" cy="8" r="1.2" fill="currentColor" /></svg>
 );
 
 export const SHAPE_SVG: Record<string, string> = {

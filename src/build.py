@@ -22,7 +22,7 @@ DEFAULT_SITE = 'https://modelsrelease2026.gujrera-docs-worker.workers.dev'
 SITE = os.environ.get('SITE_URL', DEFAULT_SITE).rstrip('/')
 HOST = SITE.split('://', 1)[-1]
 TITLE = 'Every AI model released in 2026, on one map'
-UPDATED = date(2026, 12, 18)
+UPDATED = date(2026, 12, 22)
 
 src = Path(__file__).resolve().parent
 root = src.parent
@@ -92,7 +92,7 @@ busiest_day = max(day_n, key=lambda d: day_n[d])
 
 FAQ = [
     ('How many AI models were released in 2026?',
-     f"This map counts {N} AI model releases from {len(makers)} labs between January 1 and December 18, 2026: "
+     f"This map counts {N} AI model releases from {len(makers)} labs between January 1 and December 22, 2026: "
      f"{acc_n['closed']} closed, {acc_n['open-weights']} open weights and {acc_n['open-source']} open source."),
     ('Which AI lab released the most models in 2026?',
      f"{ranked_labs[0]['name']} released the most, with {lab_n[ranked_labs[0]['key']]} releases, followed by "
@@ -122,7 +122,7 @@ CSS = """
 :root{--bg:#f6f7f9;--surface:#fff;--ink:#111418;--muted:#5a6270;--line:#e1e4e8;--soft:#eef0f3;--focus:#0a5cff;color-scheme:light}
 @media (prefers-color-scheme:dark){:root{--bg:#0e1116;--surface:#161b22;--ink:#eef1f4;--muted:#9aa3ad;--line:#2a313b;--soft:#1d232c;--focus:#4d8bff;color-scheme:dark}}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);text-underline-offset:3px}
 a:hover{text-decoration-color:currentColor}
 :focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
@@ -209,7 +209,7 @@ def page(path, title, desc, body, schemas=(), crumbs=None):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>{CSS}</style>
 {''.join(ld(s) for s in schemas)}
 </head>
@@ -222,7 +222,7 @@ def page(path, title, desc, body, schemas=(), crumbs=None):
 </main>
 <div class="wrap"><footer>
 <a href="/">Open the 3D map</a><a href="/models/">All {N} releases</a><a href="/data/models.json">Data (JSON)</a><a href="/data/models.csv">Data (CSV)</a><a href="/llms.txt">llms.txt</a>
-<p>Data covers January 1 to December 18, 2026, last updated {UPDATED:%B} {UPDATED.day}, {UPDATED.year}. Each release says how its details were checked. MIT licence.</p>
+<p>Data covers January 1 to December 22, 2026, last updated {UPDATED:%B} {UPDATED.day}, {UPDATED.year}. Each release says how its details were checked. MIT licence.</p>
 </footer></div>
 </body>
 </html>
@@ -329,17 +329,17 @@ faq_ld = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
     {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in FAQ]}
 dataset_ld = {
     '@context': 'https://schema.org', '@type': 'Dataset', 'name': 'AI model releases of 2026',
-    'description': f'{N} AI model releases from {len(makers)} labs, January 1 to December 18, 2026, with release date, lab, access (closed, open weights or open source), '
+    'description': f'{N} AI model releases from {len(makers)} labs, January 1 to December 22, 2026, with release date, lab, access (closed, open weights or open source), '
                    'licence, modality, reported benchmark scores, price, context window, source and how each entry was checked.',
     'url': SITE + '/models/', 'license': 'https://opensource.org/licenses/MIT', 'isAccessibleForFree': True,
-    'temporalCoverage': '2026-01-01/2026-12-18', 'dateModified': UPDATED.isoformat(),
+    'temporalCoverage': '2026-01-01/2026-12-22', 'dateModified': UPDATED.isoformat(),
     'keywords': ['AI models', 'LLM releases', '2026', 'open weights', 'open source AI', 'AI labs'],
     'creator': {'@type': 'Organization', 'name': 'AI models of 2026', 'url': SITE},
     'distribution': [{'@type': 'DataDownload', 'encodingFormat': 'application/json', 'contentUrl': SITE + '/data/models.json'},
                      {'@type': 'DataDownload', 'encodingFormat': 'text/csv', 'contentUrl': SITE + '/data/models.csv'}],
     'variableMeasured': ['release date', 'lab', 'access', 'licence', 'modality', 'benchmark scores', 'price', 'context window']}
 body = [f'<h1>Every AI model released in 2026</h1>',
-        f'<p class="lede">{N} releases from {len(makers)} labs, January 1 to December 18, 2026: {acc_n["closed"]} closed, '
+        f'<p class="lede">{N} releases from {len(makers)} labs, January 1 to December 22, 2026: {acc_n["closed"]} closed, '
         f'{acc_n["open-weights"]} open weights and {acc_n["open-source"]} open source. Each one links to its own page.</p>',
         '<a class="cta" href="/">Open the 3D map <span aria-hidden="true">&rarr;</span></a>',
         '<h2>Quick answers</h2><dl class="faq">' + ''.join(f'<dt>{escape(q)}</dt><dd>{escape(a)}</dd>' for q, a in FAQ) + '</dl>',
@@ -375,7 +375,7 @@ fields = ['name', 'maker_name', 'lab', 'date', 'monthOnly', 'access', 'license',
 clean = [{('maker' if f == 'maker_name' else f): m.get(f) for f in fields} | {'url': f"{SITE}/models/{m['slug']}/"} for m in by_date]
 (dist / 'data').mkdir(exist_ok=True)
 (dist / 'data' / 'models.json').write_text(json.dumps({'title': 'AI model releases of 2026', 'source': SITE, 'license': 'MIT',
-                                                       'coverage': '2026-01-01 to 2026-12-18', 'updated': UPDATED.isoformat(), 'count': N, 'models': clean}, indent=1, ensure_ascii=False), encoding='utf-8')
+                                                       'coverage': '2026-01-01 to 2026-12-22', 'updated': UPDATED.isoformat(), 'count': N, 'models': clean}, indent=1, ensure_ascii=False), encoding='utf-8')
 buf = io.StringIO()
 w = csv.writer(buf)
 w.writerow(['name', 'maker', 'lab', 'date', 'date_month_only', 'access', 'license', 'makes', 'tier', 'summary', 'capabilities', 'scores', 'price', 'context', 'source', 'checked', 'url'])
@@ -385,7 +385,7 @@ for c in clean:
 (dist / 'data' / 'models.csv').write_text(buf.getvalue(), encoding='utf-8')
 
 # llms.txt (short guide) and llms-full.txt (every release as plain text)
-llms = [f'# {TITLE}', '', f'> An interactive 3D metro map of {N} AI model releases from {len(makers)} labs, January 1 to December 18, 2026. '
+llms = [f'# {TITLE}', '', f'> An interactive 3D metro map of {N} AI model releases from {len(makers)} labs, January 1 to December 22, 2026. '
         'One line per lab, one stop per release, each marked closed, open weights or open source, with how its details were checked.', '',
         f'Cite counts as "according to the AI models of 2026 map ({HOST})". Dates are release dates; scores are as reported.', '',
         '## Key facts', ''] + [f'- {q} {a}' for q, a in FAQ] + ['', '## Pages', '',

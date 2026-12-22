@@ -561,6 +561,39 @@ export const MODELS: Model[] = [
   "checked": "official"
  },
  {
+  "name": "GPT-Ada",
+  "lab": "openai",
+  "date": "2026-12-21",
+  "access": "closed",
+  "makes": [
+   "code",
+   "text"
+  ],
+  "tier": 1,
+  "summary": "First model in OpenAI Voyager, a partner programme aimed at chip design, kernel optimisation and robotics.",
+  "capabilities": [
+   "Designs an out-of-order RISC-V core from a spec",
+   "Agent-orchestrated software engineering",
+   "Codex, API and partner platforms for approved organisations"
+  ],
+  "scores": [
+   [
+    "RISC-V core throughput vs reference",
+    "5.0x"
+   ],
+   [
+    "GDPx chip design (persistent mode)",
+    "37.1"
+   ],
+   [
+    "ForecastBench error vs consensus",
+    "-14.5%"
+   ]
+  ],
+  "source": "openai.com",
+  "checked": "official"
+ },
+ {
   "name": "Claude Opus 4.6",
   "lab": "anthropic",
   "date": "2026-02-05",
@@ -798,6 +831,48 @@ export const MODELS: Model[] = [
    ]
   ],
   "price": "$8 / $40",
+  "source": "anthropic.com",
+  "checked": "official"
+ },
+ {
+  "name": "Claude Opus 5.6 and Sonnet 5.6",
+  "lab": "anthropic",
+  "date": "2026-12-21",
+  "access": "closed",
+  "makes": [
+   "text",
+   "code"
+  ],
+  "tier": 1,
+  "summary": "Two much more intelligent models for coding, analysis and design, with classifier safeguards in high-risk areas.",
+  "capabilities": [
+   "Stronger vision, 3D and front-end work",
+   "Thinking always on in the API",
+   "Blocked requests fall back to Opus 5.5 or Sonnet 5.5"
+  ],
+  "scores": [
+   [
+    "Opus 5.6 FrontierCode 2.0 (xhigh)",
+    "57.6%"
+   ],
+   [
+    "Opus 5.6 Terminal-Bench 4.1",
+    "73.0%"
+   ],
+   [
+    "Opus 5.6 AutomationBench 1.5",
+    "63.0%"
+   ],
+   [
+    "Opus 5.6 AA Intelligence Index v5.1",
+    "65"
+   ],
+   [
+    "Sonnet 5.6 AA Intelligence Index v5.1",
+    "59"
+   ]
+  ],
+  "price": "Opus $4 / $20, Sonnet $2 / $10",
   "source": "anthropic.com",
   "checked": "official"
  },
@@ -2790,6 +2865,24 @@ export const MODELS: Model[] = [
   "checked": "official"
  },
  {
+  "name": "Seedance 2.6",
+  "lab": "bytedance",
+  "date": "2026-12-18",
+  "access": "closed",
+  "makes": [
+   "video"
+  ],
+  "tier": 2,
+  "summary": "Clips up to 30 seconds at up to 4K, with stronger motion and instruction following.",
+  "capabilities": [
+   "Image, video and audio references",
+   "720p, 1080p or 4K",
+   "Video from $0.25 per second"
+  ],
+  "source": "llmgateway.io",
+  "checked": "trackers"
+ },
+ {
   "name": "Seed Audio 1.5",
   "lab": "bytedance",
   "date": "2026-11-30",
@@ -3592,6 +3685,42 @@ export const MODELS: Model[] = [
    "Agent and Orchestrator API"
   ],
   "source": "Hugging Face card",
+  "checked": "official"
+ },
+ {
+  "name": "Prime Intellect INTELLECT-4",
+  "lab": "others",
+  "maker": "Prime Intellect",
+  "date": "2026-12-18",
+  "makes": [
+   "text",
+   "code"
+  ],
+  "access": "open-source",
+  "license": "MIT",
+  "tier": 2,
+  "summary": "284B open MoE trained as a recursive language model for long-running agent work.",
+  "capabilities": [
+   "284B total, 13B active",
+   "Writes Python in a persistent kernel and delegates to sub-agents",
+   "Built on DeepSeek-V4-Flash-Base"
+  ],
+  "scores": [
+   [
+    "Terminal-Bench 2.1",
+    "81.0"
+   ],
+   [
+    "AutomationBench v1.0.6",
+    "74.5"
+   ],
+   [
+    "HLE-Diamond (text only)",
+    "68.3"
+   ]
+  ],
+  "context": "1M",
+  "source": "primeintellect.ai",
   "checked": "official"
  },
  {

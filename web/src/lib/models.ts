@@ -5,8 +5,8 @@ export { LABS };
 
 export const DAY = 86_400_000;
 export const START = Date.UTC(2026, 0, 1);
-/** Last day with data (Dec 18, 2026), zero-based: Jan 1 is 0, Dec 18 is 351. */
-export const TODAY = 351;
+/** Last day with data (Dec 22, 2026), zero-based: Jan 1 is 0, Dec 22 is 355. */
+export const TODAY = 355;
 export const YEAR_DAYS = 365;
 
 export const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];

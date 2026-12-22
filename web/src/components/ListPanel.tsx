@@ -44,7 +44,7 @@ function Bento() {
       </div>
       <div className="bento-tile">
         <span className="b-k">Latest</span>
-        <b className="b-n sm">Dec 18</b>
+        <b className="b-n sm">Dec 22</b>
         <span className="b-s">Data through {LAST_LABEL}</span>
       </div>
     </div>
