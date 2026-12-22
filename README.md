@@ -48,7 +48,7 @@ For UI work, `npm --prefix web run dev` serves the app with fast refresh. Static
 
 ## Deploy
 
-GitHub Actions deploys every push to `main` to the Cloudflare Worker `modelsrelease2026` (`.github/workflows/deploy.yml`, needs the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets). `wrangler.toml` holds the build:
+The repo is connected to Cloudflare Workers Builds as the worker `modelsrelease2026`; every push to `main` deploys. `wrangler.toml` holds the build:
 
 ```toml
 [build]
@@ -57,7 +57,7 @@ command = "npm --prefix web ci && npm --prefix web run build && python3 src/buil
 directory = "./dist"
 ```
 
-The site is published at `https://modelsrelease2026.gujrera-docs-worker.workers.dev`. To move it to a custom domain, set the build variable `SITE_URL` (used for canonical links, the sitemap, JSON-LD and `llms.txt`) and keep the canonical/Open Graph URLs in `web/index.html` and `public/robots.txt` in sync. `public/_headers` sets security headers (a CSP that allows inline styles/scripts, Google Fonts and jsDelivr for Three.js), caching, and CORS on `/data/*`.
+The site is published at `https://modelsrelease2026.kkshah2005.workers.dev`. To move it to a custom domain, set the build variable `SITE_URL` (used for canonical links, the sitemap, JSON-LD and `llms.txt`) and keep the canonical/Open Graph URLs in `web/index.html` and `public/robots.txt` in sync. `public/_headers` sets security headers (a CSP that allows inline styles/scripts, Google Fonts and jsDelivr for Three.js), caching, and CORS on `/data/*`.
 
 ## Tests
 

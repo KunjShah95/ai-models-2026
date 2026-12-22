@@ -18,7 +18,7 @@ from datetime import date
 from html import escape
 from pathlib import Path
 
-DEFAULT_SITE = 'https://modelsrelease2026.gujrera-docs-worker.workers.dev'
+DEFAULT_SITE = 'https://modelsrelease2026.kkshah2005.workers.dev'
 SITE = os.environ.get('SITE_URL', DEFAULT_SITE).rstrip('/')
 HOST = SITE.split('://', 1)[-1]
 TITLE = 'Every AI model released in 2026, on one map'

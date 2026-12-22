@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://modelsrelease2026.gujrera-docs-worker.workers.dev/sitemap.xml
+Sitemap: https://modelsrelease2026.kkshah2005.workers.dev/sitemap.xml
