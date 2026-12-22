@@ -56,8 +56,10 @@ export function FiltersPanel({ store }: { store: Store }) {
   const allMonths = f.months.size === 12;
   const maxMonth = Math.max(...MONTH_COUNTS);
   const toggleMonth = (i: number) => {
-    const months = new Set(f.months);
+    // From "all months", a click means "only this month"; after that, clicks add or remove months.
+    const months = f.months.size === 12 ? new Set<number>() : new Set(f.months);
     months.has(i) ? months.delete(i) : months.add(i);
+    if (months.size === 0) for (let k = 0; k < 12; k++) months.add(k);
     store.setFilters({ ...f, months });
   };
 

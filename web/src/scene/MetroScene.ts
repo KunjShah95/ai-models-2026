@@ -1412,7 +1412,8 @@ export class MetroScene implements SceneHandle {
         if (st.pop < 1 && reveal >= st.m.day) st.pop = Math.min(1, st.pop + dt * 3.2);
         if (st.vis !== st.visT || st.hover !== st.hoverT || st.sel !== st.selT || (st.pop < 1 && reveal >= st.m.day)) busy = true;
         const pe = st.pop >= 1 ? 1 : backOut(st.pop);
-        st.sc = Math.max(1e-4, pe * (0.55 + 0.45 * st.vis) * (1 + 0.25 * st.hover + 0.15 * st.sel));
+        // filtered-out stops shrink away entirely, so a filter shows only what it selects
+        st.sc = Math.max(1e-4, pe * st.vis * (1 + 0.25 * st.hover + 0.15 * st.sel));
         st.lift = st.sel * 2.2;
         if (st.label) {
           const d = st.m.day - store.T;
