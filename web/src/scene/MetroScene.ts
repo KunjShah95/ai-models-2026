@@ -251,7 +251,7 @@ export class MetroScene implements SceneHandle {
     const FX = { t: { value: 0 }, dark: { value: isDark() ? 1 : 0 } };
     const FXC = () => (isDark()
       ? { top: '#02040a', hor: '#0b1222', glow: '#1d2f63', grid: '#4f7bd1', mote: 1.0, line: 1.0, emis: 0.45, exp: 1.12 }
-      : { top: '#dfe6f2', hor: '#f7f5f1', glow: '#ffffff', grid: '#8d9bb0', mote: 0.45, line: 0.32, emis: 0.08, exp: 0.95 });
+      : { top: '#d6deec', hor: '#f4f2ee', glow: '#ffffff', grid: '#7b8aa3', mote: 0.5, line: 0.46, emis: 0.13, exp: 0.97 });
 
     const glowVS = `attribute vec2 aUV; varying vec2 vUV; void main(){ vUV = aUV; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`;
     const glowFS = `uniform vec3 uColor; uniform float uOp, uTime, uSeed, uStrength, uDark; varying vec2 vUV;
@@ -680,7 +680,7 @@ export class MetroScene implements SceneHandle {
       scene.background = null;
       (scene.fog as THREE.Fog).color.set(c.hor);
       gridMat.uniforms.uColor.value.set(c.grid);
-      gridMat.uniforms.uA.value = dark ? 0.32 : 0.22;
+      gridMat.uniforms.uA.value = dark ? 0.32 : 0.3;
       const add = dark ? THREE.AdditiveBlending : THREE.NormalBlending;
       lines.forEach((L) => {
         L.gmat.blending = add;
@@ -833,6 +833,7 @@ export class MetroScene implements SceneHandle {
         store.setT(m.day);
         userRide.dist = Math.min(userRide.dist, innerWidth <= 820 ? 230 : 185);
       } else if (fly) {
+        store.setT(m.day); // keep the timeline head on the open stop in every view
         const st = stationOf.get(m)!;
         freeMap = { target: st.base.clone(), dist: Math.min(goal.dist, 240), yaw: cam.yaw, pitch: Math.min(cam.pitch, 1.1), follow: st };
       }
@@ -1083,6 +1084,8 @@ export class MetroScene implements SceneHandle {
       this._onSelChange();
     }
     let introDone = reduce;
+    // A shared link already names what to show: run a shorter intro so the stop arrives quickly.
+    const deepLink = location.hash.length > 1 && !/^#film/i.test(location.hash);
     let t0 = performance.now();
     if (reduce) {
       viewGoal();
@@ -1339,7 +1342,7 @@ export class MetroScene implements SceneHandle {
       if (F.on) { busy = true; lastInput = now; filmTick(dt); }
       if (!introDone) {
         busy = true;
-        const p = Math.min(1, (now - t0 - 300) / 2600);
+        const p = Math.min(1, (now - t0 - (deepLink ? 100 : 300)) / (deepLink ? 1400 : 2600));
         reveal = HUB + Math.max(0, p) * (TODAY + 10 - HUB);
         if (p >= 1) { introDone = true; reveal = 1e9; showHint(); lastInput = now; }
         applyReveal();
@@ -1361,7 +1364,7 @@ export class MetroScene implements SceneHandle {
       if (F.on) filmCam();
       if (cam.target.distanceToSquared(goal.target) > 1e-4 || !near(cam.dist, goal.dist, 0.01) || !near(cam.yaw, goal.yaw, 1e-4) || !near(cam.pitch, goal.pitch, 1e-4)) {
         busy = true;
-        const camK = reduce ? 1 : 1 - Math.exp(-dt * (introDone ? 4.2 : 1.6));
+        const camK = reduce ? 1 : 1 - Math.exp(-dt * (introDone ? 4.2 : deepLink ? 2.8 : 1.6));
         cam.target.lerp(goal.target, camK);
         cam.dist += (goal.dist - cam.dist) * camK;
         cam.yaw += (goal.yaw - cam.yaw) * camK;

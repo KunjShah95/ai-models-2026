@@ -3,7 +3,7 @@
 An interactive 3D map of AI model releases from January 1 to December 22, 2026, drawn as a metro system: one line per lab, one stop per model. Built with **React 19 + TypeScript** on top of **Three.js**, bundled by **Vite**.
 
 - **Ride, Map and Ring views** that morph into each other, with a full 360 orbit in every view
-- **179 releases from 37 labs**, each marked closed (123), open weights (25) or open source (31), with its licence
+- **183 releases from 38 labs**, each marked closed (127), open weights (25) or open source (31), with its licence
 - Filters for lab, what the model makes, access and how each release was checked, plus fuzzy search
 - A **bento overview** and a month-by-month ledger in the list view
 - A station card for every stop: summary, capabilities, reported scores, price, context, licence, source and verification

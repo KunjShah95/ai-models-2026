@@ -2383,6 +2383,26 @@ export const MODELS: Model[] = [
   "checked": "trackers"
  },
  {
+  "name": "Kimi K3.2 Flash",
+  "lab": "moonshot",
+  "date": "2026-12-22",
+  "access": "closed",
+  "makes": [
+   "text",
+   "code"
+  ],
+  "tier": 2,
+  "summary": "Moonshot's first Flash model, built for fast, low-cost daily work with a 1M context and image and video input.",
+  "capabilities": [
+   "1M token context",
+   "Image and video input",
+   "Kimi app, Kimi.com, Kimi Code and Kimi Work; API and weights promised in the coming weeks"
+  ],
+  "context": "1M",
+  "source": "TechFlow",
+  "checked": "reference"
+ },
+ {
   "name": "GLM-5",
   "lab": "zai",
   "date": "2026-02-12",
