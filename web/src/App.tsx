@@ -10,6 +10,8 @@ import { TimelineStrip } from './components/TimelineStrip';
 import { FilmLayer } from './components/FilmLayer';
 import { Loading } from './components/Loading';
 import { ViewControls } from './components/ViewControls';
+import { StationSign } from './components/StationSign';
+import { Latest } from './components/Latest';
 import { Board } from './components/Board';
 import { Palette } from './components/Palette';
 import { CompareSheet, CompareTray } from './components/Compare';
@@ -118,6 +120,8 @@ export default function App() {
       <DetailPanel store={store} />
       <ListPanel store={store} />
 
+      <StationSign store={store} />
+      <Latest store={store} />
       <ViewControls store={store} />
 
       <div id="tip" ref={tip} aria-hidden="true" />

@@ -4,6 +4,7 @@ import type { Release } from '../types';
 import { COMPARE_MAX, type Store } from '../lib/store';
 import { useStore } from '../lib/store';
 import { ACCESS, LAB_BY_KEY, MAKES, VER, fmtDate, inkOn, labColor, makerName } from '../lib/models';
+import { LineRide } from './LineRide';
 import { IconArrowLeft, IconArrowRight, IconCheck, IconClose, IconCompare, IconShare, IconStar } from './Icons';
 
 function scorePercent(v: string): number | null {
@@ -123,6 +124,8 @@ export function DetailPanel({ store }: { store: Store }) {
               {shown.source && <><dt>Source</dt><dd>{shown.source}</dd></>}
             </dl>
           </div>
+
+          <LineRide store={store} m={shown} />
 
           <div className={'check rise ' + shown.checked} style={{ '--i': 3 } as CSSProperties}>
             <span className="dot" style={{ background: VER[shown.checked].color }} />

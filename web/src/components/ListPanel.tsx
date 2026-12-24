@@ -55,7 +55,8 @@ function Bento() {
 export function ListPanel({ store }: { store: Store }) {
   useStore(store);
   if (!store.ui.listOpen) return null;
-  const rows = BY_DATE.filter((m) => store.visible(m));
+  // Newest first: a returning visitor wants what's new at the top.
+  const rows = BY_DATE.filter((m) => store.visible(m)).reverse();
   let cur = -1;
   return (
     <div id="list" aria-label="All releases as a list" role="region">

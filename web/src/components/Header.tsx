@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import type { Store } from '../lib/store';
 import { useStore } from '../lib/store';
-import { ACCESS_COUNTS, MAKER_COUNT, RANGE_LABEL, RELEASES } from '../lib/models';
+import { ACCESS_COUNTS, MAKER_COUNT, RELEASES } from '../lib/models';
 import type { View } from '../types';
 import { IconBoard, IconFilm, IconFilter, IconList, IconMoon, IconSearch, IconSun, Mark } from './Icons';
 
@@ -54,9 +54,7 @@ export function Header({ store }: { store: Store }) {
           </h1>
           <p id="stats">
             {RELEASES.length} releases from {MAKER_COUNT} labs
-            <span className="sx">
-              : {ACCESS_COUNTS.closed} closed, {ACCESS_COUNTS['open-weights']} open weights, {ACCESS_COUNTS['open-source']} open source. {RANGE_LABEL}.
-            </span>
+            <span className="sx">, {ACCESS_COUNTS['open-weights'] + ACCESS_COUNTS['open-source']} you can download</span>
           </p>
         </div>
       </div>

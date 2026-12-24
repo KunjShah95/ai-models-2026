@@ -783,10 +783,12 @@ export class MetroScene implements SceneHandle {
         goal.pitch = freeMap.pitch;
       } else if (store.ui.view === 'map') {
         // keep the year centred in the space the detail panel leaves free
-        goal.target.set(-46, 0, 12);
-        goal.yaw = 0;
-        goal.pitch = narrow ? 1.25 : 1.08;
-        goal.dist = fitDist(415, 130);
+        // A tall screen turns the map a quarter, so the year reads top to bottom.
+        const tall = camera.aspect < 0.8;
+        goal.target.set(tall ? 22 : -30, 0, tall ? 6 : 16);
+        goal.yaw = tall ? Math.PI / 2 : 0;
+        goal.pitch = tall ? 1.38 : narrow ? 1.25 : 1.08;
+        goal.dist = tall ? Math.max(fitDist(150, 0), fitDist(0, 560)) : fitDist(455, 140);
       } else {
         goal.target.set(0, 0, 22);
         goal.yaw = 0;
@@ -1468,7 +1470,7 @@ export class MetroScene implements SceneHandle {
       gridMat.uniforms.uCenter.value.set(cam.target.x, cam.target.z);
       gridMat.uniforms.uR.value = Math.max(420, cam.dist * 2.2);
       lines.forEach((L) => { L.gmat.uniforms.uOp.value = L.op; });
-      const mo = store.ui.view === 'ride' ? -(EDGE + 16) : EDGE + 10;
+      const mo = store.ui.view === 'ride' ? -(EDGE + 16) : EDGE + 26;
       if (mo !== mOff) { busy = true; mOff = approach(mOff, mo, reduce ? 1 : Math.min(1, dt * 5), 0.01); layoutMonths(); }
       const ms = store.ui.view === 'ride' ? 1 : Math.max(1, cam.dist / 480);
       monthLabels.forEach((o) => o.sprite.scale.set((o.canvas.width / o.canvas.height) * o.h * ms, o.h * ms, 1));
@@ -1478,6 +1480,10 @@ export class MetroScene implements SceneHandle {
         o.sprite.scale.set((o.canvas.width / o.canvas.height) * o.h * ms, o.h * ms, 1);
         (o.sprite.material as THREE.SpriteMaterial).opacity = lines[i].op * labNameA;
         o.sprite.visible = reveal > HUB + 30 && labNameA > 0.02;
+        // On the upright phone map the names run along their lines, so neighbours never collide.
+        const upright = store.ui.view === 'map' && camera.aspect < 0.8;
+        (o.sprite.material as THREE.SpriteMaterial).rotation = upright ? Math.PI / 2 : 0;
+        o.sprite.center.set(upright ? 0 : 1, 0.5);
       });
       if (store.ui.sel) {
         const st = stationOf.get(store.ui.sel)!;
