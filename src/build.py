@@ -119,46 +119,46 @@ FAQ = [
 
 # ---------- shared page shell ----------
 CSS = """
-:root{--bg:#eef0f3;--surface:#fff;--ink:#0d1117;--muted:#5d6675;--line:rgba(13,17,23,.1);--soft:rgba(13,17,23,.05);--focus:#2f64f0;--accent:#e4412f;--glass:rgba(250,251,253,.78);--shell:rgba(18,24,36,.045);color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#080b10;--surface:#0f141b;--ink:#eef2f8;--muted:#8d98a9;--line:rgba(255,255,255,.09);--soft:rgba(255,255,255,.055);--focus:#86adff;--accent:#ff7157;--glass:rgba(10,14,20,.7);--shell:rgba(255,255,255,.045);color-scheme:dark}}
+:root{--bg:#f1ede3;--surface:#fffdf7;--ink:#15130f;--muted:#625c50;--line:rgba(13,17,23,.1);--soft:rgba(13,17,23,.05);--focus:#2f64f0;--accent:#c8321c;--glass:rgba(255,253,247,.86);--shell:rgba(18,24,36,.045);color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0b0d10;--surface:#13161a;--ink:#f4f1e8;--muted:#9a9c9f;--line:rgba(255,255,255,.09);--soft:rgba(255,255,255,.055);--focus:#86adff;--accent:#ffb000;--glass:rgba(14,16,19,.82);--shell:rgba(255,255,255,.045);color-scheme:dark}}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Overpass,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;
  background-image:radial-gradient(60% 40% at 50% -8%,color-mix(in srgb,var(--accent) 12%,transparent),transparent 70%);background-repeat:no-repeat}
 a{color:inherit;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);text-underline-offset:3px}
 a:hover{text-decoration-color:currentColor}
 :focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:6px}
 .wrap{max-width:860px;margin:0 auto;padding:0 20px}
-header.site{position:sticky;top:14px;z-index:5;margin:14px auto 0;max-width:880px;width:calc(100% - 24px);border-radius:22px;background:var(--glass);
+header.site{position:sticky;top:14px;z-index:5;margin:14px auto 0;max-width:880px;width:calc(100% - 24px);border-radius:12px;background:var(--glass);
  -webkit-backdrop-filter:blur(24px) saturate(1.5);backdrop-filter:blur(24px) saturate(1.5);box-shadow:0 0 0 1px var(--line),0 0 0 5px var(--shell),0 0 0 6px var(--line)}
 header.site .wrap{display:flex;align-items:center;gap:12px;height:56px}
 header.site .home{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.02em;text-decoration:none}
 header.site nav{margin-left:auto;display:flex;gap:6px;font-size:13px;font-weight:550;color:var(--muted)}
-header.site nav a{text-decoration:none;padding:7px 13px;border-radius:999px;transition:background .25s cubic-bezier(.23,1,.32,1),color .25s}
+header.site nav a{text-decoration:none;padding:7px 13px;border-radius:8px;transition:background .25s cubic-bezier(.23,1,.32,1),color .25s}
 header.site nav a:hover{color:var(--ink);background:var(--soft)}
-.crumbs{font:500 11px/1.4 "Geist Mono",ui-monospace,monospace;letter-spacing:.04em;color:var(--muted);margin:44px 0 0}
+.crumbs{font:500 11px/1.4 "Overpass Mono",ui-monospace,monospace;letter-spacing:.04em;color:var(--muted);margin:44px 0 0}
 .crumbs a{text-decoration:none}.crumbs a:hover{text-decoration:underline}
-h1{font-size:clamp(36px,6vw,64px);line-height:1;letter-spacing:-.045em;margin:14px 0 12px;font-weight:600;text-wrap:balance}
-h2{font-size:24px;letter-spacing:-.03em;margin:56px 0 14px;font-weight:600}
+h1{font-family:"Big Shoulders Display","Arial Narrow",sans-serif;text-transform:uppercase;font-size:clamp(44px,8vw,88px);line-height:.95;margin:14px 0 12px;font-weight:900;text-wrap:balance}
+h2{font-family:"Big Shoulders Display","Arial Narrow",sans-serif;text-transform:uppercase;font-size:30px;margin:56px 0 14px;font-weight:800;border-bottom:4px solid var(--accent);padding-bottom:4px}
 .lede{font-size:19px;color:var(--muted);margin:0 0 22px;max-width:62ch;text-wrap:pretty}
 .meta{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
-.tag{font:500 11.5px "Geist Mono",ui-monospace,monospace;letter-spacing:.03em;border-radius:999px;padding:5px 12px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
+.tag{font:500 11.5px "Overpass Mono",ui-monospace,monospace;letter-spacing:.03em;border-radius:8px;padding:5px 12px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
 .tag.os{background:var(--ink);color:var(--bg)}.tag.ow{box-shadow:inset 0 0 0 1px var(--ink);background:none}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:1px;background:var(--c)}
 @media (prefers-color-scheme:dark){.dot{background:var(--cd,var(--c))}}
-.cta{display:inline-flex;align-items:center;gap:10px;margin:8px 0 6px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;padding:12px 22px;border-radius:999px;
+.cta{display:inline-flex;align-items:center;gap:10px;margin:8px 0 6px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;padding:12px 22px;border-radius:8px;
  transition:transform .35s cubic-bezier(.32,.72,0,1),box-shadow .35s;box-shadow:0 10px 28px -12px color-mix(in srgb,var(--ink) 60%,transparent)}
 .cta:hover{transform:translateY(-2px)}.cta:active{transform:scale(.97)}
-.card{background:var(--surface);border-radius:22px;padding:8px 24px;margin:14px 0;box-shadow:0 0 0 1px var(--line),0 0 0 6px var(--shell),0 24px 60px -34px rgba(0,0,0,.35)}
+.card{background:var(--surface);border-radius:12px;padding:8px 24px;margin:14px 0;box-shadow:0 0 0 1px var(--line),0 0 0 6px var(--shell),0 24px 60px -34px rgba(0,0,0,.35)}
 dl.facts{display:grid;grid-template-columns:minmax(120px,auto) 1fr;gap:12px 22px;margin:16px 0}
 dl.facts dt{color:var(--muted)}dl.facts dd{margin:0;font-weight:550}
 table{width:100%;border-collapse:collapse;font-size:15px}
 td,th{padding:11px 8px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
-th{font:500 10.5px "Geist Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border-top:0}
+th{font:500 10.5px "Overpass Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border-top:0}
 td.n{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
 .list{list-style:none;padding:0;margin:0}
 .list li{display:grid;grid-template-columns:76px 1fr auto;gap:12px;align-items:baseline;padding:11px 0;border-top:1px solid var(--line)}
 .list li:first-child{border-top:0}
-.list .d{color:var(--muted);font:500 12px "Geist Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.list .d{color:var(--muted);font:500 12px "Overpass Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
 .list .x{color:var(--muted);font-size:13px;text-align:right}
 .list a{font-weight:600;text-decoration:none}.list a:hover{text-decoration:underline}
 .faq dt{font-weight:600;margin-top:20px}.faq dd{margin:4px 0 0;color:var(--muted)}
@@ -214,7 +214,7 @@ def page(path, title, desc, body, schemas=(), crumbs=None):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Overpass:wght@400;600;700&family=Overpass+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>{CSS}</style>
 {''.join(ld(s) for s in schemas)}
 </head>

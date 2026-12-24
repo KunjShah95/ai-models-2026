@@ -369,12 +369,12 @@ export class MetroScene implements SceneHandle {
     function drawLabel(o: Label) {
       const c = o.canvas, g = c.getContext('2d')!;
       const dpr = 2, fs = o.size * dpr;
-      g.font = `700 ${fs}px Geist, system-ui, sans-serif`;
+      g.font = `700 ${fs}px Overpass, system-ui, sans-serif`;
       const tw = g.measureText(o.text).width;
       const padX = o.pill ? 14 * dpr : 2 * dpr, bar = o.bar ? 6 * dpr : 0;
       c.width = Math.ceil(tw + padX * 2 + bar + (o.bar ? 8 * dpr : 0));
       c.height = Math.ceil(fs * 1.7);
-      g.font = `700 ${fs}px Geist, system-ui, sans-serif`;
+      g.font = `700 ${fs}px Overpass, system-ui, sans-serif`;
       g.textBaseline = 'middle';
       if (o.pill) {
         g.fillStyle = css('--surface');
@@ -1214,7 +1214,7 @@ export class MetroScene implements SceneHandle {
       if (F.on) return;
       store.suppressHash(true);
       store.stopPlay();
-      store.patchUI({ panelOpen: false, listOpen: false, filtersOpen: false, film: true });
+      store.patchUI({ panelOpen: false, listOpen: false, filtersOpen: false, boardOpen: false, paletteOpen: false, compareOpen: false, film: true });
       store.resetFilters();
       if (store.ui.view !== 'ride') store.setView('ride');
       buildFilm();

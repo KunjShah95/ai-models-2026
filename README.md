@@ -11,7 +11,11 @@ An interactive 3D map of AI model releases from January 1 to December 22, 2026, 
 - Renders only while something moves, so it sits idle at zero frames
 - Soft shadows, studio reflections, glossy stops, lab-coloured light pulses and a cinematic film mode
 - Light and dark themes (remembered per visitor) and reduced-motion support
-- Keyboard shortcuts: `/` search, arrows step, `1` `2` `3` views, Space plays, Esc closes
+- An **arrivals board** with split-flap lettering: the newest releases, what is new since your last visit, saved stations and followed lines
+- **Command palette** (`⌘K` / `Ctrl K`) to jump to any model, lab or action
+- **Compare** up to three models side by side
+- Saved and followed items stay in the browser (localStorage); nothing is sent anywhere
+- Keyboard shortcuts: `/` filter search, `⌘K` palette, `B` board, `S` save, `C` compare, arrows step, `1` `2` `3` views, Space plays, Esc closes
 - If WebGL or the Three.js CDN is unavailable, the page falls back to the full list
 
 ## The film

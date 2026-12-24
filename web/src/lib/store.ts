@@ -23,6 +23,9 @@ export interface UIState {
   film: boolean;
   hintVisible: boolean;
   no3d: boolean;
+  boardOpen: boolean;
+  paletteOpen: boolean;
+  compareOpen: boolean;
 }
 
 /** What the 3D scene needs from the store; kept narrow so the scene stays decoupled. */
@@ -57,7 +60,42 @@ function initialTheme(): 'light' | 'dark' {
   return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
 
+/* What the visitor keeps between visits. Storage can be blocked, so every access is guarded. */
+function load(key: string): string[] | null {
+  try {
+    const v: unknown = JSON.parse(localStorage.getItem(key) || 'null');
+    return Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : null;
+  } catch {
+    return null;
+  }
+}
+
+function save(key: string, v: Iterable<string>) {
+  try {
+    localStorage.setItem(key, JSON.stringify([...v]));
+  } catch {
+    /* private mode */
+  }
+}
+
+export const COMPARE_MAX = 3;
+
+/** Releases added since the visitor last read the board. A first visit has nothing new. */
+function unseen(): Set<string> {
+  const seen = load('seen');
+  if (!seen) {
+    save('seen', RELEASES.map((m) => m.slug));
+    return new Set();
+  }
+  const s = new Set(seen);
+  return new Set(RELEASES.filter((m) => !s.has(m.slug)).map((m) => m.slug));
+}
+
 export class Store {
+  saved = new Set((load('saved') || []).filter((s) => BY_SLUG[s]));
+  follows = new Set(load('follows') || []);
+  compare: string[] = (load('compare') || []).filter((s) => BY_SLUG[s]).slice(0, COMPARE_MAX);
+  fresh = unseen();
   T = 0;
   ui: UIState;
   filters: Filters = initialFilters();
@@ -80,7 +118,58 @@ export class Store {
       film: false,
       hintVisible: false,
       no3d: false,
+      boardOpen: false,
+      paletteOpen: false,
+      compareOpen: false,
     };
+  }
+
+  toggleSaved(m: Release) {
+    this.saved.has(m.slug) ? this.saved.delete(m.slug) : this.saved.add(m.slug);
+    save('saved', this.saved);
+    this.notify();
+  }
+
+  toggleFollow(lab: string) {
+    this.follows.has(lab) ? this.follows.delete(lab) : this.follows.add(lab);
+    save('follows', this.follows);
+    this.notify();
+  }
+
+  toggleCompare(m: Release) {
+    if (this.compare.includes(m.slug)) this.compare = this.compare.filter((s) => s !== m.slug);
+    else if (this.compare.length < COMPARE_MAX) this.compare = [...this.compare, m.slug];
+    else return;
+    save('compare', this.compare);
+    if (!this.compare.length) this.ui = { ...this.ui, compareOpen: false };
+    this.notify();
+  }
+
+  clearCompare() {
+    this.compare = [];
+    save('compare', this.compare);
+    this.patchUI({ compareOpen: false });
+  }
+
+  markSeen() {
+    save('seen', RELEASES.map((m) => m.slug));
+    this.fresh = new Set();
+    this.notify();
+  }
+
+  /** Open one overlay at a time. */
+  overlay(which: 'board' | 'palette' | 'compare' | null) {
+    if (this.ui.film) return;
+    if (which) this.stopPlay();
+    this.patchUI({ boardOpen: which === 'board', paletteOpen: which === 'palette', compareOpen: which === 'compare' });
+  }
+
+  /** Jump to a release from anywhere in the UI, lifting any filter that would hide it. */
+  visit(m: Release) {
+    if (!this.visible(m)) this.resetFilters();
+    this.patchUI({ boardOpen: false, paletteOpen: false, compareOpen: false, listOpen: false });
+    this.stopPlay();
+    this.select(m, true);
   }
 
   subscribe = (l: Listener) => {

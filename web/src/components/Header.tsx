@@ -3,7 +3,7 @@ import type { Store } from '../lib/store';
 import { useStore } from '../lib/store';
 import { ACCESS_COUNTS, MAKER_COUNT, RANGE_LABEL, RELEASES } from '../lib/models';
 import type { View } from '../types';
-import { IconFilm, IconFilter, IconList, IconMoon, IconSun, Mark } from './Icons';
+import { IconBoard, IconFilm, IconFilter, IconList, IconMoon, IconSearch, IconSun, Mark } from './Icons';
 
 const VIEWS: { k: View; name: string }[] = [
   { k: 'ride', name: 'Ride' },
@@ -62,6 +62,16 @@ export function Header({ store }: { store: Store }) {
       </div>
       <ViewSwitch store={store} />
       <div className="actions">
+        <button className="tbtn search-btn" id="searchBtn" aria-label="Search models and actions" onClick={() => store.overlay('palette')}>
+          <IconSearch />
+          <span className="lbl">Search</span>
+          <kbd className="lbl">{/Mac|iP(hone|ad)/.test(navigator.platform) ? '⌘K' : 'Ctrl K'}</kbd>
+        </button>
+        <button className="tbtn" id="boardBtn" aria-label={store.fresh.size ? `Arrivals board, ${store.fresh.size} new` : 'Arrivals board'} onClick={() => store.overlay('board')}>
+          <IconBoard />
+          <span className="lbl">Arrivals</span>
+          <span className={'n' + (store.fresh.size ? ' on' : '')}>{store.fresh.size || ''}</span>
+        </button>
         <button className="tbtn" id="listBtn" aria-pressed={store.ui.listOpen} aria-controls="list" onClick={() => store.toggleList()}>
           <IconList />
           <span className="lbl">List</span>

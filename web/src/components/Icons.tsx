@@ -10,6 +10,15 @@ export const IconList = (p: SVGProps<SVGSVGElement>) => (
 export const IconFilter = (p: SVGProps<SVGSVGElement>) => (
   <svg {...base(p)}><path d="M2 4h12M4.5 8h7M7 12h2" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" /></svg>
 );
+export const IconBoard = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base(p)}><rect x="1.5" y="2.5" width="13" height="11" rx="1.5" fill="none" stroke="currentColor" strokeWidth="1.3" /><path d="M1.5 8h13M6 2.5v11" stroke="currentColor" strokeWidth="1.3" /></svg>
+);
+export const IconStar = ({ filled, ...p }: SVGProps<SVGSVGElement> & { filled?: boolean }) => (
+  <svg {...base(p)}><path d="M8 1.8l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.6l-3.8 2 .7-4.3-3.1-3 4.3-.6z" fill={filled ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" /></svg>
+);
+export const IconCompare = (p: SVGProps<SVGSVGElement>) => (
+  <svg {...base(p)}><path d="M5 2.5v11M11 2.5v11M2 5.5l3-3 3 3M8 10.5l3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" /></svg>
+);
 export const IconFilm = (p: SVGProps<SVGSVGElement>) => (
   <svg {...base(p)}><rect x="1.5" y="3" width="13" height="10" rx="2.5" fill="none" stroke="currentColor" strokeWidth="1.3" /><path d="M6.5 6v4l3.5-2z" fill="currentColor" /></svg>
 );

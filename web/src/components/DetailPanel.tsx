@@ -1,10 +1,10 @@
 import { useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
 import type { Release } from '../types';
-import type { Store } from '../lib/store';
+import { COMPARE_MAX, type Store } from '../lib/store';
 import { useStore } from '../lib/store';
-import { ACCESS, LAB_BY_KEY, MAKES, VER, fmtDate, labColor, makerName } from '../lib/models';
-import { IconArrowLeft, IconArrowRight, IconCheck, IconClose, IconShare } from './Icons';
+import { ACCESS, LAB_BY_KEY, MAKES, VER, fmtDate, inkOn, labColor, makerName } from '../lib/models';
+import { IconArrowLeft, IconArrowRight, IconCheck, IconClose, IconCompare, IconShare, IconStar } from './Icons';
 
 function scorePercent(v: string): number | null {
   const m = /^([\d.]+)%/.exec(v);
@@ -59,23 +59,36 @@ export function DetailPanel({ store }: { store: Store }) {
 
   return (
     <section id="panel" className={open ? '' : 'closed'} aria-label="Model details" aria-live="polite" aria-hidden={!open}
-      style={{ '--lab': col } as CSSProperties}>
-      <div className="pbar" style={{ background: col }} />
+      style={{ '--lab': col, '--on-lab': lab ? inkOn(col) : '#fff' } as CSSProperties}>
       {shown && lab && (
         <div className="pin" key={shown.id}>
-          <div className="prow">
-            <div className="plab"><i style={{ background: col }} /><span>{makerName(shown)}</span></div>
-            <div className="pacts">
-              <button className={'x' + (copied ? ' ok' : '')} id="shareBtn" aria-label={copied ? 'Link copied' : 'Copy link to this model'} title="Copy link" onClick={share}>
-                {copied ? <IconCheck /> : <IconShare />}
-              </button>
+          {/* The station sign: the whole plate takes the line's colour. */}
+          <div className="plate">
+            <div className="prow">
+              <div className="plab"><span>{makerName(shown)}</span>
+                <button className="follow" aria-pressed={store.follows.has(shown.lab)} onClick={() => store.toggleFollow(shown.lab)} title={`Follow the ${lab.name} line on your board`}>
+                  {store.follows.has(shown.lab) ? 'Following' : 'Follow line'}
+                </button>
+              </div>
               <button className="x" id="panelClose" aria-label="Close details" onClick={() => store.closePanel()}>
                 <IconClose />
               </button>
             </div>
+            <h2 id="pname">{shown.name}</h2>
+            <div className="pdate">{fmtDate(shown)}</div>
           </div>
-          <h2 id="pname">{shown.name}</h2>
-          <div className="pdate">{fmtDate(shown)}</div>
+          <div className="pacts">
+            <button className="act" id="saveBtn" aria-pressed={store.saved.has(shown.slug)} onClick={() => store.toggleSaved(shown)}>
+              <IconStar filled={store.saved.has(shown.slug)} />{store.saved.has(shown.slug) ? 'Saved' : 'Save'}
+            </button>
+            <button className="act" id="cmpBtn" aria-pressed={store.compare.includes(shown.slug)}
+              disabled={!store.compare.includes(shown.slug) && store.compare.length >= COMPARE_MAX} onClick={() => store.toggleCompare(shown)}>
+              <IconCompare />{store.compare.includes(shown.slug) ? 'Comparing' : 'Compare'}
+            </button>
+            <button className="act" id="shareBtn" aria-label={copied ? 'Link copied' : 'Copy link to this model'} onClick={share}>
+              {copied ? <IconCheck /> : <IconShare />}{copied ? 'Copied' : 'Link'}
+            </button>
+          </div>
           <div className="ptags">
             {shown.tier === 1 && <span className="tag flag">Flagship</span>}
             <span className={'tag acc-' + shown.access}>{ACCESS[shown.access].name}</span>

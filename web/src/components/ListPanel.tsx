@@ -26,6 +26,7 @@ function Spark() {
 }
 
 function Bento() {
+  const latest = BY_DATE[BY_DATE.length - 1];
   return (
     <div className="bento">
       <div className="bento-tile wide">
@@ -44,7 +45,7 @@ function Bento() {
       </div>
       <div className="bento-tile">
         <span className="b-k">Latest</span>
-        <b className="b-n sm">Dec 22</b>
+        <b className="b-n sm">{shortDate(latest.day)}</b>
         <span className="b-s">Data through {LAST_LABEL}</span>
       </div>
     </div>
@@ -69,9 +70,9 @@ export function ListPanel({ store }: { store: Store }) {
           return (
             <div key={m.id}>
               {header}
-              <button className="lrow" onClick={() => { store.setListOpen(false); store.select(m, true); }}>
+              <button className="lrow" onClick={() => store.visit(m)}>
                 <span className="d">{m.monthOnly ? MONTHS[mo] : shortDate(m.day)}</span>
-                <span className="nm"><i style={{ background: labColor(LAB_BY_KEY[m.lab]) }} /><span>{m.name}</span></span>
+                <span className="nm"><i style={{ background: labColor(LAB_BY_KEY[m.lab]) }} /><span>{m.name}{store.saved.has(m.slug) ? ' ★' : ''}</span></span>
                 <span className="mo">{makerName(m)}{m.access !== 'closed' ? ', ' + ACCESS[m.access].name.toLowerCase() : ''}</span>
               </button>
             </div>

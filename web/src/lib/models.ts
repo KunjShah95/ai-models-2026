@@ -71,6 +71,15 @@ export function labColor(l: Lab): string {
   return isDark() && l.colorDark ? l.colorDark : l.color;
 }
 
+/** Black or white, whichever reads better on a line colour. */
+export function inkOn(hex: string): string {
+  const [r, g, b] = [1, 3, 5].map((i) => {
+    const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.19 ? '#0b0c0e' : '#ffffff';
+}
+
 export function fmtDate(m: Release): string {
   const dt = new Date(START + m.day * DAY);
   return m.monthOnly

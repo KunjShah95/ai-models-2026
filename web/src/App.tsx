@@ -10,6 +10,9 @@ import { TimelineStrip } from './components/TimelineStrip';
 import { FilmLayer } from './components/FilmLayer';
 import { Loading } from './components/Loading';
 import { ViewControls } from './components/ViewControls';
+import { Board } from './components/Board';
+import { Palette } from './components/Palette';
+import { CompareSheet, CompareTray } from './components/Compare';
 
 export default function App() {
   useStore(store);
@@ -38,6 +41,8 @@ export default function App() {
       });
       store.scene = scene;
       store.setReady();
+      // Station labels are drawn on canvas: redraw them once the signage face has arrived.
+      document.fonts?.load('700 20px Overpass').then((f) => f.length && scene?.retheme()).catch(() => {});
     } catch (err) {
       // No WebGL, or the Three.js CDN did not load: the year is still fully readable as a list.
       console.error(err);
@@ -58,6 +63,13 @@ export default function App() {
         if (e.key === 'Escape') store.scene?.stopFilm();
         return;
       }
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        store.overlay(store.ui.paletteOpen ? null : 'palette');
+        return;
+      }
+      // Dialogs handle their own keys, and browser shortcuts stay with the browser.
+      if (e.metaKey || e.ctrlKey || e.altKey || document.querySelector('dialog[open]')) return;
       const target = e.target as HTMLElement;
       if (target.tagName === 'INPUT') {
         if (e.key === 'Escape') target.blur();
@@ -67,6 +79,9 @@ export default function App() {
       else if (e.key === 'ArrowLeft') { e.preventDefault(); store.step(-1); }
       else if (e.key === 'Escape') { store.closePanel(); store.setListOpen(false); store.setFiltersOpen(false); }
       else if (e.key === '/') { e.preventDefault(); store.setFiltersOpen(true); document.getElementById('q')?.focus(); }
+      else if (e.key === 'b') store.overlay('board');
+      else if (e.key === 's' && store.ui.sel) store.toggleSaved(store.ui.sel);
+      else if (e.key === 'c' && store.ui.sel) store.toggleCompare(store.ui.sel);
       else if (e.key === '1') store.setView('ride');
       else if (e.key === '2') store.setView('map');
       else if (e.key === '3') store.setView('ring');
@@ -80,7 +95,7 @@ export default function App() {
   useEffect(() => {
     const el = app.current;
     if (!el || matchMedia('(hover: none)').matches) return;
-    const SPOT = '.bento-tile, .tbtn, .chip, .lrow, .caps li, .seg';
+    const SPOT = '.bento-tile, .tbtn, .chip, .lrow, .arow, .seg';
     const onMove = (e: PointerEvent) => {
       const t = (e.target as HTMLElement).closest<HTMLElement>(SPOT);
       if (!t) return;
@@ -110,6 +125,10 @@ export default function App() {
       <div id="hint" className="gone" ref={hint}>Scroll or drag to move through the year. Right-drag or twist to orbit. Tap a stop to open it.</div>
 
       <TimelineStrip store={store} />
+      <CompareTray store={store} />
+      <Board store={store} />
+      <Palette store={store} />
+      <CompareSheet store={store} />
       <Loading done={store.ui.ready} />
     </div>
   );
