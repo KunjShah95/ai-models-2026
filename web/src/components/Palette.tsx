@@ -20,25 +20,27 @@ function items(store: Store, q: string): Item[] {
   const hit = (s: string) => words.every((w) => s.toLowerCase().includes(w));
   const close = () => store.overlay(null);
   const actions: Item[] = [
-    { id: 'a-board', label: 'Open the arrivals board', hint: 'B', run: () => store.overlay('board') },
-    { id: 'a-random', label: 'Surprise me with a station', hint: 'Random', run: () => store.visit(BY_DATE[Math.floor(Math.random() * BY_DATE.length)]) },
-    { id: 'a-ride', label: 'Ride view', hint: '1', run: () => { close(); store.setView('ride'); } },
-    { id: 'a-map', label: 'Map view', hint: '2', run: () => { close(); store.setView('map'); } },
-    { id: 'a-ring', label: 'Ring view', hint: '3', run: () => { close(); store.setView('ring'); } },
-    { id: 'a-list', label: 'Show the full list', hint: 'List', run: () => { close(); if (!store.ui.listOpen) store.toggleList(); } },
+    { id: 'a-board', label: 'See what is new, saved and followed', hint: 'B', run: () => store.overlay('board') },
+    { id: 'a-random', label: 'Open a random model', hint: 'Random', run: () => store.visit(BY_DATE[Math.floor(Math.random() * BY_DATE.length)]) },
+    { id: 'a-ride', label: '3D ride view', hint: '2', run: () => { close(); store.setListOpen(false); store.setView('ride'); } },
+    { id: 'a-map', label: 'Map view', hint: '1', run: () => { close(); store.setListOpen(false); store.setView('map'); } },
+    { id: 'a-ring', label: 'Year ring view', hint: '3', run: () => { close(); store.setListOpen(false); store.setView('ring'); } },
+    { id: 'a-list', label: 'List view', hint: '4', run: () => { close(); store.setListOpen(true); } },
     { id: 'a-theme', label: 'Switch light or dark', hint: 'Theme', run: () => { close(); store.toggleTheme(); } },
     { id: 'a-film', label: 'Watch the one-minute film', hint: 'Film', run: () => { close(); store.scene?.startFilm(); } },
     { id: 'a-reset', label: 'Clear all filters', hint: 'Filters', run: () => { close(); store.resetFilters(); } },
   ];
   const models: Item[] = NEWEST.filter((m) => hit(`${m.name} ${makerName(m)} ${m.makes.join(' ')}`)).slice(0, words.length ? 30 : 5).map((m) => ({
-    id: 'm-' + m.id, label: m.name, hint: `${makerName(m)} · ${shortDate(m.day)}`, color: labColor(LAB_BY_KEY[m.lab]), run: () => store.visit(m),
+    id: 'm-' + m.id, label: m.name, hint: `${makerName(m)}, ${shortDate(m.day)}`, color: labColor(LAB_BY_KEY[m.lab]), run: () => store.visit(m),
   }));
   if (!words.length) return [...models, ...actions];
+  const matches = store.countMatching(q);
+  const narrow: Item[] = matches > 1 ? [{ id: 'q', label: `Show all ${matches} matches for “${q.trim()}”`, hint: 'Filter', run: () => { close(); store.setFilters({ ...store.filters, q: q.trim().toLowerCase() }); store.closePanel(); } }] : [];
   const labs: Item[] = LABS.filter((l) => hit(l.name)).map((l) => ({
     id: 'l-' + l.key, label: `Show only ${l.name}`, hint: 'Line', color: labColor(l),
     run: () => { close(); store.setFilters({ ...store.filters, labs: new Set([l.key]) }); store.closePanel(); },
   }));
-  return [...labs, ...models, ...actions.filter((a) => hit(a.label))];
+  return [...labs, ...models.slice(0, 1), ...narrow, ...models.slice(1), ...actions.filter((a) => hit(a.label))];
 }
 
 function Search({ store }: { store: Store }) {
@@ -60,7 +62,7 @@ function Search({ store }: { store: Store }) {
           aria-controls="pal-list"
           aria-activedescendant={list[cur] ? 'opt-' + list[cur].id : undefined}
           aria-label="Search models, labs and actions"
-          placeholder="Where to? A model, a lab, an action"
+          placeholder="Search models, labs or skills"
           autoComplete="off"
           spellCheck={false}
           value={q}

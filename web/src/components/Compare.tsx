@@ -35,7 +35,7 @@ function Table({ store }: { store: Store }) {
     ['Released', fmtDate],
     ['Access', (m) => ACCESS[m.access].name],
     ['Licence', (m) => (m.access === 'closed' ? null : m.license)],
-    ['Makes', (m) => m.makes.map((k) => MAKES.find((x) => x.k === k)?.name).join(', ')],
+    ['Makes', (m) => m.makes.map((k) => MAKES.find((x) => x.k === k)?.name).join(', ').replace(/, ./g, (s) => s.toLowerCase())],
     ['Price per 1M tokens', (m) => m.price],
     ['Context', (m) => m.context],
     ...benches.map((b): [string, (m: Release) => ReactNode] => [b, (m) => m.scores?.find(([k]) => k === b)?.[1]]),

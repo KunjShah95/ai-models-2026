@@ -6,74 +6,85 @@ export const LABS: Lab[] = [
   "key": "openai",
   "name": "OpenAI",
   "color": "#1b1b1b",
-  "colorDark": "#ececec"
+  "colorDark": "#f2f2ee"
  },
  {
   "key": "anthropic",
   "name": "Anthropic",
-  "color": "#d9592b"
+  "color": "#b33a00",
+  "colorDark": "#ff763b"
  },
  {
   "key": "google",
   "name": "Google",
-  "color": "#0a5cff",
-  "colorDark": "#4d8bff"
+  "color": "#063cd5",
+  "colorDark": "#3b72f4"
  },
  {
   "key": "meta",
   "name": "Meta",
-  "color": "#0aa5a0"
+  "color": "#20a9a0",
+  "colorDark": "#64c7c2"
  },
  {
   "key": "xai",
   "name": "xAI",
-  "color": "#7d8590"
+  "color": "#354458",
+  "colorDark": "#6d7c8e"
  },
  {
   "key": "deepseek",
   "name": "DeepSeek",
-  "color": "#009a52"
+  "color": "#018143",
+  "colorDark": "#22b875"
  },
  {
   "key": "qwen",
   "name": "Alibaba Qwen",
-  "color": "#f2b200"
+  "color": "#c09200",
+  "colorDark": "#f0c430"
  },
  {
   "key": "moonshot",
   "name": "Moonshot",
-  "color": "#e5007e"
+  "color": "#e236a2",
+  "colorDark": "#e45aa3"
  },
  {
   "key": "zai",
   "name": "Z.ai",
-  "color": "#6b8e23"
+  "color": "#446300",
+  "colorDark": "#a4d355"
  },
  {
   "key": "minimax",
   "name": "MiniMax",
-  "color": "#e6261f"
+  "color": "#f76b61",
+  "colorDark": "#cf4141"
  },
  {
   "key": "mistral",
   "name": "Mistral",
-  "color": "#b5651d"
+  "color": "#704010",
+  "colorDark": "#d1a375"
  },
  {
   "key": "bytedance",
   "name": "ByteDance",
-  "color": "#8e1f3d",
-  "colorDark": "#c8466a"
+  "color": "#541284",
+  "colorDark": "#9556dd"
  },
  {
   "key": "kuaishou",
   "name": "Kuaishou",
-  "color": "#00a7d8"
+  "color": "#1592c2",
+  "colorDark": "#419ec7"
  },
  {
   "key": "others",
   "name": "Other labs",
-  "color": "#9aa0a6",
+  "color": "#8a9099",
+  "colorDark": "#8b919a",
   "dashed": true
  }
 ];

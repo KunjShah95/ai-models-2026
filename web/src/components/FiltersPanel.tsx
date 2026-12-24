@@ -1,160 +1,114 @@
 import type { ReactNode } from 'react';
-import type { Access, Checked, Make } from '../types';
-import type { Store } from '../lib/store';
+import { pick, type Filters, type Store } from '../lib/store';
 import { useStore } from '../lib/store';
-import { ACCESS, ACCESS_KEYS, LABS, MAKES, MONTHS, MONTH_COUNTS, RELEASES, VER, VER_KEYS, labColor } from '../lib/models';
-import { ACC_SVG, IconClose, IconSearch, SHAPE_SVG } from './Icons';
+import { ACCESS, ACCESS_HINT, ACCESS_KEYS, LABS, MAKES, MONTHS, MONTH_COUNTS, RELEASES, VER, VER_KEYS, labColor } from '../lib/models';
+import { ACC_SVG, IconClose, SHAPE_SVG } from './Icons';
 
-function Chip({ label, pressed, icon, onClick, extraClass, data }: { label: ReactNode; pressed: boolean; icon?: ReactNode; onClick: () => void; extraClass?: string; data?: Record<string, string> }) {
+const LAB_KEYS = LABS.map((l) => l.key);
+const MAKE_KEYS = MAKES.map((m) => m.k);
+const MONTH_KEYS = MONTHS.map((_, i) => i);
+const count = (test: (m: (typeof RELEASES)[number]) => boolean) => RELEASES.filter(test).length;
+const Glyph = ({ html }: { html: string }) => <svg viewBox="0 0 14 14" aria-hidden="true" dangerouslySetInnerHTML={{ __html: html }} />;
+
+function Group({ title, on, onAll, children }: { title: string; on: boolean; onAll: () => void; children: ReactNode }) {
   return (
-    <button type="button" className={'chip' + (extraClass ? ' ' + extraClass : '')} aria-pressed={pressed} onClick={onClick} {...data}>
-      {icon}
-      <span>{label}</span>
-    </button>
+    <section className={'fgroup' + (on ? ' on' : '')}>
+      <h3>{title}{on && <button onClick={onAll}>Show all</button>}</h3>
+      {children}
+    </section>
   );
-}
-
-function Swatch({ color, dashed }: { color: string; dashed?: boolean }) {
-  return <i className={'sw' + (dashed ? ' dash' : '')} style={{ background: color, color }} />;
-}
-
-function ShapeIcon({ k }: { k: Make }) {
-  return <svg viewBox="0 0 14 14" aria-hidden="true" dangerouslySetInnerHTML={{ __html: SHAPE_SVG[k] }} />;
-}
-
-function AccIcon({ k }: { k: Access }) {
-  return <svg viewBox="0 0 14 14" aria-hidden="true" dangerouslySetInnerHTML={{ __html: ACC_SVG[k] }} />;
 }
 
 export function FiltersPanel({ store }: { store: Store }) {
   useStore(store);
   const f = store.filters;
   const open = store.ui.filtersOpen;
-  const allLabs = f.labs.size === LABS.length;
-
-  const toggleLab = (k: string) => {
-    const labs = new Set(f.labs);
-    labs.has(k) ? labs.delete(k) : labs.add(k);
-    store.setFilters({ ...f, labs });
-  };
-  const toggleMod = (k: Make) => {
-    const mods = new Set(f.mods);
-    mods.has(k) ? mods.delete(k) : mods.add(k);
-    store.setFilters({ ...f, mods });
-  };
-  const toggleAcc = (k: Access) => {
-    const access = new Set(f.access);
-    access.has(k) ? access.delete(k) : access.add(k);
-    store.setFilters({ ...f, access });
-  };
-  const toggleVer = (k: Checked) => {
-    const ver = new Set(f.ver);
-    ver.has(k) ? ver.delete(k) : ver.add(k);
-    store.setFilters({ ...f, ver });
-  };
-
-  const allMonths = f.months.size === 12;
+  const put = (patch: Partial<Filters>) => store.setFilters({ ...f, ...patch });
   const maxMonth = Math.max(...MONTH_COUNTS);
-  const toggleMonth = (i: number) => {
-    // From "all months", a click means "only this month"; after that, clicks add or remove months.
-    const months = f.months.size === 12 ? new Set<number>() : new Set(f.months);
-    months.has(i) ? months.delete(i) : months.add(i);
-    if (months.size === 0) for (let k = 0; k < 12; k++) months.add(k);
-    store.setFilters({ ...f, months });
-  };
+  // In the resting state nothing is marked as picked, so a mark always means "you chose this".
+  const some = { labs: f.labs.size < LAB_KEYS.length, mods: f.mods.size < MAKE_KEYS.length, access: f.access.size < 3, months: f.months.size < 12, ver: f.ver.size < 3 };
 
   return (
-    <aside id="filters" className={open ? '' : 'closed'} aria-label="Filters" aria-hidden={!open}>
+    <aside id="filters" className={open ? '' : 'closed'} aria-label="Filters" aria-hidden={!open} inert={!open}>
       <div className="fhead">
         <h2>Filters</h2>
-        <button className="x" id="filtersClose" aria-label="Close filters" onClick={() => store.setFiltersOpen(false)}>
-          <IconClose />
-        </button>
-      </div>
-      <div className="search-wrap">
-        <IconSearch className="search-ic" />
-        <label className="sr" htmlFor="q">Search models</label>
-        <input id="q" className="search" type="search" placeholder="Search models, labs, skills" autoComplete="off" value={f.q} onChange={(e) => store.setFilters({ ...f, q: e.target.value.trim().toLowerCase() })} />
-        <kbd className="search-kbd">/</kbd>
+        <button className="x" id="filtersClose" aria-label="Close filters" onClick={() => store.setFiltersOpen(false)}><IconClose /></button>
       </div>
 
-      <div className="fgroup">
-        <h3>
-          Labs
-          <button onClick={() => {
-            const labs = allLabs ? new Set<string>() : new Set(LABS.map((l) => l.key));
-            store.setFilters({ ...f, labs });
-          }}>{allLabs ? 'Hide all' : 'Show all'}</button>
-        </h3>
-        <div className="chips" id="labChips">
-          {LABS.map((l) => (
-            <Chip key={l.key} label={<>{l.name} {RELEASES.filter((m) => m.lab === l.key).length}</>} pressed={f.labs.has(l.key)} icon={<Swatch color={labColor(l)} dashed={l.dashed} />} onClick={() => toggleLab(l.key)} />
-          ))}
-        </div>
-      </div>
-
-      <div className="fgroup">
-        <h3>What it makes</h3>
-        <div className="chips" id="modChips">
-          {MAKES.map((m) => (
-            <Chip key={m.k} label={m.name} pressed={f.mods.has(m.k)} icon={<ShapeIcon k={m.k} />} onClick={() => toggleMod(m.k)} />
-          ))}
-        </div>
-      </div>
-
-      <div className="fgroup">
-        <h3>
-          Month
-          <button onClick={() => store.setFilters({ ...f, months: allMonths ? new Set() : new Set(MONTHS.map((_, i) => i)) })}>
-            {allMonths ? 'Hide all' : 'Show all'}
-          </button>
-        </h3>
-        <div className="months-grid" id="monthChips">
-          {MONTHS.map((name, i) => (
-            <button key={name} className="mchip" aria-pressed={f.months.has(i)} onClick={() => toggleMonth(i)}
-              aria-label={`${name}: ${MONTH_COUNTS[i]} releases`}>
-              <span className="mn">{name}</span>
-              <span className="mc">{MONTH_COUNTS[i]}</span>
-              <i style={{ transform: `scaleX(${MONTH_COUNTS[i] / maxMonth})` }} aria-hidden="true" />
+      <Group title="Can I download it?" on={some.access} onAll={() => put({ access: new Set(ACCESS_KEYS) })}>
+        <div className="rows" id="accChips">
+          {[...ACCESS_KEYS].reverse().map((k) => (
+            <button key={k} className="frow two" data-acc={k} aria-pressed={some.access && f.access.has(k)} onClick={() => put({ access: pick(f.access, k, ACCESS_KEYS) })}>
+              <Glyph html={ACC_SVG[k]} />
+              <span>{ACCESS[k].name}<small>{ACCESS_HINT[k]}</small></span>
+              <em>{count((m) => m.access === k)}</em>
             </button>
           ))}
         </div>
-      </div>
+      </Group>
 
-      <div className="fgroup">
-        <h3>Access</h3>
-        <div className="chips" id="accChips">
-          {ACCESS_KEYS.map((k) => (
-            <Chip key={k} label={<>{ACCESS[k].name} {RELEASES.filter((m) => m.access === k).length}</>} pressed={f.access.has(k)} icon={<AccIcon k={k} />} onClick={() => toggleAcc(k)} data={{ 'data-acc': k }} />
+      <Group title="Labs" on={some.labs} onAll={() => put({ labs: new Set(LAB_KEYS) })}>
+        <div className="rows" id="labChips" onPointerLeave={() => store.focusLab(null)}>
+          {LABS.map((l) => (
+            <button key={l.key} className="frow" data-lab={l.key} aria-pressed={some.labs && f.labs.has(l.key)}
+              onPointerEnter={(e) => e.pointerType === 'mouse' && store.focusLab(l.key)}
+              onFocus={(e) => e.target.matches(':focus-visible') && store.focusLab(l.key)}
+              onBlur={() => store.focusLab(null)}
+              onClick={() => put({ labs: pick(f.labs, l.key, LAB_KEYS) })}>
+              <i className={'sw' + (l.dashed ? ' dash' : '')} style={{ color: labColor(l) }} />
+              <span>{l.name}</span>
+              <em>{count((m) => m.lab === l.key)}</em>
+            </button>
           ))}
         </div>
-      </div>
+      </Group>
 
-      <div className="fgroup">
-        <h3>How it was checked</h3>
-        <div className="chips" id="vChips">
+      <Group title="What it makes" on={some.mods} onAll={() => put({ mods: new Set(MAKE_KEYS) })}>
+        <div className="rows" id="modChips">
+          {MAKES.map((m) => (
+            <button key={m.k} className="frow" aria-pressed={some.mods && f.mods.has(m.k)} onClick={() => put({ mods: pick(f.mods, m.k, MAKE_KEYS) })}>
+              <Glyph html={SHAPE_SVG[m.k]} />
+              <span>{m.name}</span>
+              <em>{count((r) => r.makes.includes(m.k))}</em>
+            </button>
+          ))}
+        </div>
+      </Group>
+
+      <Group title="Month" on={some.months} onAll={() => put({ months: new Set(MONTH_KEYS) })}>
+        <div className="months-grid" id="monthChips">
+          {MONTHS.map((name, i) => (
+            <button key={name} className="mchip" aria-pressed={some.months && f.months.has(i)} aria-label={`${name}: ${MONTH_COUNTS[i]} releases`} onClick={() => put({ months: pick(f.months, i, MONTH_KEYS) })}>
+              <span>{name}</span><em>{MONTH_COUNTS[i]}</em>
+              <i style={{ width: `${(MONTH_COUNTS[i] / maxMonth) * 100}%` }} aria-hidden="true" />
+            </button>
+          ))}
+        </div>
+      </Group>
+
+      <Group title="How it was checked" on={some.ver} onAll={() => put({ ver: new Set(VER_KEYS) })}>
+        <div className="rows" id="vChips">
           {VER_KEYS.map((k) => (
-            <Chip key={k} label={<>{VER[k].short} {RELEASES.filter((m) => m.checked === k).length}</>} pressed={f.ver.has(k)}
-              icon={<i className="sw dot" style={{ background: VER[k].color }} />} onClick={() => toggleVer(k)} />
+            <button key={k} className="frow" aria-pressed={some.ver && f.ver.has(k)} onClick={() => put({ ver: pick(f.ver, k, VER_KEYS) })}>
+              <i className="dot" style={{ background: VER[k].color }} />
+              <span>{VER[k].short}</span>
+              <em>{count((m) => m.checked === k)}</em>
+            </button>
           ))}
         </div>
-      </div>
+      </Group>
 
-      <button className="reset" id="reset" onClick={() => store.resetFilters()}>Clear all filters</button>
-
-      <div className="keys" aria-hidden="true">
-        <span><kbd>/</kbd> search</span>
-        <span><kbd>&larr;</kbd> <kbd>&rarr;</kbd> step</span>
-        <span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> views</span>
-        <span><kbd>Space</kbd> play</span>
-      </div>
-
-      <div className="legend">
-        <p style={{ margin: '0 0 10px' }}>
-          <a href="/models/">Every release as a page</a> &middot; <a href="/data/models.csv">Data</a> &middot; <a href="/film/">Film</a>
-        </p>
-        <b>Reading the map.</b> Each lab is one line. Each stop is a release, placed on its date. Bigger stops are flagships. The stop&apos;s shape shows what the model mainly makes. A second dark ring means open source, and a second grey ring means open weights under a licence with limits.
-      </div>
+      <p className="flinks">
+        <a href="/models/">All releases as pages</a>
+        <a href="/data/models.csv">Download the data</a>
+        <a href="/film/">About the film</a>
+      </p>
+      {store.activeFilterCount() > 0 && (
+        <div className="fdone">
+          <button className="reset" id="reset" onClick={() => store.resetFilters()}>Clear all</button>
+          <button className="primary" onClick={() => store.setFiltersOpen(false)}>Show {store.visibleCount()}</button>
+        </div>
+      )}
     </aside>
   );
 }

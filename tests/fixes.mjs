@@ -1,42 +1,32 @@
-import chromium from '@sparticuz/chromium';
-import puppeteer from 'puppeteer-core';
-import fs from 'fs';
-const three = fs.readFileSync('web/node_modules/three/build/three.min.js');
-const html = fs.readFileSync(new URL('../index.html', import.meta.url));
-const b = await puppeteer.launch({ executablePath: await chromium.executablePath(), args:[...chromium.args,'--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'], headless:'shell' });
-const sleep = ms=>new Promise(r=>setTimeout(r,ms));
-async function page(hash=''){
-  const p = await b.newPage(); await p.setViewport({width:1440,height:900});
-  const errs=[]; p.on('pageerror', e=>errs.push(e.message)); p.errs = errs;
-  await p.setRequestInterception(true);
-  p.on('request', r=>{ const u=r.url();
-    if (u.startsWith('https://app.test/')) return r.respond({status:200, contentType:'text/html', body:html});
-    if (u.includes('three.min.js')) return r.respond({status:200, contentType:'application/javascript', body:three});
-    return r.abort(); });
-  await p.goto('https://app.test/'+hash, {waitUntil:'domcontentloaded'});
-  await p.waitForFunction('window.__ready===true', {timeout:30000});
-  return p;
+// Links, going idle, and the list when WebGL is missing.
+import { check, launch, open, sleep } from './page.mjs';
+const b = await launch();
+const pressed = (p, v) => p.getAttribute(`[data-view=${v}]`, 'aria-pressed');
+async function links() {
+  const p = await open(b, '#ring-kimi-k2-5'); await sleep(500);
+  check('link opens a model in a view', [await p.textContent('#pname'), await pressed(p, 'ring')], ['Kimi K2.5', 'true']);
+  check('a link skips the opening', await p.locator('#stage').count(), 0);
+  await p.evaluate(() => { location.hash = 'map-gpt-5-5'; }); await sleep(500);
+  check('changing the link follows', [await p.textContent('#pname'), await pressed(p, 'map')], ['GPT-5.5', 'true']);
+  for (const v of ['ride', 'ring', 'list']) { await p.evaluate((v) => { location.hash = v; }, v); await sleep(400); check(`#${v}`, await pressed(p, v), 'true'); }
+  const r = await open(b, '#nonsense');
+  check('unknown link opens nothing', await r.locator('#panel.closed').count(), 1);
+  check('no errors', [...p.errs, ...r.errs], []);
 }
-const p = await page();
-await sleep(4500);
-console.log('draw calls', await p.evaluate(()=>__calls()));
-const f1 = await p.evaluate(()=>__frames()); await sleep(16000); const f2 = await p.evaluate(()=>__frames()); await sleep(3000); const f3 = await p.evaluate(()=>__frames());
-console.log('frames during first 16s', f2-f1, 'frames in 3s idle after', f3-f2);
-await sleep(15000); const f5 = await p.evaluate(()=>__frames()); await sleep(3000); console.log('frames in 3s idle after 37s', await p.evaluate(()=>__frames()) - f5);
-await p.mouse.move(748,462); await sleep(400); const f4 = await p.evaluate(()=>__frames());
-console.log('wakes on hover', f4>f3, 'tip:', await p.$eval('#tip', e=>e.classList.contains('on')?e.textContent:'off'));
-await p.mouse.click(748,462); await sleep(1500);
-console.log('clicked', await p.$eval('#pname', e=>e.textContent), 'hash', await p.evaluate(()=>location.hash));
-await p.click('[data-view="ring"]'); await sleep(600); console.log('ring hash', await p.evaluate(()=>location.hash));
-await p.keyboard.press('Escape'); await sleep(300); console.log('after esc', JSON.stringify(await p.evaluate(()=>location.hash)));
-await p.evaluate(()=>{ location.hash = 'map-gpt-5-5'; }); await sleep(1500);
-console.log('hashchange ->', await p.$eval('#pname', e=>e.textContent), await p.$eval('[data-view="map"]', e=>e.getAttribute('aria-pressed')));
-console.log('filtersBtn rect', JSON.stringify(await p.$eval('#filtersBtn', e=>e.getBoundingClientRect()))); await p.$eval('#filtersBtn', e=>e.click()); await sleep(300); await p.$eval('[data-acc="closed"]', e=>e.click()); await sleep(1200);
-console.log('access filter: shown', await p.$$eval('.ticks i:not(.off)', a=>a.length), 'fcount', await p.$eval('#fcount', e=>e.textContent), 'chips', await p.$$eval('#accChips .chip', a=>a.map(c=>c.textContent+':'+c.getAttribute('aria-pressed')).join(' | ')));
-await p.screenshot({path:'shots/fix-open-filter.png'});
-console.log('errors', p.errs);
-const q = await page('#ring-kimi-k2-5'); await sleep(4500);
-console.log('deep link', await q.$eval('#pname', e=>e.textContent), await q.$eval('[data-view="ring"]', e=>e.getAttribute('aria-pressed')), q.errs);
-await q.screenshot({path:'shots/fix-deeplink.png'});
-const r = await page('#nonsense'); await sleep(1500); console.log('unknown hash ok', await r.$eval('#panel', e=>e.classList.contains('closed')), r.errs);
+async function idle() {
+  const p = await open(b, '#map');
+  // It stops 12 seconds after the last movement; a slow machine takes longer to finish moving.
+  let still = false, was = -1;
+  for (let i = 0; i < 16 && !still; i++) { await sleep(3000); const n = await p.evaluate('__frames()'); still = n === was; was = n; }
+  check('drawing stops when idle', still);
+}
+async function noWebgl() {
+  const c = await launch(false);
+  const p = await open(c, '', { ready: false }); await p.waitForSelector('#list', { timeout: 30000 });
+  check('without WebGL the list opens', await p.textContent('#list'), (t) => t.includes('Kimi K3'));
+  await sleep(1500);
+  check('and no opening is in the way', await p.locator('#stage').count(), 0);
+  await c.close();
+}
+await Promise.all([links(), idle(), noWebgl()]);
 await b.close();

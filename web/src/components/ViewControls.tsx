@@ -1,22 +1,24 @@
 import type { Store } from '../lib/store';
 import { useStore } from '../lib/store';
-import { IconReset, IconRotateLeft, IconRotateRight } from './Icons';
+import { IconFit, IconMinus, IconPlus, IconRotateLeft, IconRotateRight } from './Icons';
 
 const STEP = Math.PI / 6;
 
 export function ViewControls({ store }: { store: Store }) {
   useStore(store);
+  const s = store.scene;
+  if (store.ui.listOpen || store.ui.no3d) return null;
   return (
-    <div className="viewctl" role="group" aria-label="Camera">
-      <button onClick={() => store.scene?.orbit(-STEP)} aria-label="Rotate view left" title="Rotate left">
-        <IconRotateLeft />
-      </button>
-      <button onClick={() => store.scene?.resetView()} aria-label="Reset view" title="Reset view">
-        <IconReset />
-      </button>
-      <button onClick={() => store.scene?.orbit(STEP)} aria-label="Rotate view right" title="Rotate right">
-        <IconRotateRight />
-      </button>
+    <div className="viewctl" role="group" aria-label="Map controls">
+      <button onClick={() => s?.zoomBy(0.7)} aria-label="Zoom in" title="Zoom in"><IconPlus /></button>
+      <button onClick={() => s?.zoomBy(1 / 0.7)} aria-label="Zoom out" title="Zoom out"><IconMinus /></button>
+      {store.ui.view === 'ride' && (
+        <>
+          <button onClick={() => s?.orbit(-STEP)} aria-label="Turn left" title="Turn left"><IconRotateLeft /></button>
+          <button onClick={() => s?.orbit(STEP)} aria-label="Turn right" title="Turn right"><IconRotateRight /></button>
+        </>
+      )}
+      <button onClick={() => s?.resetView()} aria-label="Fit everything" title="Fit everything"><IconFit /></button>
     </div>
   );
 }

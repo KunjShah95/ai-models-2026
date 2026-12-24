@@ -2,20 +2,21 @@
 
 An interactive 3D map of AI model releases from January 1 to December 24, 2026, drawn as a metro system: one line per lab, one stop per model. Built with **React 19 + TypeScript** on top of **Three.js**, bundled by **Vite**.
 
-- **Ride, Map and Ring views** that morph into each other, with a full 360 orbit in every view
+- **An opening in a metro hall**: the lab lines are set into a terrazzo floor drawn by a WebGL 2 shader, and a split-flap departures board carries the headline and the newest releases. It shows once per visit, and links to something specific skip it
+- **Four views**: a flat **Map** (the default), the **3D ride**, the **Year ring** and the **List**. The first three morph into each other
 - **198 releases from 46 labs**, each marked closed (132), open weights (29) or open source (37), with its licence
 - Filters for lab, what the model makes, access and how each release was checked, plus fuzzy search
-- A **bento overview** and a month-by-month ledger in the list view
+- The list opens with the year at a glance (busiest months, most active labs, how many you can download, what they make); every part of it filters the list
 - A station card for every stop: summary, capabilities, reported scores, price, context, licence, source and verification
-- Shareable links: `#gpt-5-5` opens a model, `#map` or `#ring` opens a view, `#ring-kimi-k2-5` does both
+- Shareable links: `#gpt-5-5` opens a model; `#map`, `#ride`, `#ring` or `#list` opens a view, `#ring-kimi-k2-5` does both
 - Renders only while something moves, so it sits idle at zero frames
-- Soft shadows, studio reflections, glossy stops, lab-coloured light pulses and a cinematic film mode
+- One accent colour, signal yellow, for actions and the current view. Every other colour on the map is a lab
 - Light and dark themes (remembered per visitor) and reduced-motion support
-- An **arrivals board** with split-flap lettering: the newest releases, what is new since your last visit, saved stations and followed lines
+- **What's new**, a board with split-flap lettering: the newest releases, what is new since your last visit, saved stations and followed lines
 - **Command palette** (`⌘K` / `Ctrl K`) to jump to any model, lab or action
 - **Compare** up to three models side by side
 - Saved and followed items stay in the browser (localStorage); nothing is sent anywhere
-- Keyboard shortcuts: `/` filter search, `⌘K` palette, `B` board, `S` save, `C` compare, arrows step, `1` `2` `3` views, Space plays, Esc closes
+- Keyboard shortcuts: `/` or `⌘K` search, `F` filters, `B` what's new, `S` save, `C` compare, arrows step, `1` to `4` views, Space plays, Esc closes
 - If WebGL or the Three.js CDN is unavailable, the page falls back to the full list
 
 ## The film
@@ -27,11 +28,12 @@ A one-minute directed tour is built into the page: press **Film** in the header 
 ```
 src/data.js            the dataset: labs and every release (the single source of truth)
 src/build.py           the static-site generator (SEO pages, JSON-LD, data files, sitemap)
+src/site.js            the script the static pages run (the hall and the split-flap headings)
 web/                   the React + TypeScript app
-  src/components/      header, filters, station card, list, timeline, film layer
+  src/components/      opening, header, filters, model panel, list, timeline, film layer
   src/scene/           MetroScene.ts: the Three.js metro map, camera, film and interaction
-  src/lib/             store, derived model data, formatting
-  src/styles.css       the design system: tokens, glass surfaces, motion
+  src/lib/             store, derived model data, formatting, trails.js (the hall shader)
+  src/styles.css       the design system: tokens, surfaces, motion
   scripts/gen-data.mjs turns src/data.js into a typed module
 public/                headers, favicon, social image, robots
 dist/                  the assembled deploy output (generated, not committed)
@@ -65,7 +67,7 @@ The site is published at `https://modelsrelease2026.kkshah2005.workers.dev`. To 
 
 ## Tests
 
-`tests/` holds headless Chrome checks (puppeteer-core with @sparticuz/chromium) for layout at four screen sizes, clicks, links, the access filter and deep links. They are not run in CI; CI only verifies that the app builds and that the committed `index.html` matches the sources.
+`tests/` holds headless Chromium checks (Playwright): `test.mjs` for layout at four screen sizes, `click.mjs` for the opening, picking stops, filters and the keyboard, and `fixes.mjs` for links, going idle and the no-WebGL list. Build first, then run each with `node`. They are not run in CI; CI only verifies that the app builds and that the committed `index.html` matches the sources.
 
 ## Licence
 

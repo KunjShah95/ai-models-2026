@@ -34,6 +34,8 @@ interface Station {
   hoverT: number;
   sel: number;
   selT: number;
+  /** emphasis: 1 normally, lower while another lab's line is in focus */
+  em: number;
   phase: number;
   want?: number;
   pe?: number;
@@ -59,7 +61,7 @@ interface Line {
   ts: number[];
   geo: THREE.BufferGeometry;
   P: Float32Array;
-  mat: THREE.MeshStandardMaterial;
+  mat: THREE.MeshBasicMaterial;
   mesh: THREE.Mesh;
   cap: THREE.Mesh;
   end: number;
@@ -74,6 +76,7 @@ interface Line {
 const css = (v: string) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const touch = matchMedia('(pointer: coarse)').matches;
 
 export class MetroScene implements SceneHandle {
   private store: Store;
@@ -88,6 +91,7 @@ export class MetroScene implements SceneHandle {
   private _retheme: () => void = () => {};
   private _orbit: (delta: number) => void = () => {};
   private _resetView: () => void = () => {};
+  private _zoomBy: (f: number) => void = () => {};
   private _dispose: () => void = () => {};
 
   constructor(deps: SceneDeps) {
@@ -106,6 +110,7 @@ export class MetroScene implements SceneHandle {
   retheme() { this._retheme(); }
   orbit(delta: number) { this._orbit(delta); }
   resetView() { this._resetView(); }
+  zoomBy(f: number) { this._zoomBy(f); }
   dispose() { this._dispose(); }
 
   private init3D() {
@@ -151,11 +156,15 @@ export class MetroScene implements SceneHandle {
 
     /* layout */
     const DX = 1.6, HUB = -70, LANE = 14, NL = LABS.length, R0 = 215;
-    const laneOff = (i: number) => (i - (NL - 1) / 2) * LANE;
+    const RING_ARC = 0.87; // the ring stays open at the top left, where the lab names sit
+    // S spreads the lanes: 1 in the ride, wider on the flat map and the ring so names and stops have room.
+    // A is how flat the drawing is: 0 is the 3D ride, 1 is a diagram seen from above.
+    let S = 1, A = 0;
+    const laneOff = (i: number) => (i - (NL - 1) / 2) * LANE * S;
     const lin = (t: number, off: number, out: THREE.Vector3) => out.set((t - 174) * DX, 0, off);
     const ringP = (t: number, off: number, out: THREE.Vector3) => {
       const tt = t < 0 ? t * 0.12 : t;
-      const th = -Math.PI / 2 + (tt / 365) * Math.PI * 2;
+      const th = -Math.PI / 2 + (tt / 365) * Math.PI * 2 * RING_ARC;
       const r = R0 + off * 1.05;
       return out.set(Math.cos(th) * r, 0, Math.sin(th) * r);
     };
@@ -164,7 +173,7 @@ export class MetroScene implements SceneHandle {
 
     function bentOff(lane: number, t: number) {
       const lo = laneOff(lane);
-      const run = Math.max(0, (t - HUB) * DX);
+      const run = Math.max(0, (t - HUB) * DX * S);
       return Math.sign(lo) * Math.min(Math.abs(lo), run);
     }
 
@@ -215,7 +224,7 @@ export class MetroScene implements SceneHandle {
 
     let shadowKey = '';
     const cam = { target: new THREE.Vector3(), dist: 200, yaw: -0.55, pitch: 0.42 };
-    let viewShift = 0, viewW = 0, viewH = 0;
+    let viewShift = 0, viewShiftY = 0, viewW = 0, viewH = 0;
 
     function fitShadow() {
       const half = Math.max(90, Math.min(560, cam.dist * 0.62));
@@ -250,8 +259,8 @@ export class MetroScene implements SceneHandle {
     /* atmosphere */
     const FX = { t: { value: 0 }, dark: { value: isDark() ? 1 : 0 } };
     const FXC = () => (isDark()
-      ? { top: '#02040a', hor: '#0b1222', glow: '#1d2f63', grid: '#4f7bd1', mote: 1.0, line: 1.0, emis: 0.45, exp: 1.12 }
-      : { top: '#d6deec', hor: '#f4f2ee', glow: '#ffffff', grid: '#7b8aa3', mote: 0.5, line: 0.46, emis: 0.13, exp: 0.97 });
+      ? { top: '#0b0c0e', hor: '#101214', glow: '#101214', grid: '#9aa1a8', gridA: 0.17, mote: 0.35, line: 0.3, stop: 0.3, exp: 1.0 }
+      : { top: '#eceef1', hor: '#f6f6f3', glow: '#000000', grid: '#5b6168', gridA: 0.17, mote: 0.2, line: 0.3, stop: 0.16, exp: 0.97 });
 
     const glowVS = `attribute vec2 aUV; varying vec2 vUV; void main(){ vUV = aUV; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`;
     const glowFS = `uniform vec3 uColor; uniform float uOp, uTime, uSeed, uStrength, uDark; varying vec2 vUV;
@@ -285,13 +294,12 @@ export class MetroScene implements SceneHandle {
         idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3);
       }
       geo.setIndex(idx);
-      const mat = new THREE.MeshStandardMaterial({
-        color: new THREE.Color(labColor(l)), roughness: 0.42, metalness: 0, envMapIntensity: 0.7,
-        transparent: true, opacity: 1, side: THREE.DoubleSide, depthWrite: true,
+      // Unlit, so a line on the map is exactly the colour shown for its lab everywhere else in the UI.
+      const mat = new THREE.MeshBasicMaterial({
+        color: new THREE.Color(labColor(l)), transparent: true, opacity: 1, side: THREE.DoubleSide, depthWrite: true,
       });
       const mesh = new THREE.Mesh(geo, mat);
       mesh.renderOrder = 1;
-      mesh.receiveShadow = true;
       scene.add(mesh);
       const cap = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.8, 7), mat);
       cap.castShadow = true;
@@ -371,9 +379,11 @@ export class MetroScene implements SceneHandle {
       const dpr = 2, fs = o.size * dpr;
       g.font = `700 ${fs}px Overpass, system-ui, sans-serif`;
       const tw = g.measureText(o.text).width;
-      const padX = o.pill ? 14 * dpr : 2 * dpr, bar = o.bar ? 6 * dpr : 0;
+      const padX = o.pill ? 11 * dpr : 2 * dpr, bar = o.bar ? 6 * dpr : 0;
+      // WebGL keeps a texture at its first size, so a relabel at another width needs a new one.
+      o.tex.dispose();
       c.width = Math.ceil(tw + padX * 2 + bar + (o.bar ? 8 * dpr : 0));
-      c.height = Math.ceil(fs * 1.7);
+      c.height = Math.ceil(fs * 1.55);
       g.font = `700 ${fs}px Overpass, system-ui, sans-serif`;
       g.textBaseline = 'middle';
       if (o.pill) {
@@ -419,20 +429,31 @@ export class MetroScene implements SceneHandle {
     const mMat = new THREE.LineBasicMaterial({ color: TC.muted, transparent: true, opacity: 0.55 });
     const mLines = new THREE.LineSegments(mGeo, mMat);
     scene.add(mLines);
-    const EDGE = laneOff(NL - 1) + 12;
-    let mOff = -(EDGE + 16);
+    const edge = () => laneOff(NL - 1) + 12;
+    let mOff = -(edge() + 16);
 
     function layoutMonths() {
+      const EDGE = edge();
       monthDays.forEach((d, i) => {
         posOff(d, -EDGE, tmp);
         mP.set([tmp.x, 0.1, tmp.z], i * 6);
         posOff(d, EDGE, tmp);
         mP.set([tmp.x, 0.1, tmp.z], i * 6 + 3);
-        posOff(d + 3, mOff, tmp);
+        posOff(d + 3 + 12 * Math.max(A, K), mOff, tmp); // over the middle of the month once the drawing is flat
         monthLabels[i].sprite.position.set(tmp.x, 4.5, tmp.z);
+        // Around the ring, names grow outwards from the line instead of across it.
+        monthLabels[i].sprite.center.x = 0.5 - 0.5 * K * (tmp.x / (Math.hypot(tmp.x, tmp.z) || 1));
       });
       mGeo.attributes.position.needsUpdate = true;
       mGeo.computeBoundingSphere();
+    }
+
+    /** The upright phone map has room for "Jan", not "January". */
+    let shortMonths = false;
+    function setMonthText(short: boolean) {
+      if (short === shortMonths) return;
+      shortMonths = short;
+      monthLabels.forEach((o, i) => { o.text = (short ? MONTHS : MONTHS_LONG)[i]; drawLabel(o); });
     }
 
     /* playhead gate */
@@ -446,7 +467,7 @@ export class MetroScene implements SceneHandle {
     scene.add(gateFill);
 
     function layoutGate(T: number) {
-      const H = 26;
+      const H = 26 * (1 - A), EDGE = edge();
       posOff(T, -EDGE, tmp);
       posOff(T, EDGE, tmp2);
       gP.set([tmp.x, 0, tmp.z, tmp.x, H, tmp.z, tmp.x, H, tmp.z, tmp2.x, H, tmp2.z, tmp2.x, H, tmp2.z, tmp2.x, 0, tmp2.z], 0);
@@ -482,15 +503,15 @@ export class MetroScene implements SceneHandle {
         m, lab, shape: GEO[m.makes[0]] ? m.makes[0] : 'text', s: SIZE[m.tier] || 2.3,
         ph: m.tier === 1 ? 13 + (m.id % 3) * 4 : 0, col: new THREE.Color(labColor(lab)),
         base: new THREE.Vector3(), sc: 0, lift: 0, label: null, vis: 1, visT: 1, labA: 1,
-        pop: reduce ? 1 : 0, hover: 0, hoverT: 0, sel: 0, selT: 0, phase: Math.random() * 6.28,
+        pop: reduce ? 1 : 0, hover: 0, hoverT: 0, sel: 0, selT: 0, em: 1, phase: Math.random() * 6.28,
       };
-      if (m.tier === 1) st.label = makeLabel(m.name, { size: 26, h: 5, pill: true, bar: true, barColor: () => labColor(lab) });
       stations.push(st);
       stationOf.set(m, st);
     });
 
-    const rimMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.32, metalness: 0.08 });
+    const rimMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
     const bodyMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.1 });
+    const bodyFlat = new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false });
     const outerMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.5, metalness: 0.15 });
     const poleMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.25, metalness: 0.75 });
     const parts: { kind: string; im: THREE.InstancedMesh; list: Station[] }[] = [];
@@ -531,23 +552,29 @@ export class MetroScene implements SceneHandle {
       hitIM.boundingSphere = null;
     }
 
+    const INKWELL = new THREE.Color('#000000');
     function writeStations() {
+      // Studio reflections suit the 3D ride; seen from above they only grey the faces.
+      bodyMat.envMapIntensity = 1 - 0.85 * A;
+      bodyMat.clearcoat = 1 - A;
       parts.forEach((P) => {
+        if (P.kind === 'body') P.im.material = A > 0.6 ? bodyFlat : bodyMat;
         P.list.forEach((st, i) => {
           const sc = st.sc;
           if (P.kind === 'pole') {
-            _p.set(st.base.x, st.lift + (st.ph / 2 + 1) * sc, st.base.z);
-            _s.set(sc, Math.max(1e-4, st.ph * sc), sc);
+            const ph = st.ph * (1 - A), w = A > 0.98 ? 1e-4 : sc;
+            _p.set(st.base.x, st.lift + (ph / 2 + 1) * sc, st.base.z);
+            _s.set(w, Math.max(1e-4, ph * sc), w);
             _c2.copy(st.col);
           } else {
             const d = PART[P.kind];
             _p.set(st.base.x, st.lift + d.y * sc, st.base.z);
             _s.set(st.s * d.sx * sc, d.sy * sc, st.s * d.sx * sc);
-            _c2.copy(P.kind === 'rim' ? st.col : P.kind === 'body' ? TC.body : st.m.access === 'open-source' ? TC.ink : TC.muted);
+            _c2.copy(P.kind === 'rim' ? st.col : P.kind === 'body' ? (Math.min(st.col.r, st.col.g, st.col.b) > 0.8 ? INKWELL : TC.body /* a white face would vanish on a white line */) : st.m.access === 'open-source' ? TC.ink : TC.muted);
           }
           _m4.compose(_p, _q, _s);
           P.im.setMatrixAt(i, _m4);
-          _c.copy(TC.bg).lerp(_c2, 0.15 + 0.85 * st.vis);
+          _c.copy(TC.bg).lerp(_c2, (0.15 + 0.85 * st.vis) * st.em);
           P.im.setColorAt(i, _c);
         });
         P.im.instanceMatrix.needsUpdate = true;
@@ -569,15 +596,24 @@ export class MetroScene implements SceneHandle {
     sky.renderOrder = -10;
     scene.add(sky);
 
-    /* floor grid */
+    /* the floor: the same terrazzo slabs as the hall in the opening (lib/trails.js) */
     const gridMat = new THREE.ShaderMaterial({
       transparent: true, depthWrite: false, fog: false,
       uniforms: { uColor: { value: new THREE.Color() }, uCenter: { value: new THREE.Vector2() }, uA: { value: 0.3 }, uR: { value: 700 } },
       vertexShader: `varying vec2 vW; void main(){ vec4 w = modelMatrix * vec4(position,1.0); vW = w.xz; gl_Position = projectionMatrix * viewMatrix * w; }`,
       fragmentShader: `uniform vec3 uColor; uniform vec2 uCenter; uniform float uA, uR; varying vec2 vW;
-        float grid(vec2 p, float s){ vec2 g = abs(fract(p/s - 0.5) - 0.5) / fwidth(p/s); return 1.0 - min(min(g.x, g.y), 1.0); }
-        void main(){ float l = grid(vW, 20.0)*0.45 + grid(vW, 100.0)*0.9; float f = 1.0 - smoothstep(uR*0.25, uR, distance(vW, uCenter));
-          gl_FragColor = vec4(uColor, l * f * uA);
+        float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+        float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f);
+          return mix(mix(hash(i), hash(i+vec2(1,0)), f.x), mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), f.x), f.y); }
+        void main(){
+          vec2 fw = fwidth(vW); float px = max(fw.x, fw.y);
+          /* chips keep a steady size on screen, stepping with the zoom, so the stone never turns to static */
+          float oct = exp2(floor(log2(max(px, 0.05) * 5.0)));
+          float chips = smoothstep(0.64, 0.92, noise(vW / oct) * 0.6 + noise(vW / oct * 2.6 + 9.0) * 0.4);
+          vec2 s = abs(fract(vW / 28.0 - 0.5) - 0.5) * 28.0; float joint = 1.0 - smoothstep(0.0, px * 1.4, min(s.x, s.y));
+          float slab = hash(floor(vW / 28.0)) - 0.5, cloud = noise(vW * 0.012);
+          float f = 1.0 - smoothstep(uR * 0.35, uR * 1.3, distance(vW, uCenter));
+          gl_FragColor = vec4(uColor, (chips * 0.9 + joint * 0.75 + slab * 0.22 + cloud * 0.4) * f * uA);
           #include <colorspace_fragment>
         }`,
     });
@@ -621,7 +657,7 @@ export class MetroScene implements SceneHandle {
         sgPos[i * 3 + 2] = st.base.z;
         sgCol[i * 3] = st.col.r; sgCol[i * 3 + 1] = st.col.g; sgCol[i * 3 + 2] = st.col.b;
         sgSize[i] = st.s * 7.5 * st.sc;
-        sgA[i] = st.vis * Math.min(1, st.pop) * (0.55 + 0.6 * st.hover + 0.45 * st.sel);
+        sgA[i] = st.em * st.vis * Math.min(1, st.pop) * (0.55 + 0.6 * st.hover + 0.45 * st.sel);
       });
       ['position', 'aColor', 'aSize', 'aA'].forEach((k) => (sgGeo.attributes[k].needsUpdate = true));
     }
@@ -680,18 +716,15 @@ export class MetroScene implements SceneHandle {
       scene.background = null;
       (scene.fog as THREE.Fog).color.set(c.hor);
       gridMat.uniforms.uColor.value.set(c.grid);
-      gridMat.uniforms.uA.value = dark ? 0.32 : 0.3;
+      gridMat.uniforms.uA.value = c.gridA;
       const add = dark ? THREE.AdditiveBlending : THREE.NormalBlending;
       lines.forEach((L) => {
         L.gmat.blending = add;
-        L.gmat.uniforms.uStrength.value = c.line;
         L.gmat.uniforms.uColor.value.set(labColor(L.lab));
         L.gmat.needsUpdate = true;
-        L.mat.emissive.set(labColor(L.lab));
-        L.mat.emissiveIntensity = c.emis;
       });
       sgMat.blending = add;
-      sgMat.uniforms.uStrength.value = dark ? 0.9 : 0.42;
+      sgMat.uniforms.uStrength.value = c.stop;
       sgMat.needsUpdate = true;
       moMat.blending = add;
       moMat.uniforms.uA.value = c.mote;
@@ -765,6 +798,33 @@ export class MetroScene implements SceneHandle {
       return Math.max(dh, dw);
     }
 
+    /** The part of the canvas no panel covers, in px. Keep in step with the shell sizes in styles.css. */
+    function freeRect() {
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      if (store.ui.film) return { l: 0, r: 0, t: 0, b: 0, w, h };
+      if (innerWidth <= 820) { const b = store.ui.panelOpen ? h * 0.58 : 84; return { l: 0, r: 0, t: 164, b, w, h: h - 164 - b }; }
+      const l = store.ui.filtersOpen ? 300 : 0, r = store.ui.panelOpen ? 412 : 0;
+      const t = 124, b = 104 + (store.ui.keyOpen && !store.ui.panelOpen ? 56 : 12);
+      return { l, r, t, b, w: w - l - r, h: h - t - b };
+    }
+    const pxPerUnit = () => canvas.clientHeight / (2 * Math.tan((camera.fov * Math.PI) / 360));
+    const isTall = () => camera.aspect < 0.8;
+    // World length of the flat map along the year, from the hub to past the last stop.
+    const MAP_X0 = (HUB - 174) * DX - 14, MAP_X1 = (TODAY + 4 - 174) * DX + 24, MAP_PAD = 22;
+    const TALL_AXIS = 44, TALL_EDGE = 18; // px beside the lanes on the upright phone map: month names on the right, air on the left
+
+    /** Spread the lanes so the flat map fills the free space in both directions. */
+    function spreadFor(view: string) {
+      if (store.ui.film || view === 'ride') return 1;
+      if (view === 'ring') return 1.5;
+      const f = freeRect();
+      // Fit without the detail panel, so opening a stop never re-spaces the lanes.
+      const lanes = isTall()
+        ? ((f.w - TALL_AXIS - TALL_EDGE) / (canvas.clientHeight - 248)) * (MAP_X1 - MAP_X0)
+        : ((canvas.clientHeight - 124 - 104 - (store.ui.keyOpen ? 56 : 12)) / (f.w + f.r)) * (MAP_X1 - MAP_X0) - 2 * (12 + MAP_PAD);
+      return Math.max(1, Math.min(2.4, lanes / ((NL - 1) * LANE)));
+    }
+
     function viewGoal() {
       const narrow = innerWidth <= 820;
       if (store.ui.view === 'ride') {
@@ -781,19 +841,44 @@ export class MetroScene implements SceneHandle {
         goal.dist = freeMap.dist;
         goal.yaw = freeMap.yaw;
         goal.pitch = freeMap.pitch;
+        // Following a stop near the edge of the map: keep the frame full of map instead of centring on empty space.
+        if (freeMap.follow && store.ui.view === 'map' && !isTall()) {
+          const f = freeRect(), u = goal.dist / pxPerUnit(), hx = (f.w / 2) * u, hz = (f.h / 2) * u, e = edge() + MAP_PAD;
+          const mid = (MAP_X0 + MAP_X1) / 2, half = (MAP_X1 - MAP_X0) / 2;
+          const fit = (v: number, c: number, room: number) => (room <= 0 ? c : Math.max(c - room, Math.min(c + room, v)));
+          freeMap.target.set(fit(freeMap.target.x, mid, half - hx), 0, fit(freeMap.target.z, 0, e - hz));
+          goal.target.copy(freeMap.target);
+        }
       } else if (store.ui.view === 'map') {
         // keep the year centred in the space the detail panel leaves free
         // A tall screen turns the map a quarter, so the year reads top to bottom.
-        const tall = camera.aspect < 0.8;
-        goal.target.set(tall ? 22 : -30, 0, tall ? 6 : 16);
-        goal.yaw = tall ? Math.PI / 2 : 0;
-        goal.pitch = tall ? 1.38 : narrow ? 1.25 : 1.08;
-        goal.dist = tall ? Math.max(fitDist(150, 0), fitDist(0, 560)) : fitDist(455, 140);
+        const tall = isTall();
+        if (store.ui.film) {
+          goal.target.set(tall ? 22 : -30, 0, tall ? 6 : 16);
+          goal.yaw = tall ? Math.PI / 2 : 0;
+          goal.pitch = tall ? 1.38 : narrow ? 1.25 : 1.08;
+          goal.dist = tall ? Math.max(fitDist(150, 0), fitDist(0, 560)) : fitDist(455, 140);
+        } else {
+          // Straight down, like a printed line diagram: every lab is a level row and every date a column.
+          const f = freeRect(), x = MAP_X1 - MAP_X0, z = 2 * (edge() + MAP_PAD);
+          const zoom = tall ? Math.min((f.w - TALL_AXIS - TALL_EDGE) / (2 * laneOff(NL - 1)), f.h / x) : Math.min(f.w / x, f.h / z);
+          goal.target.set((MAP_X0 + MAP_X1) / 2, 0, tall ? -(TALL_AXIS - TALL_EDGE) / 2 / zoom : -MAP_PAD / 3);
+          goal.yaw = tall ? Math.PI / 2 : 0;
+          goal.pitch = 1.54;
+          goal.dist = pxPerUnit() / zoom;
+        }
       } else {
-        goal.target.set(0, 0, 22);
         goal.yaw = 0;
-        goal.pitch = 1.45;
-        goal.dist = Math.max(fitDist(350, 0) * (narrow ? 1.2 : 1.06), fitDist(0, 350) * 1.42);
+        if (store.ui.film) {
+          goal.target.set(0, 0, 22);
+          goal.pitch = 1.45;
+          goal.dist = Math.max(fitDist(350, 0) * (narrow ? 1.2 : 1.06), fitDist(0, 350) * 1.42);
+        } else {
+          const f = freeRect(), d = 2 * (R0 + edge() * 1.05 + (narrow ? 62 : 40));
+          goal.target.set(0, 0, 0);
+          goal.pitch = 1.54;
+          goal.dist = pxPerUnit() * Math.max(d / f.w, d / f.h);
+        }
       }
     }
 
@@ -804,11 +889,16 @@ export class MetroScene implements SceneHandle {
     }
 
     /* morph between line and ring */
-    let kFrom = 0, kTo = 0, kStart = 0, kDur = 1;
+    let kFrom = 0, kTo = 0, sFrom = 1, sTo = 1, aFrom = 0, aTo = 0, kStart = 0, kDur = 1;
     const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-    function morphTo(k: number) {
-      kFrom = K; kTo = k; kStart = performance.now(); kDur = reduce ? 0 : 1300;
-      if (reduce) { K = k; relayout(); }
+    /** Bend, spread and flatten the drawing towards a view. */
+    function morphTo(view: string) {
+      kFrom = K; sFrom = S; aFrom = A;
+      kTo = view === 'ring' ? 1 : 0;
+      sTo = spreadFor(view);
+      aTo = view === 'ride' || store.ui.film ? 0 : 1;
+      kStart = performance.now(); kDur = reduce ? 0 : 1100;
+      if (reduce) { K = kTo; S = sTo; A = aTo; relayout(); }
     }
 
     function relayout() {
@@ -827,7 +917,7 @@ export class MetroScene implements SceneHandle {
 
     function computeVis() {
       stations.forEach((st) => { st.visT = store.visible(st.m) ? 1 : 0; });
-      lines.forEach((L) => { L.opT = store.filters.labs.has(L.lab.key) ? 1 : 0.12; });
+      lines.forEach((L) => { L.opT = store.filters.labs.has(L.lab.key) ? 1 : 0.1; });
       // Month filter on the map itself: picked months keep their labels, the rest fade; trains pause while filtered.
       const months = store.filters.months;
       monthLabels.forEach((o, i) => {
@@ -835,7 +925,6 @@ export class MetroScene implements SceneHandle {
         mat.transparent = true;
         mat.opacity = months.has(i) ? 1 : 0.15;
       });
-      trains.forEach((tr) => { tr.car.visible = months.size === 12; });
     }
 
     this._onSelect = (m: Release, fly: boolean) => {
@@ -845,20 +934,26 @@ export class MetroScene implements SceneHandle {
       } else if (fly) {
         store.setT(m.day); // keep the timeline head on the open stop in every view
         const st = stationOf.get(m)!;
-        freeMap = { target: st.base.clone(), dist: Math.min(goal.dist, 240), yaw: cam.yaw, pitch: Math.min(cam.pitch, 1.1), follow: st };
+        // Start from this view's own framing: straight after a view change the last goal still belongs to the old one.
+        if (!freeMap) viewGoal();
+        freeMap = { target: st.base.clone(), dist: Math.min(goal.dist, innerWidth <= 820 ? 700 : 560), yaw: goal.yaw, pitch: goal.pitch, follow: st };
       }
     };
     this._onSelChange = () => { stations.forEach((st) => { st.selT = st.m === store.ui.sel ? 1 : 0; }); };
     this._onFilter = () => { computeVis(); };
     this._onView = () => {
       freeMap = null;
-      morphTo(store.ui.view === 'ring' ? 1 : 0);
-      if (store.ui.view === 'ride') userRide = rideDefaults();
+      morphTo(store.ui.view);
+      if (store.ui.view === 'ride') {
+        userRide = rideDefaults();
+        // The ride is a trip through the year, so it leaves from January unless a stop is already open.
+        if (!store.ui.sel && !store.ui.film && store.T > TODAY - 20) store.setT(0);
+      }
       hint.textContent = store.ui.view === 'ride'
-        ? 'Scroll or drag to move through the year. Right-drag or twist to orbit. Tap a stop to open it.'
+        ? (touch ? 'Drag to travel through the year. Tap a stop to open it.' : 'Scroll or drag to travel through the year. Click a stop to open it.')
         : store.ui.view === 'map'
-          ? 'Drag to move the map, pinch or scroll to zoom. Right-drag or twist to orbit. Tap a stop to open it.'
-          : 'The year runs clockwise from the top. Each ring is one lab. Drag to orbit the clock.';
+          ? (touch ? 'Pinch to zoom in and see names. Tap a stop to open it.' : 'Scroll to zoom in and see more names. Drag to move. Click a stop to open it.')
+          : 'The year runs clockwise from January at the top. Each ring is one lab.';
       showHint();
     };
     this._wake = () => wake();
@@ -872,6 +967,7 @@ export class MetroScene implements SceneHandle {
       else freeMap = null;
       wake();
     };
+    this._zoomBy = (f: number) => { zoom(f); wake(); };
     this._startFilm = () => filmStart();
     this._stopFilm = () => filmStop();
     computeVis();
@@ -1066,6 +1162,17 @@ export class MetroScene implements SceneHandle {
     new MutationObserver(retheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change', retheme);
 
+    /* the flat map refits when the window or the filter panel changes the space it has */
+    const refit = () => {
+      if (store.ui.film || store.ui.view !== 'map' || kTo !== K) return;
+      if (Math.abs(spreadFor('map') - sTo) > 0.02) morphTo('map');
+    };
+    let shell = '';
+    store.subscribe(() => {
+      const next = `${store.ui.filtersOpen}${store.ui.keyOpen}`;
+      if (next !== shell) { shell = next; refit(); wake(); }
+    });
+
     /* resize */
     function resize() {
       const w = canvas.clientWidth, h = canvas.clientHeight;
@@ -1073,6 +1180,7 @@ export class MetroScene implements SceneHandle {
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       fxResize();
+      refit();
       wake();
     }
     addEventListener('resize', resize);
@@ -1086,7 +1194,8 @@ export class MetroScene implements SceneHandle {
     /* start */
     applyFX();
     fxResize();
-    K = kTo = store.ui.view === 'ring' ? 1 : 0;
+    morphTo(store.ui.view);
+    K = kTo; S = sTo; A = aTo;
     relayout();
     applyReveal();
     if (store.ui.sel) {
@@ -1158,7 +1267,7 @@ export class MetroScene implements SceneHandle {
     function buildFilm() {
       filmCues.textContent = '';
       F.cues = [];
-      const N = store.countReleases(), labsN = new Set(BY_DATE.map(makerName)).size;
+      const N = BY_DATE.length, labsN = new Set(BY_DATE.map(makerName)).size;
       const openH1 = BY_DATE.filter((m) => m.access !== 'closed' && m.day < 181).length;
       const openH2 = BY_DATE.filter((m) => m.access !== 'closed' && m.day >= 181).length;
       const monthN = (mo: number) => BY_DATE.filter((m) => new Date(START + m.day * DAY).getUTCMonth() === mo).length;
@@ -1219,6 +1328,7 @@ export class MetroScene implements SceneHandle {
       store.patchUI({ panelOpen: false, listOpen: false, filtersOpen: false, boardOpen: false, paletteOpen: false, compareOpen: false, film: true });
       store.resetFilters();
       if (store.ui.view !== 'ride') store.setView('ride');
+      else self._onView();
       buildFilm();
       F.t = 0;
       F.on = true;
@@ -1238,8 +1348,10 @@ export class MetroScene implements SceneHandle {
       self._onSelChange();
       store.notify();
       store.suppressHash(false);
-      if (store.ui.view !== 'ride') store.setView('ride');
+      store.T = TODAY;
+      if (store.ui.view !== 'map') store.setView('map');
       else { store.writeHash(); self._onView(); }
+      store.setT(TODAY);
       if (location.hash === '#film') history.replaceState(null, '', location.pathname + location.search);
       (window as any).__filmDone = true;
       wake();
@@ -1318,6 +1430,14 @@ export class MetroScene implements SceneHandle {
       }
     }
 
+    /** Pointing at a lab, or opening one of its stops, brings its line forward and lets the rest recede. */
+    function emphasis(lab: string) {
+      if (store.ui.film) return 1;
+      const focus = store.ui.focusLab;
+      if (focus) return lab === focus ? 1 : 0.18;
+      return !store.ui.sel || store.ui.sel.lab === lab ? 1 : 0.4;
+    }
+
     /* render loop: only while something moves */
     const IDLE = 12000;
     // var, not let: resize() can wake the loop before this line runs.
@@ -1342,7 +1462,22 @@ export class MetroScene implements SceneHandle {
       return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
     }
 
+    let staged = store.ui.stage;
     function frame(now: number) {
+      // The opening covers the map: draw once behind it, so everything is compiled, then wait for it to lift.
+      if (store.ui.stage && frames > 0) { staged = true; running = false; return; }
+      if (staged && !store.ui.stage) {
+        staged = false;
+        t0 = last = lastInput = now;
+        if (!reduce) { introDone = false; reveal = HUB; stations.forEach((st) => { st.pop = 0; }); }
+        // The opening ends looking straight down, so the map starts there too, with no swing of its own.
+        K = kTo; S = sTo = spreadFor(store.ui.view); A = aTo;
+        if (!isTall()) mOff = -(edge() + 14);
+        relayout();
+        viewGoal();
+        cam.target.copy(goal.target);
+        cam.dist = goal.dist; cam.yaw = goal.yaw; cam.pitch = goal.pitch;
+      }
       const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
       last = now;
       const ambient = !reduce && (store.ui.playing || now - lastInput < IDLE);
@@ -1352,17 +1487,19 @@ export class MetroScene implements SceneHandle {
       if (F.on) { busy = true; lastInput = now; filmTick(dt); }
       if (!introDone) {
         busy = true;
-        const p = Math.min(1, (now - t0 - (deepLink ? 100 : 300)) / (deepLink ? 1400 : 2600));
+        const p = Math.min(1, (now - t0 - (deepLink ? 100 : 300)) / (deepLink ? 1100 : 1700));
         reveal = HUB + Math.max(0, p) * (TODAY + 10 - HUB);
         if (p >= 1) { introDone = true; reveal = 1e9; showHint(); lastInput = now; }
         applyReveal();
-        if (store.ui.view === 'ride' && !store.ui.sel) store.setT(0);
+        if (store.ui.view === 'ride' && !store.ui.sel) store.T = 0;
       }
-      if (K !== kTo) {
+      if (K !== kTo || S !== sTo || A !== aTo) {
         busy = true;
         const p = kDur ? Math.min(1, (now - kStart) / kDur) : 1;
         K = kFrom + (kTo - kFrom) * ease(p);
-        if (p >= 1) K = kTo;
+        S = sFrom + (sTo - sFrom) * ease(p);
+        A = aFrom + (aTo - aFrom) * ease(p);
+        if (p >= 1) { K = kTo; S = sTo; A = aTo; }
         relayout();
       }
       if (store.ui.playing) {
@@ -1374,7 +1511,7 @@ export class MetroScene implements SceneHandle {
       if (F.on) filmCam();
       if (cam.target.distanceToSquared(goal.target) > 1e-4 || !near(cam.dist, goal.dist, 0.01) || !near(cam.yaw, goal.yaw, 1e-4) || !near(cam.pitch, goal.pitch, 1e-4)) {
         busy = true;
-        const camK = reduce ? 1 : 1 - Math.exp(-dt * (introDone ? 4.2 : deepLink ? 2.8 : 1.6));
+        const camK = reduce ? 1 : 1 - Math.exp(-dt * (introDone ? 4.2 : 2.8));
         cam.target.lerp(goal.target, camK);
         cam.dist += (goal.dist - cam.dist) * camK;
         cam.yaw += (goal.yaw - cam.yaw) * camK;
@@ -1387,19 +1524,18 @@ export class MetroScene implements SceneHandle {
       }
       // Frame the scene in the space the open panels leave free: shift the projection centre, not the world.
       {
-        const wide = innerWidth > 820 && !store.ui.film;
-        const edge = 26; // viewport edge + bezel
-        const left = wide && store.ui.filtersOpen ? 304 + edge : 0;
-        const right = wide && store.ui.panelOpen ? Math.min(392, innerWidth * 0.34) + edge : 0;
-        const want = (right - left) / 2;
+        const f = freeRect();
+        const want = (f.r - f.l) / 2;
+        const wantY = A > 0 && !store.ui.film ? ((f.b - f.t) / 2) * A : 0;
         const prev = viewShift;
         viewShift = reduce || Math.abs(want - viewShift) < 0.4 ? want : viewShift + (want - viewShift) * (1 - Math.exp(-dt * 5));
         if (viewShift !== want) busy = true;
         const w = canvas.clientWidth, h = canvas.clientHeight;
-        if (viewShift !== prev || viewW !== w || viewH !== h) {
+        if (viewShift !== prev || viewShiftY !== wantY || viewW !== w || viewH !== h) {
+          viewShiftY = wantY;
           viewW = w; viewH = h;
-          if (Math.abs(viewShift) < 0.01) camera.clearViewOffset();
-          else camera.setViewOffset(w, h, viewShift, 0, w, h);
+          if (Math.abs(viewShift) < 0.01 && Math.abs(viewShiftY) < 0.01) camera.clearViewOffset();
+          else camera.setViewOffset(w, h, viewShift, viewShiftY, w, h);
         }
       }
       applyCam();
@@ -1409,48 +1545,92 @@ export class MetroScene implements SceneHandle {
       else fog.far = fogFar;
       fog.near = fog.far * 0.45;
       lines.forEach((L) => {
-        L.op = approach(L.op, L.opT, reduce ? 1 : Math.min(1, dt * 6), 0.003);
-        if (L.op !== L.opT) busy = true;
+        const to = L.opT * emphasis(L.lab.key);
+        L.op = approach(L.op, to, reduce ? 1 : Math.min(1, dt * 8), 0.003);
+        if (L.op !== to) busy = true;
         L.mat.opacity = L.op;
       });
       const k = reduce ? 1 : Math.min(1, dt * 8), ks = reduce ? 1 : Math.min(1, dt * 5);
+      const zoomPx = pxPerUnit() / cam.dist, px = (n: number) => n / zoomPx;
+      const few = store.activeFilterCount() > 0 && stations.reduce((n, st) => n + st.visT, 0) <= 45;
       const narrowNow = innerWidth <= 820, winA = narrowNow ? 20 : 30, winB = narrowNow ? 50 : 70;
       stations.forEach((st) => {
         st.vis = approach(st.vis, st.visT, k, 0.002);
         st.hover = approach(st.hover, st.hoverT, k, 0.002);
         st.sel = approach(st.sel, st.selT, ks, 0.002);
+        const emT = st.m === store.ui.sel ? 1 : emphasis(st.lab.key);
+        st.em = approach(st.em, emT, k, 0.002);
+        if (st.em !== emT) busy = true;
         if (st.pop < 1 && reveal >= st.m.day) st.pop = Math.min(1, st.pop + dt * 3.2);
         if (st.vis !== st.visT || st.hover !== st.hoverT || st.sel !== st.selT || (st.pop < 1 && reveal >= st.m.day)) busy = true;
         const pe = st.pop >= 1 ? 1 : backOut(st.pop);
         // filtered-out stops shrink away entirely, so a filter shows only what it selects
-        st.sc = Math.max(1e-4, pe * st.vis * (1 + 0.25 * st.hover + 0.15 * st.sel));
+        st.sc = Math.max(1e-4, (1 + 0.2 * A) * pe * st.vis * (1 + 0.25 * st.hover + 0.15 * st.sel));
         st.lift = st.sel * 2.2;
+        const d = st.m.day - store.T, tier = st.m.tier;
+        let want = 0;
+        if (st.hoverT > 0 || st.selT > 0) want = 1;
+        else if (st.vis <= 0.5 || reveal < st.m.day) want = 0;
+        else if (store.ui.view === 'ride' || store.ui.film) want = tier === 1 && (store.ui.view === 'map' || (store.ui.view === 'ride' && d >= -winA && d <= winB)) ? 1 : 0;
+        else if (emphasis(st.lab.key) < 0.3) want = 0;
+        // Flat views name the flagships first, then smaller releases as you zoom in or filter down.
+        else if (store.ui.focusLab || few) want = 1;
+        else if (store.ui.view === 'map') want = narrowNow ? (zoomPx > (tier === 1 ? 1.3 : 2.6) ? 1 : 0) : zoomPx > (tier === 1 ? 0 : tier === 2 ? 2 : 3) ? 1 : 0;
+        else want = zoomPx > (tier === 1 ? 1.6 : tier === 2 ? 2.4 : 3) ? 1 : 0;
+        st.want = want;
+        st.d = d;
+        if (want && !st.label) {
+          st.label = makeLabel(st.m.name, { size: 26, h: 5, pill: true, bar: true, barColor: () => labColor(st.lab) });
+          (st.label.sprite.material as THREE.SpriteMaterial).toneMapped = false;
+          st.labA = 0;
+        }
         if (st.label) {
-          const d = st.m.day - store.T;
-          const want = st.hoverT > 0 || st.selT > 0 ? 1 : store.ui.view === 'ride' ? (d >= -winA && d <= winB ? 1 : 0) : store.ui.view === 'map' && !narrowNow ? 1 : 0;
-          st.want = st.vis > 0.5 ? want : 0;
           st.pe = pe;
-          st.d = d;
-          st.label.sprite.position.set(st.base.x, (st.ph + 4.2) * st.sc + st.lift, st.base.z);
-          const ls = store.ui.view === 'ride' ? 1 : Math.max(1, cam.dist / 420);
-          st.label.sprite.scale.set((st.label.canvas.width / st.label.canvas.height) * st.label.h * ls, st.label.h * ls, 1);
+          const world = st.label.h * (store.ui.view === 'ride' || store.ui.film ? 1 : Math.max(1, cam.dist / 420));
+          const h = world + (px(st.selT || st.hoverT ? 24 : 20) - world) * A;
+          st.label.sprite.scale.set((st.label.canvas.width / st.label.canvas.height) * h, h, 1);
+          // Flat: the name sits just above its stop on screen. Ride: it stands on the stop's pole.
+          const up = (st.s * 1.3 * st.sc + h * 0.55) * A;
+          st.label.sprite.position.set(st.base.x - Math.sin(cam.yaw) * up, ((st.ph * (1 - A)) + 4.2) * st.sc + st.lift, st.base.z - Math.cos(cam.yaw) * up);
         }
       });
       camera.updateMatrixWorld();
       const labelled = stations.filter((st) => st.label);
       const cands = labelled.filter((st) => st.want);
-      const rank = (st: Station) => (st.selT ? -3 : st.hoverT ? -2 : (st.labA > 0.5 ? -1 : 0)) + Math.abs(st.d || 0) / 1000;
+      const rank = (st: Station) => (st.selT ? -9 : st.hoverT ? -8 : st.labA > 0.5 ? -0.5 : 0) + (A > 0.5 ? st.m.tier : 0) + Math.abs(st.d || 0) / 1000;
       cands.sort((a, b) => rank(a) - rank(b));
       const taken: number[][] = [];
-      const ppu = canvas.clientHeight / (2 * Math.tan((camera.fov * Math.PI) / 360));
-      cands.forEach((st) => {
-        const sp = st.label!.sprite;
+      const ppu = pxPerUnit();
+      const box = (sp: THREE.Sprite) => {
         const v = new THREE.Vector3().copy(sp.position).project(camera);
-        if (v.z > 1) { st.want = 0; return; }
         const dist = camera.position.distanceTo(sp.position);
         const hpx = (sp.scale.y * ppu) / dist, wpx = (sp.scale.x * ppu) / dist;
-        const x = ((v.x + 1) / 2) * canvas.clientWidth, y = ((1 - v.y) / 2) * canvas.clientHeight;
-        const r = [x - wpx / 2 - 4, y - hpx / 2 - 3, x + wpx / 2 + 4, y + hpx / 2 + 3];
+        const x = ((v.x + 1) / 2) * canvas.clientWidth + (0.5 - sp.center.x) * wpx, y = ((1 - v.y) / 2) * canvas.clientHeight;
+        return { z: v.z, r: [x - wpx / 2 - 4, y - hpx / 2 - 2, x + wpx / 2 + 4, y + hpx / 2 + 2] };
+      };
+      // The lab names are fixed, so stop names give way to them.
+      if (A > 0.5 && labNameA > 0.5 && !isTall()) labLabels.forEach((o) => taken.push(box(o.sprite).r));
+      // On the flat map a name must not hide the stops of the line above it: it shifts to one side, or stays away until you zoom in.
+      const dots = store.ui.view === 'map' && !store.ui.film && A > 0.5 && !isTall()
+        ? stations.filter((st) => st.vis > 0.5 && st.pop > 0.5).map((st) => {
+          const v = new THREE.Vector3(st.base.x, 0, st.base.z).project(camera);
+          return { st, x: ((v.x + 1) / 2) * canvas.clientWidth, y: ((1 - v.y) / 2) * canvas.clientHeight, rad: st.s * st.sc * zoomPx * 0.6 };
+        }) : [];
+      const hides = (st: Station, r: number[]) => dots.filter((o) => o.st.lab !== st.lab && o.x + o.rad > r[0] + 4 && o.x - o.rad < r[2] - 4 && o.y + o.rad > r[1] + 2 && o.y - o.rad < r[3] - 2).length;
+      cands.forEach((st) => {
+        const sp = st.label!.sprite;
+        sp.center.x = 0.5;
+        let { z, r } = box(sp);
+        if (dots.length && hides(st, r)) {
+          const side = [0.1, 0.9, 0.3, 0.7].find((c) => { sp.center.x = c; return !hides(st, box(sp).r); });
+          sp.center.x = side ?? 0.5;
+          if (side === undefined && !st.selT && !st.hoverT) { st.want = 0; return; }
+          r = box(sp).r;
+        }
+        // A name that would run off the right side slides back into view.
+        const over = r[2] + 6 - (canvas.clientWidth - (store.ui.film ? 0 : freeRect().r));
+        if (A > 0.5 && over > 0 && over < r[2] - r[0]) { sp.center.x += over / (r[2] - r[0] - 8); r = box(sp).r; if (hides(st, r) && !st.selT && !st.hoverT) { st.want = 0; return; } }
+        if (z > 1) { st.want = 0; return; }
         if (taken.some((t) => r[0] < t[2] && r[2] > t[0] && r[1] < t[3] && r[3] > t[1])) {
           if (!st.selT && !st.hoverT) { st.want = 0; return; }
         }
@@ -1459,7 +1639,7 @@ export class MetroScene implements SceneHandle {
       labelled.forEach((st) => {
         st.labA = approach(st.labA, st.want || 0, k, 0.002);
         if (st.labA !== st.want) busy = true;
-        const lv = st.vis * (st.pe || 0) * st.labA;
+        const lv = Math.min(1, st.vis * (st.pe || 0) * st.labA) * Math.max(0.5, st.em);
         st.label!.sprite.visible = lv > 0.05;
         (st.label!.sprite.material as THREE.SpriteMaterial).opacity = lv;
       });
@@ -1469,16 +1649,26 @@ export class MetroScene implements SceneHandle {
       sky.position.copy(camera.position);
       gridMat.uniforms.uCenter.value.set(cam.target.x, cam.target.z);
       gridMat.uniforms.uR.value = Math.max(420, cam.dist * 2.2);
-      lines.forEach((L) => { L.gmat.uniforms.uOp.value = L.op; });
-      const mo = store.ui.view === 'ride' ? -(EDGE + 16) : EDGE + 26;
+      // Light runs along the lines: strong in the ride, quiet on the flat map, bright again on the one line in focus.
+      const lead = store.ui.focusLab || store.ui.sel?.lab;
+      lines.forEach((L) => {
+        L.gmat.uniforms.uOp.value = L.op;
+        L.gmat.uniforms.uStrength.value = store.ui.film ? FXC().line : lead === L.lab.key ? 1 : FXC().line * (1 - 0.3 * A);
+      });
+      motes.visible = A < 0.98;
+      const mo = store.ui.film ? (store.ui.view === 'ride' ? -(edge() + 16) : edge() + 26) : store.ui.view === 'ring' ? edge() + 12 : isTall() && store.ui.view === 'map' ? -(laneOff(NL - 1) + (TALL_AXIS / 2 + 3) / zoomPx) : -(edge() + (store.ui.view === 'map' ? Math.max(14, 44 / zoomPx) : 14));
+      const monthGap = (monthLabels[8].sprite.position.x - monthLabels[7].sprite.position.x) * zoomPx;
+      setMonthText(!store.ui.film && ((store.ui.view === 'map' && A > 0.9 && (isTall() || monthGap < 88)) || (narrowNow && store.ui.view === 'ring')));
       if (mo !== mOff) { busy = true; mOff = approach(mOff, mo, reduce ? 1 : Math.min(1, dt * 5), 0.01); layoutMonths(); }
       const ms = store.ui.view === 'ride' ? 1 : Math.max(1, cam.dist / 480);
-      monthLabels.forEach((o) => o.sprite.scale.set((o.canvas.width / o.canvas.height) * o.h * ms, o.h * ms, 1));
-      labNameA = approach(labNameA, store.ui.view === 'ring' || F.on ? 0 : 1, reduce ? 1 : Math.min(1, dt * 6), 0.003);
-      if (labNameA !== (store.ui.view === 'ring' || F.on ? 0 : 1)) busy = true;
+      const size = (o: Label, n: number) => { const w = o.h * ms, h = w + (px(n) - w) * A; o.sprite.scale.set((o.canvas.width / o.canvas.height) * h, h, 1); };
+      monthLabels.forEach((o) => size(o, narrowNow ? 19 : 23));
+      const nameT = F.on || (store.ui.view === 'ring' && narrowNow) ? 0 : 1;
+      labNameA = approach(labNameA, nameT, reduce ? 1 : Math.min(1, dt * 6), 0.003);
+      if (labNameA !== nameT) busy = true;
       labLabels.forEach((o, i) => {
-        o.sprite.scale.set((o.canvas.width / o.canvas.height) * o.h * ms, o.h * ms, 1);
-        (o.sprite.material as THREE.SpriteMaterial).opacity = lines[i].op * labNameA;
+        size(o, store.ui.view === 'ring' ? Math.min(20, LANE * S * 1.05 * zoomPx - 1) : Math.min(22, LANE * S * zoomPx - 2));
+        (o.sprite.material as THREE.SpriteMaterial).opacity = Math.max(0.35, lines[i].op) * labNameA;
         o.sprite.visible = reveal > HUB + 30 && labNameA > 0.02;
         // On the upright phone map the names run along their lines, so neighbours never collide.
         const upright = store.ui.view === 'map' && camera.aspect < 0.8;
@@ -1495,8 +1685,8 @@ export class MetroScene implements SceneHandle {
         beam.position.set(st.base.x, 30, st.base.z);
         beam.scale.set(1, 60, 1);
         beamMat.color.copy(st.col);
-        beamMat.opacity = approach(beamMat.opacity, 0.13, reduce ? 1 : 0.1, 0.003);
-        if (beamMat.opacity !== 0.13) busy = true;
+        beamMat.opacity = approach(beamMat.opacity, 0.13 * (1 - A), reduce ? 1 : 0.1, 0.003);
+        if (beamMat.opacity !== 0.13 * (1 - A)) busy = true;
         beam.visible = halo.visible = true;
         if (!reduce) {
           const p = (atime * 0.55) % 1;
@@ -1532,7 +1722,7 @@ export class MetroScene implements SceneHandle {
         pos(LAB_POS[L.lab.key], t + 1, tmp2);
         tr.car.position.set(tmp.x, 0.2, tmp.z);
         tr.car.rotation.y = -Math.atan2(tmp2.z - tmp.z, tmp2.x - tmp.x);
-        tr.car.visible = reveal > t && L.op > 0.5;
+        tr.car.visible = reveal > t && L.op > 0.5 && (store.ui.film || (store.ui.view === 'ride' && store.filters.months.size === 12));
         tr.mat.opacity = L.op;
       });
       fitShadow();

@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import type { Store } from '../lib/store';
 import { useStore } from '../lib/store';
-import { BY_DATE, MONTHS, MONTHS_LONG, START, TODAY, YEAR_DAYS, labColor, LAB_BY_KEY, monthOf, shortDate } from '../lib/models';
+import { BY_DATE, MONTHS, MONTHS_LONG, MONTH_COUNTS, START, TODAY, YEAR_DAYS, labColor, LAB_BY_KEY, monthOf, shortDate } from '../lib/models';
 import { IconPause, IconPlay } from './Icons';
 
 export function TimelineStrip({ store }: { store: Store }) {
@@ -39,8 +39,9 @@ export function TimelineStrip({ store }: { store: Store }) {
 
   return (
     <footer id="strip">
-      <button className="play" id="play" aria-label={store.ui.playing ? 'Pause' : 'Play the year'} onClick={() => store.togglePlay()}>
+      <button className="play" id="play" aria-label={store.ui.playing ? 'Pause' : 'Play the year'} title={store.ui.playing ? 'Pause' : 'Ride through the year'} onClick={() => store.togglePlay()}>
         {store.ui.playing ? <IconPause /> : <IconPlay />}
+        <span>{store.ui.playing ? 'Pause' : 'Play the year'}</span>
       </button>
       <div
         className="track"
@@ -51,8 +52,8 @@ export function TimelineStrip({ store }: { store: Store }) {
         aria-label="Date in 2026"
         aria-valuemin={1}
         aria-valuemax={TODAY + 1}
-        aria-valuenow={1}
-        aria-valuetext="January 1"
+        aria-valuenow={Math.round(store.T) + 1}
+        aria-valuetext={shortDate(store.T)}
         onPointerDown={(e) => {
           drag.current = { x: e.clientX, moved: false };
           e.currentTarget.setPointerCapture(e.pointerId);
@@ -96,17 +97,17 @@ export function TimelineStrip({ store }: { store: Store }) {
             <i
               key={m.id}
               className={(store.visible(m) ? '' : 'off ') + (m === store.ui.sel ? 'sel' : '')}
-              style={{ left: (m.day / YEAR_DAYS) * 100 + '%', height: m.tier === 1 ? 30 : m.tier === 2 ? 21 : 13, background: labColor(LAB_BY_KEY[m.lab]) }}
+              style={{ left: (m.day / YEAR_DAYS) * 100 + '%', height: m.tier === 1 ? '100%' : m.tier === 2 ? '68%' : '42%', background: labColor(LAB_BY_KEY[m.lab]) }}
             />
           ))}
         </div>
         <div className="months" id="months">
           {MONTHS.map((name, i) => (
-            <span key={name} style={{ left: ((Date.UTC(2026, i, 1) - START) / 86400000 / YEAR_DAYS) * 100 + '%' }}>{name}</span>
+            <span key={name} style={{ left: ((Date.UTC(2026, i, 1) - START) / 86400000 / YEAR_DAYS) * 100 + '%' }}>{name}<em>{MONTH_COUNTS[i]}</em></span>
           ))}
         </div>
         <div className="head" id="head" ref={head}>
-          <b id="headLbl" ref={headLbl}>Jan 1</b>
+          <b id="headLbl" ref={headLbl}>{shortDate(store.T)}</b>
         </div>
       </div>
     </footer>
