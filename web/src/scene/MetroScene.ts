@@ -828,7 +828,7 @@ export class MetroScene implements SceneHandle {
     function freeRect() {
       const w = canvas.clientWidth, h = canvas.clientHeight;
       if (store.ui.film) return { l: 0, r: 0, t: 0, b: 0, w, h };
-      if (innerWidth <= 820) { const b = store.ui.panelOpen ? h * 0.58 : 84; return { l: 0, r: 0, t: 164, b, w, h: h - 164 - b }; }
+      if (innerWidth <= 820) { const b = store.ui.panelOpen ? h * 0.58 : 142; return { l: 0, r: 0, t: 116, b, w, h: h - 116 - b }; }
       const l = store.ui.filtersOpen ? 300 : 0, r = store.ui.panelOpen ? 412 : 0;
       const t = 124, b = 104 + (store.ui.keyOpen && !store.ui.panelOpen ? 56 : 12);
       return { l, r, t, b, w: w - l - r, h: h - t - b };
@@ -846,7 +846,7 @@ export class MetroScene implements SceneHandle {
       const f = freeRect();
       // Fit without the detail panel, so opening a stop never re-spaces the lanes.
       const lanes = isTall()
-        ? ((f.w - TALL_AXIS - TALL_EDGE) / (canvas.clientHeight - 248)) * (MAP_X1 - MAP_X0)
+        ? ((f.w - TALL_AXIS - TALL_EDGE) / (canvas.clientHeight - 258)) * (MAP_X1 - MAP_X0)
         : ((canvas.clientHeight - 124 - 104 - (store.ui.keyOpen ? 56 : 12)) / (f.w + f.r)) * (MAP_X1 - MAP_X0) - 2 * (12 + MAP_PAD);
       return Math.max(1, Math.min(2.4, lanes / (SPAN * LANE)));
     }
@@ -900,7 +900,7 @@ export class MetroScene implements SceneHandle {
           goal.pitch = 1.45;
           goal.dist = Math.max(fitDist(350, 0) * (narrow ? 1.2 : 1.06), fitDist(0, 350) * 1.42);
         } else {
-          const f = freeRect(), d = 2 * (R0 + edge() * 1.05 + (narrow ? 62 : 40));
+          const f = freeRect(), d = 2 * (R0 + edge() * 1.05 + (narrow ? 86 : 40));
           goal.target.set(0, 0, 0);
           goal.pitch = 1.54;
           goal.dist = pxPerUnit() * Math.max(d / f.w, d / f.h);
@@ -1506,7 +1506,7 @@ export class MetroScene implements SceneHandle {
       }
       const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
       last = now;
-      const ambient = !reduce && !store.mapShown() && (store.ui.playing || now - lastInput < IDLE);
+      const ambient = !reduce && !store.sceneHidden() && (store.ui.playing || now - lastInput < IDLE);
       const adt = ambient ? dt : 0;
       atime += adt;
       let busy = ambient || pointers.size > 0;
@@ -1752,7 +1752,7 @@ export class MetroScene implements SceneHandle {
         tr.mat.opacity = L.op;
       });
       fitShadow();
-      if (!(window as any).__skipRender && !store.mapShown()) renderer.render(scene, camera);
+      if (!(window as any).__skipRender && !store.sceneHidden()) renderer.render(scene, camera);
       frames++;
       if (busy) requestAnimationFrame(frame);
       else running = false;

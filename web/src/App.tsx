@@ -101,7 +101,7 @@ export default function App() {
   }, []);
 
   return (
-    <div id="app" ref={app} className={(store.ui.stage ? 'staged' : '') + (store.mapShown() ? ' mapping' : '')}>
+    <div id="app" ref={app} className={(store.ui.stage ? 'staged' : '') + (store.mapShown() ? ' mapping' : store.sceneHidden() ? ' listing' : '')}>
       <canvas id="gl" ref={canvas} aria-hidden="true" />
 
       <div className="shell" inert={store.ui.stage}>

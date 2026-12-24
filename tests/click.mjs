@@ -44,6 +44,14 @@ async function using() {
   check('and again shows them all', await p.locator('.lane').count(), (n) => n > 20);
   await p.keyboard.press('/'); await p.keyboard.type('kimi');
   check('search finds', await p.textContent('#pal-list'), (t) => t.includes('Kimi K3'));
+  await p.keyboard.press('Escape');
+  await p.click('[data-view=list]'); await p.fill('#listFind', 'kimi k3'); await sleep(500);
+  check('find narrows the list', await p.locator('.lrow').count(), (n) => n > 0 && n < 12);
+  await p.click('.lrow[data-row=kimi-k3]');
+  check('a row opens its model', await p.textContent('#pname'), 'Kimi K3');
+  await p.keyboard.press('Escape'); await p.fill('#listFind', '');
+  await p.click('.toc >> text=Mar'); await sleep(2500);
+  check('the index goes to a month', await p.textContent('.toc [aria-current] span'), 'Mar');
   check('no errors', p.errs, []);
 }
 await Promise.all([opening(), using()]);

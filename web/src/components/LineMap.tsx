@@ -1,7 +1,7 @@
 import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { CSSProperties, PointerEvent as RPointer } from 'react';
 import type { Release } from '../types';
-import { pick, useStore, type Store } from '../lib/store';
+import { glide, pick, useStore, type Store } from '../lib/store';
 import { ACCESS, BY_DATE, DAY, LABS, MONTHS, MONTHS_LONG, START, TODAY, inkOn, makerName, monthOf, shortDate } from '../lib/models';
 import { ROW, dayX, lineEnd, laneColor, lanesOf, layoutLane, type Lane, type LaneBox, type Stop } from '../lib/linemap';
 
@@ -121,7 +121,7 @@ export function LineMap({ store }: { store: Store }) {
 
   const toDay = (day: number, smooth: boolean) => {
     const el = box.current!;
-    el.scrollTo({ left: dayX(day, width, all) - 24, behavior: smooth ? 'smooth' : 'auto' });
+    el.scrollTo({ left: dayX(day, width, all) - 24, behavior: smooth ? glide() : 'auto' });
   };
 
   // Changing depth keeps your place: the open model, the month you clicked, or the newest releases.
@@ -146,7 +146,7 @@ export function LineMap({ store }: { store: Store }) {
     const right = panelOpen && !size.narrow ? 412 : 0, low = panelOpen && size.narrow ? innerHeight * 0.58 : 0;
     const L = b.left + gut + 40, R = b.right - right - 150, T = b.top + 110, B = Math.min(b.bottom, innerHeight - low) - 60;
     const dx = r.left < L ? r.left - L : r.left > R ? r.left - R : 0, dy = r.top < T ? r.top - T : r.top > B ? r.top - B : 0;
-    if (dx || dy) el.scrollBy({ left: dx, top: dy, behavior: 'smooth' });
+    if (dx || dy) el.scrollBy({ left: dx, top: dy, behavior: glide() });
   }, [sel, panelOpen, all, size.w]);
 
   const onScroll = () => {
