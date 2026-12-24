@@ -7,7 +7,7 @@ const STEP = Math.PI / 6;
 export function ViewControls({ store }: { store: Store }) {
   useStore(store);
   const s = store.scene;
-  if (store.ui.listOpen || store.ui.no3d) return null;
+  if (store.ui.listOpen || store.ui.view === 'map') return null;
   return (
     <div className="viewctl" role="group" aria-label="Map controls">
       <button onClick={() => s?.zoomBy(0.7)} aria-label="Zoom in" title="Zoom in"><IconPlus /></button>

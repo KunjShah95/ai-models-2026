@@ -109,7 +109,7 @@ export function DetailPanel({ store }: { store: Store }) {
             <button className="act" id="shareBtn" aria-label={copied ? 'Link copied' : 'Copy link to this model'} onClick={share}>
               {copied ? <IconCheck /> : <IconShare />}{copied ? 'Copied' : 'Copy link'}
             </button>
-            {store.ui.listOpen && !store.ui.no3d && (
+            {store.ui.listOpen && (
               <button className="act wide" onClick={() => store.visit(shown)}><IconMap />Show on the map</button>
             )}
           </div>

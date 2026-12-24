@@ -24,14 +24,11 @@ async function opening() {
 }
 async function using() {
   const p = await open(b, '#map');
-  await sleep(6000);
-  let tip = '';
-  for (let y = 170; y < 560 && !tip; y += 9) for (let x = 560; x < 700 && !tip; x += 14) {
-    await p.mouse.move(x, y);
-    tip = await p.evaluate(() => { const t = document.getElementById('tip'); return t.classList.contains('on') ? t.textContent : ''; });
-    if (tip) await p.mouse.click(x, y);
-  }
-  check('pointing at a stop names it', tip, Boolean);
+  const stop = p.locator('.stop[data-slug=gpt-5-5] .dot');
+  await stop.hover();
+  const tip = await p.textContent('.ltip');
+  await stop.click();
+  check('pointing at a stop names it', tip, (t) => t.startsWith('GPT-5.5'));
   await p.waitForSelector('#panel:not(.closed)');
   check('clicking it opens it', tip.includes(await p.textContent('#pname')));
   await p.keyboard.press('ArrowRight'); await sleep(300);
@@ -40,6 +37,11 @@ async function using() {
   check('Escape closes it', await p.locator('#panel.closed').count(), 1);
   await p.evaluate(() => document.querySelector('[data-acc=open-weights]').click()); await sleep(300);
   check('filtering counts', await p.textContent('.stagebar'), (t) => t.includes(String(openWeights)));
+  await p.evaluate(() => document.querySelector('.active .clear').click());
+  await p.click('.plate2 >> text=Moonshot'); await sleep(300);
+  check('a lab name shows only that lab', await p.locator('.lane').count(), 1);
+  await p.click('.plate2 >> text=Moonshot'); await sleep(300);
+  check('and again shows them all', await p.locator('.lane').count(), (n) => n > 20);
   await p.keyboard.press('/'); await p.keyboard.type('kimi');
   check('search finds', await p.textContent('#pal-list'), (t) => t.includes('Kimi K3'));
   check('no errors', p.errs, []);

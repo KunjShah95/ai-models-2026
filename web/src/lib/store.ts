@@ -26,6 +26,8 @@ export interface UIState {
   boardOpen: boolean;
   paletteOpen: boolean;
   compareOpen: boolean;
+  /** the map names every release, not only the big ones */
+  mapAll: boolean;
   /** the "How to read" strip */
   keyOpen: boolean;
   /** the opening screen is up; the map waits behind it */
@@ -88,8 +90,6 @@ function save(key: string, v: Iterable<string>) {
 export const COMPARE_MAX = 3;
 /** Phones and small tablets: panels become bottom sheets. Keep in step with styles.css. */
 export const isNarrow = () => innerWidth <= 820;
-/** Wide enough to keep the filter panel docked beside the map. */
-const isRoomy = () => innerWidth >= 1180;
 
 /** Every filter group works the same way: "all" is the resting state, the first pick means "only this",
     more picks add to it, and removing the last one returns to "all". */
@@ -142,7 +142,7 @@ export class Store {
       playing: false,
       panelOpen: false,
       listOpen: false,
-      filtersOpen: isRoomy(),
+      filtersOpen: false,
       theme: initialTheme(),
       ready: false,
       film: false,
@@ -151,6 +151,7 @@ export class Store {
       boardOpen: false,
       paletteOpen: false,
       compareOpen: false,
+      mapAll: false,
       keyOpen: !isNarrow() && load('key')?.[0] !== 'hidden',
       stage: opening(),
       focusLab: null,
@@ -200,8 +201,7 @@ export class Store {
   /** Jump to a release from anywhere in the UI, lifting any filter that would hide it. */
   visit(m: Release) {
     if (!this.visible(m)) this.resetFilters();
-    // Without 3D the list is the whole app, so it stays.
-    this.patchUI({ boardOpen: false, paletteOpen: false, compareOpen: false, listOpen: this.ui.no3d });
+    this.patchUI({ boardOpen: false, paletteOpen: false, compareOpen: false, listOpen: false });
     this.stopPlay();
     this.select(m, true);
   }
@@ -256,6 +256,11 @@ export class Store {
     return q.toLowerCase().split(/\s+/).every((w) => hay.includes(w));
   }
 
+  /** The line map is on screen, so the 3D scene behind it can rest. */
+  mapShown(): boolean {
+    return this.ui.view === 'map' && !this.ui.listOpen && !this.ui.film;
+  }
+
   countMatching(q: string): number {
     return RELEASES.filter((m) => this.matches(m, q)).length;
   }
@@ -302,7 +307,7 @@ export class Store {
   }
 
   setView(v: View) {
-    if (this.ui.view === v) return;
+    if (this.ui.view === v || (this.ui.no3d && v !== 'map')) return;
     this.patchUI({ view: v });
     if (v !== 'ride') this.stopPlay();
     this.scene?.onView();
@@ -347,6 +352,7 @@ export class Store {
   }
 
   togglePlay() {
+    if (this.ui.no3d) return;
     const next = !this.ui.playing;
     if (next) {
       this.setListOpen(false);
@@ -373,7 +379,7 @@ export class Store {
   }
 
   setListOpen(open: boolean) {
-    if (this.ui.listOpen === open || this.ui.no3d) return;
+    if (this.ui.listOpen === open) return;
     this.stopPlay();
     this.patchUI({ listOpen: open });
     this.writeHash();
@@ -440,7 +446,7 @@ export class Store {
   /* ---- shareable links: #model, #ride, #ring, #list, #ride-model ---- */
   hashFor(): string {
     const s = this.ui.sel ? this.ui.sel.slug : '';
-    const v = this.ui.listOpen && !this.ui.no3d ? 'list' : this.ui.view;
+    const v = this.ui.listOpen ? 'list' : this.ui.view;
     return v === 'map' ? s : v + (s ? `-${s}` : '');
   }
 
