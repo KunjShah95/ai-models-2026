@@ -47,8 +47,8 @@ export const RELEASES: Release[] = MODELS.map((m, i) => {
 });
 
 export const BY_DATE: Release[] = [...RELEASES].sort((a, b) => a.day - b.day || a.id - b.id);
-/** Day the dataset was last checked (Dec 22, 2026), zero-based: Jan 1 is 0. Never earlier than the newest release, so adding one moves it. */
-const CHECKED_DAY = 355;
+/** Day the dataset was last checked (Dec 24, 2026), zero-based: Jan 1 is 0. Never earlier than the newest release, so adding one moves it. */
+const CHECKED_DAY = 357;
 export const TODAY = Math.max(CHECKED_DAY, BY_DATE[BY_DATE.length - 1].day);
 export const BY_SLUG: Record<string, Release> = Object.fromEntries(RELEASES.map((m) => [m.slug, m]));
 

@@ -8,7 +8,8 @@ const args = process.argv.slice(2), dist = args[0], out = args[1];
 const opt = k => { const i = args.indexOf('--'+k); return i<0 ? null : args[i+1]; };
 const FROM = +(opt('from')||0), TO = opt('to')!=null ? +opt('to') : 62.2;
 const W = +(opt('w')||1920), H = +(opt('h')||1080), FPS = +(opt('fps')||30), sample = opt('sample'), dark = !args.includes('--light');
-const three = fs.readFileSync(require.resolve('three/build/three.min.js'));
+// three's export map hides build/three.min.js, so find it next to the main entry.
+const three = fs.readFileSync(path.join(path.dirname(require.resolve('three')), 'three.min.js'));
 (async()=>{
   const b = await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
   const ctx = await b.newContext({viewport:{width:W,height:H}, deviceScaleFactor:1, colorScheme: dark?'dark':'light'});

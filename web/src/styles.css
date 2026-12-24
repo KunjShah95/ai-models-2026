@@ -826,3 +826,8 @@ dialog.palette { width: min(620px, calc(100vw - 20px)); margin-top: 10vh; max-he
   .tray .pick span { max-width: 80px; }
   #app:has(#panel:not(.closed)) .tray, #app:has(#filters:not(.closed)) .tray { display: none; }
 }
+
+/* film type in the station lettering */
+.fc .h, .fc.stat .num { font-family: var(--serif); font-weight: 900; letter-spacing: .004em; text-transform: uppercase; }
+.fc.title .h { letter-spacing: 0; line-height: .9; }
+.fc .k::before { height: 6px; border-radius: 1px; }

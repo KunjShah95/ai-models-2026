@@ -1118,7 +1118,7 @@ export class MetroScene implements SceneHandle {
     const smooth = (x: number) => { x = clamp01(x); return x * x * (3 - 2 * x); };
     const easeO = (x: number) => 1 - Math.pow(1 - clamp01(x), 3);
     const easeIO = (x: number) => { x = clamp01(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
-    const RIDE: [number, number][] = [[8, 0], [11, 28], [13.6, 42], [16.2, 52], [19.2, 112], [21.6, 113], [24.4, 195], [26.8, 196], [29, 245], [31.4, 290], [33.8, 320], [36.2, TODAY]];
+    const RIDE: [number, number][] = [[8, 0], [11, 28], [13.6, 42], [16.2, 52], [19.2, 112], [21.6, 113], [24.4, 195], [26.8, 196], [29, 245], [31.4, 290], [33.6, 338], [36.2, TODAY]];
     function rideDay(t: number) {
       if (t <= RIDE[0][0]) return 0;
       for (let i = 1; i < RIDE.length; i++) {
@@ -1162,13 +1162,13 @@ export class MetroScene implements SceneHandle {
       const monthN = (mo: number) => BY_DATE.filter((m) => new Date(START + m.day * DAY).getUTCMonth() === mo).length;
       cue(0.6, 4.1, 'title', [['div', 'k', 'A year of AI, on one map'], ['h1', 'h', '2026'], ['p', 's', `${N} releases. ${labsN} labs. One year.`]]);
       cue(4.5, 7.8, 'lower', [['div', 'k', 'How to read it'], ['h2', 'h', 'Every lab is a line.'], ['p', 's', 'Every release is a stop on it, placed on the day it shipped.']]);
-      ([[1, 'February', 11.6, 15.8], [3, 'April', 17.2, 23.4], [6, 'July', 23.6, 28.6], [8, 'September', 28.8, 31.4], [10, 'November', 31.8, 36]] as [number, string, number, number][]).forEach(([mo, name, a, b]) =>
+      ([[1, 'February', 11.6, 15.8], [3, 'April', 17.2, 23.4], [6, 'July', 23.6, 28.6], [8, 'September', 28.8, 31.4], [10, 'November', 31.6, 33.4], [11, 'December', 33.6, 36]] as [number, string, number, number][]).forEach(([mo, name, a, b]) =>
         cue(a, b, 'chapter', [['div', 'h', name], ['div', 'n', `${monthN(mo)} releases`]]));
       cue(13.4, 16, 'lower r', [['div', 'k', 'February 12'], ['h2', 'h', 'Five releases in one day.'], ['p', 's', 'GLM-5, Seedance 2.0, MiniMax M2.5, GPT-5.3-Codex-Spark, Gemini 3 Deep Think.']], labC('zai'));
       cue(19, 23.4, 'lower r', [['div', 'k', 'April 23 and 24'], ['h2', 'h', 'Two flagships, a day apart.'], ['p', 's', 'OpenAI ships GPT-5.5. DeepSeek answers with V4 Pro and Flash, open source.']], labC('deepseek'));
       cue(24.2, 28.4, 'lower r', [['div', 'k', 'July 15 and 16'], ['h2', 'h', 'Open weights keep coming.'], ['p', 's', "Thinking Machines Inkling, then Moonshot's Kimi K3: two open models in two days."]], labC('moonshot'));
       cue(28.8, 31.2, 'lower r', [['div', 'k', 'September 3'], ['h2', 'h', 'GPT-6 Astra.'], ['p', 's', 'A new generation on the OpenAI line.']], labC('openai'));
-      cue(33.4, 36.2, 'lower r', [['div', 'k', 'The busiest month'], ['h2', 'h', `November: ${monthN(10)} releases.`], ['p', 's', 'Gemini 4, Claude Fable 5.2, Qwen4-Max and GLM-5.4 among them.']], labC('google'));
+      cue(33.4, 36.2, 'lower r', [['div', 'k', 'The busiest month'], ['h2', 'h', `December: ${monthN(11)} releases.`], ['p', 's', 'GPT-6.3 Astra, MiniMax M4, Nano Banana 3 and Claude Opus 5.6 among them.']], labC('anthropic'));
       cue(37, 43.4, 'lower', [['div', 'k', 'Pull back'], ['h2', 'h', 'And the year becomes a map.'], ['p', 's', `${LABS.length} lines, ${labsN} labs, ${N} stops, January to December.`]]);
       cue(45.2, 50.6, 'lower', [['div', 'k', 'Bend it'], ['h2', 'h', 'And it becomes a clock.'], ['p', 's', 'The year runs clockwise from the top. Each ring is one lab.']]);
       cue(51, 55.6, 'stat', [['div', 'k', 'Releases you can download'], ['div', 'row', '']], labC('deepseek'));
@@ -1189,7 +1189,7 @@ export class MetroScene implements SceneHandle {
         });
         c.nums = [...c.el.querySelectorAll<HTMLElement>('[data-n]')];
       }
-      cue(56.2, 62, 'end', [['div', 'mk', ''], ['h2', 'h', 'Every AI model released in 2026.'], ['p', 's', 'Ride it yourself. Open any stop.'], ['div', 'u', 'ai-models-2026.pages.dev']]);
+      cue(56.2, 62, 'end', [['div', 'mk', ''], ['h2', 'h', 'Every AI model released in 2026.'], ['p', 's', 'Ride it yourself. Open any stop.'], ['div', 'u', 'modelsrelease2026.kkshah2005.workers.dev']]);
       const mk = F.cues[F.cues.length - 1].el.querySelector('.mk')!;
       mk.innerHTML = document.querySelector('.mark')!.outerHTML.replace('class="mark"', 'class="fl-mark"');
       const sel = (n: string) => () => {

@@ -1,9 +1,9 @@
 # Every AI model released in 2026, on one map
 
-An interactive 3D map of AI model releases from January 1 to December 22, 2026, drawn as a metro system: one line per lab, one stop per model. Built with **React 19 + TypeScript** on top of **Three.js**, bundled by **Vite**.
+An interactive 3D map of AI model releases from January 1 to December 24, 2026, drawn as a metro system: one line per lab, one stop per model. Built with **React 19 + TypeScript** on top of **Three.js**, bundled by **Vite**.
 
 - **Ride, Map and Ring views** that morph into each other, with a full 360 orbit in every view
-- **183 releases from 38 labs**, each marked closed (127), open weights (25) or open source (31), with its licence
+- **191 releases from 40 labs**, each marked closed (130), open weights (27) or open source (34), with its licence
 - Filters for lab, what the model makes, access and how each release was checked, plus fuzzy search
 - A **bento overview** and a month-by-month ledger in the list view
 - A station card for every stop: summary, capabilities, reported scores, price, context, licence, source and verification
@@ -20,7 +20,7 @@ An interactive 3D map of AI model releases from January 1 to December 22, 2026, 
 
 ## The film
 
-A one-minute directed tour is built into the page: press **Film** in the header or open `/#film`. The camera rides the year like a train and eases into the stations that tell the story (February 12, five releases in a day; GPT-5.5 and DeepSeek V4 a day apart; two open models in two days in July; GPT-6 Astra; November, the busiest month), pulls up to the map, bends it into the ring, and counts the open releases in each half of the year. Type comes in word by word over the live scene, with letterboxing, vignette and fades. Every number in it is computed from `src/data.js`.
+A one-minute directed tour is built into the page: press **Film** in the header or open `/#film`. The camera rides the year like a train and eases into the stations that tell the story (February 12, five releases in a day; GPT-5.5 and DeepSeek V4 a day apart; two open models in two days in July; GPT-6 Astra; December, the busiest month), pulls up to the map, bends it into the ring, and counts the open releases in each half of the year. Type comes in word by word over the live scene, with letterboxing, vignette and fades. Every number in it is computed from `src/data.js`.
 
 ## Repo layout
 

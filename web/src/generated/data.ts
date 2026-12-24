@@ -471,16 +471,19 @@ export const MODELS: Model[] = [
  {
   "name": "GPT-6.2 Cyber",
   "lab": "openai",
-  "date": "2026-12-01",
+  "date": "2026-12-21",
   "access": "closed",
   "makes": [
    "code"
   ],
   "tier": 3,
-  "summary": "Security variant of GPT-6.2.",
+  "summary": "Restricted security model for finding vulnerabilities and verifying patches.",
   "capabilities": [
-   "Defensive security work"
+   "Daybreak Red customers only",
+   "1.05M token context"
   ],
+  "price": "$40 / $200",
+  "context": "1.05M",
   "source": "Release trackers",
   "checked": "trackers"
  },
@@ -2273,6 +2276,24 @@ export const MODELS: Model[] = [
   "checked": "official"
  },
  {
+  "name": "HappyOyster 1.5 Adventure",
+  "lab": "qwen",
+  "date": "2026-12-22",
+  "access": "closed",
+  "makes": [
+   "video"
+  ],
+  "tier": 3,
+  "summary": "Interactive world model you steer in real time with natural-language instructions.",
+  "capabilities": [
+   "480p or 720p",
+   "Sessions up to 10 minutes, up from 2",
+   "Preset actions such as waving and picking up objects"
+  ],
+  "source": "alibabacloud.com",
+  "checked": "official"
+ },
+ {
   "name": "Kimi K2.5",
   "lab": "moonshot",
   "date": "2026-01-27",
@@ -2398,9 +2419,10 @@ export const MODELS: Model[] = [
    "Image and video input",
    "Kimi app, Kimi.com, Kimi Code and Kimi Work; API and weights promised in the coming weeks"
   ],
+  "price": "$0.30 / $1.20 (announced; API to follow)",
   "context": "1M",
-  "source": "TechFlow",
-  "checked": "reference"
+  "source": "kimi.ai",
+  "checked": "official"
  },
  {
   "name": "GLM-5",
@@ -2509,16 +2531,20 @@ export const MODELS: Model[] = [
    "text",
    "code"
   ],
-  "access": "closed",
+  "access": "open-weights",
+  "license": "GLM-5.4 License",
   "tier": 1,
   "summary": "First loop transformer: 750B that performs like 2 to 3T models.",
   "capabilities": [
+   "Weights released Dec 23",
+   "754B total parameters",
    "Reuses layers in a loop",
    "1M context",
    "Text, image, video and PDF input"
   ],
   "context": "1M",
-  "source": "z.ai",
+  "price": "$1.40 / $4.40",
+  "source": "huggingface.co",
   "checked": "official"
  },
  {
@@ -2788,6 +2814,25 @@ export const MODELS: Model[] = [
   "price": "Flash $0.21 / $0.60; Nano $0.105 / $0.30",
   "context": "1M",
   "source": "mistral.ai",
+  "checked": "official"
+ },
+ {
+  "name": "Voxtral 3.1",
+  "lab": "mistral",
+  "date": "2026-12-21",
+  "access": "closed",
+  "makes": [
+   "audio"
+  ],
+  "tier": 3,
+  "summary": "Four speech models for transcription and text-to-speech, in public preview.",
+  "capabilities": [
+   "Transcription in up to 54 languages",
+   "Text-to-speech in 39 languages with voice cloning",
+   "Real-time transcription variant"
+  ],
+  "price": "$0.0035 to $0.008 per minute; TTS $13 per 1M characters",
+  "source": "docs.mistral.ai",
   "checked": "official"
  },
  {
@@ -3823,5 +3868,156 @@ export const MODELS: Model[] = [
   ],
   "source": "thinkingmachines.ai",
   "checked": "official"
+ },
+ {
+  "name": "NVIDIA Nemotron-Labs Cascade-3",
+  "lab": "others",
+  "maker": "NVIDIA",
+  "date": "2026-12-18",
+  "makes": [
+   "code",
+   "text"
+  ],
+  "access": "open-source",
+  "license": "OpenMDW 1.1",
+  "tier": 3,
+  "summary": "30B open mixture-of-experts model for agentic coding.",
+  "capabilities": [
+   "About 3B active parameters",
+   "Software engineering, terminal and front-end work",
+   "1M context limit"
+  ],
+  "scores": [
+   [
+    "Terminal-Bench 2.1",
+    "85.3"
+   ],
+   [
+    "SWE-bench Verified",
+    "75.7"
+   ]
+  ],
+  "context": "1M",
+  "source": "Hugging Face card",
+  "checked": "official"
+ },
+ {
+  "name": "NVIDIA Nemotron-Labs Dory2.0 4B",
+  "lab": "others",
+  "maker": "NVIDIA",
+  "date": "2026-12-22",
+  "makes": [
+   "text"
+  ],
+  "access": "open-source",
+  "license": "OpenMDW 1.1",
+  "tier": 3,
+  "summary": "Looped 4B model: pick one to four loops per request to trade compute for accuracy.",
+  "capabilities": [
+   "Up to 256K context",
+   "BF16, NVFP4 and GGUF weights"
+  ],
+  "scores": [
+   [
+    "AIME25, 4 loops",
+    "94.6"
+   ],
+   [
+    "SWE-bench Verified, 4 loops",
+    "65.5"
+   ]
+  ],
+  "context": "256K",
+  "source": "research.nvidia.com",
+  "checked": "official"
+ },
+ {
+  "name": "Zyphra ZONOS3-Small",
+  "lab": "others",
+  "maker": "Zyphra",
+  "date": "2026-12-22",
+  "makes": [
+   "audio"
+  ],
+  "access": "open-source",
+  "license": "Apache 2.0",
+  "tier": 3,
+  "summary": "One open audio model for speech synthesis, transcription and audio understanding.",
+  "capabilities": [
+   "61B total, 3.9B active",
+   "Voice cloning and voice design",
+   "Translation into 195 languages"
+  ],
+  "source": "Hugging Face card",
+  "checked": "official"
+ },
+ {
+  "name": "Tencent Hy World 3",
+  "lab": "others",
+  "maker": "Tencent",
+  "date": "2026-12-22",
+  "access": "closed",
+  "makes": [
+   "image"
+  ],
+  "tier": 2,
+  "summary": "World model that turns text, images or panoramas into explorable, editable 3D scenes.",
+  "capabilities": [
+   "8K panorama generation",
+   "Editable objects, exportable to Blender"
+  ],
+  "source": "TechNode",
+  "checked": "reference"
+ },
+ {
+  "name": "Baidu ERNIE 5.5 Flash Base",
+  "lab": "others",
+  "maker": "Baidu",
+  "date": "2026-12-23",
+  "makes": [
+   "text",
+   "code"
+  ],
+  "access": "open-weights",
+  "license": "ERNIE 5.5 Flash Base Model License Agreement v1.0",
+  "tier": 2,
+  "summary": "280B base model released at the end of pre-training, for others to build on.",
+  "capabilities": [
+   "280B total, 14B active",
+   "1M context for inference",
+   "FP8 and BF16 weights"
+  ],
+  "scores": [
+   [
+    "MMLU-Pro",
+    "78.4"
+   ],
+   [
+    "HumanEval+",
+    "82.3"
+   ]
+  ],
+  "context": "1M",
+  "source": "Hugging Face card",
+  "checked": "official"
+ },
+ {
+  "name": "Fortytwo Laser Blue",
+  "lab": "others",
+  "maker": "Fortytwo",
+  "date": "2026-12-23",
+  "access": "closed",
+  "makes": [
+   "text",
+   "code"
+  ],
+  "tier": 3,
+  "summary": "Swarm decoder that coordinates several DeepSeek V4.1 Flash instances into one line of reasoning.",
+  "capabilities": [
+   "OpenAI-compatible API",
+   "On-premises deployment for enterprises"
+  ],
+  "source": "SiliconANGLE",
+  "checked": "reference"
  }
 ];
