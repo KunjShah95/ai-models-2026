@@ -33,6 +33,15 @@ export const VER: Record<Checked, { name: string; short: string; color: string }
   trackers: { name: 'From release trackers only, not checked at the source', short: 'Trackers only', color: '#7c8798' },
 };
 
+/** What each access level means for the person choosing a model, in a few words. */
+export const ACCESS_HINT: Record<Access, string> = {
+  closed: 'App or API only',
+  'open-weights': 'Download, licence has limits',
+  'open-source': 'Download, open licence',
+};
+/** Everything but closed models can be downloaded. */
+export const OPEN_ACCESS: Access[] = ['open-weights', 'open-source'];
+
 export const LAB_BY_KEY: Record<string, Lab> = Object.fromEntries(LABS.map((l) => [l.key, l]));
 export const LAB_POS: Record<string, number> = Object.fromEntries(LABS.map((l, i) => [l.key, i]));
 

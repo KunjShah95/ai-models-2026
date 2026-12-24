@@ -7,7 +7,7 @@ import { IconArrowRight, IconClose } from './Icons';
 
 const NEWEST = BY_DATE.slice(-3).reverse();
 
-/** The three newest releases, one tap from their stop. */
+/** The three newest releases. Only in the ride, which leaves from January: on the map they are already in sight. */
 export function Latest({ store }: { store: Store }) {
   useStore(store);
   const [gone, setGone] = useState(false);
@@ -16,16 +16,14 @@ export function Latest({ store }: { store: Store }) {
   return (
     <aside className="latest" aria-label="Latest releases">
       <header>
-        <span className="live" aria-hidden="true" />
-        <h2>Latest arrivals</h2>
-        <button aria-label="Hide latest arrivals" onClick={() => setGone(true)}><IconClose /></button>
+        <h2>Latest releases</h2>
+        <button className="x" aria-label="Hide latest releases" onClick={() => setGone(true)}><IconClose /></button>
       </header>
       <ol>
-        {NEWEST.map((m, i) => (
-          <li key={m.id} style={{ '--c': labColor(LAB_BY_KEY[m.lab]), '--i': i } as CSSProperties}>
+        {NEWEST.map((m) => (
+          <li key={m.id} style={{ '--c': labColor(LAB_BY_KEY[m.lab]) } as CSSProperties}>
             <button onClick={() => store.visit(m)}>
-              <span className="d">{shortDate(m.day)}</span>
-              <span className="n">{m.name}<small>{makerName(m)}</small></span>
+              <span className="n">{m.name}<small>{makerName(m)}, {shortDate(m.day)}</small></span>
               <IconArrowRight />
             </button>
           </li>

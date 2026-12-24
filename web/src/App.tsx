@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { store } from './lib/store';
+import { isNarrow, store } from './lib/store';
 import { useStore } from './lib/store';
 import { MetroScene } from './scene/MetroScene';
 import { Header } from './components/Header';
@@ -12,8 +12,11 @@ import { Loading } from './components/Loading';
 import { ViewControls } from './components/ViewControls';
 import { StationSign } from './components/StationSign';
 import { Latest } from './components/Latest';
+import { StageBar } from './components/StageBar';
+import { MapKey } from './components/MapKey';
 import { Board } from './components/Board';
 import { Palette } from './components/Palette';
+import { Stage } from './components/Stage';
 import { CompareSheet, CompareTray } from './components/Compare';
 
 export default function App() {
@@ -28,7 +31,7 @@ export default function App() {
   useEffect(() => {
     if (!canvas.current || !app.current || !tip.current || !hint.current || !filmLayer.current || !filmCues.current) return;
     let scene: MetroScene | null = null;
-    const onHash = () => store.readHash(true);
+    const onHash = () => { if (store.ui.stage) store.endStage(); store.readHash(true); };
     try {
       const probe = document.createElement('canvas');
       if (!probe.getContext('webgl2') && !probe.getContext('webgl')) throw new Error('WebGL is not available');
@@ -48,7 +51,7 @@ export default function App() {
     } catch (err) {
       // No WebGL, or the Three.js CDN did not load: the year is still fully readable as a list.
       console.error(err);
-      store.patchUI({ no3d: true, ready: true, listOpen: true });
+      store.patchUI({ no3d: true, ready: true, listOpen: true, stage: false });
     }
     if (location.hash.length > 1) store.readHash(false);
     addEventListener('hashchange', onHash);
@@ -61,6 +64,7 @@ export default function App() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (store.ui.stage) return; // the opening has its own keys
       if (store.ui.film) {
         if (e.key === 'Escape') store.scene?.stopFilm();
         return;
@@ -79,60 +83,49 @@ export default function App() {
       }
       if (e.key === 'ArrowRight') { e.preventDefault(); store.step(1); }
       else if (e.key === 'ArrowLeft') { e.preventDefault(); store.step(-1); }
-      else if (e.key === 'Escape') { store.closePanel(); store.setListOpen(false); store.setFiltersOpen(false); }
-      else if (e.key === '/') { e.preventDefault(); store.setFiltersOpen(true); document.getElementById('q')?.focus(); }
+      else if (e.key === 'Escape') { store.ui.sel ? store.closePanel() : store.setListOpen(false); if (isNarrow()) { store.setFiltersOpen(false); store.setKeyOpen(false); } }
+      else if (e.key === '/') { e.preventDefault(); store.overlay('palette'); }
       else if (e.key === 'b') store.overlay('board');
       else if (e.key === 's' && store.ui.sel) store.toggleSaved(store.ui.sel);
       else if (e.key === 'c' && store.ui.sel) store.toggleCompare(store.ui.sel);
-      else if (e.key === '1') store.setView('ride');
-      else if (e.key === '2') store.setView('map');
-      else if (e.key === '3') store.setView('ring');
+      else if (e.key === 'f') store.toggleFilters();
+      else if (e.key === '1') { store.setListOpen(false); store.setView('map'); }
+      else if (e.key === '2') { store.setListOpen(false); store.setView('ride'); }
+      else if (e.key === '3') { store.setListOpen(false); store.setView('ring'); }
+      else if (e.key === '4') store.setListOpen(true);
       else if (e.key === ' ' && target === document.body) { e.preventDefault(); store.togglePlay(); }
     };
     addEventListener('keydown', onKey);
     return () => removeEventListener('keydown', onKey);
   }, []);
 
-  // Cursor-follow spotlight: one delegated listener writes --mx/--my onto the hovered surface.
-  useEffect(() => {
-    const el = app.current;
-    if (!el || matchMedia('(hover: none)').matches) return;
-    const SPOT = '.bento-tile, .tbtn, .chip, .lrow, .arow, .seg';
-    const onMove = (e: PointerEvent) => {
-      const t = (e.target as HTMLElement).closest<HTMLElement>(SPOT);
-      if (!t) return;
-      const r = t.getBoundingClientRect();
-      t.style.setProperty('--mx', e.clientX - r.left + 'px');
-      t.style.setProperty('--my', e.clientY - r.top + 'px');
-    };
-    el.addEventListener('pointermove', onMove, { passive: true });
-    return () => el.removeEventListener('pointermove', onMove);
-  }, []);
-
   return (
-    <div id="app" ref={app}>
+    <div id="app" ref={app} className={store.ui.stage ? 'staged' : ''}>
       <canvas id="gl" ref={canvas} aria-hidden="true" />
-      <div className="vignette" aria-hidden="true" />
-      <div className="grain" aria-hidden="true" />
 
+      <div className="shell" inert={store.ui.stage}>
       <Header store={store} />
+      <StageBar store={store} />
       <FiltersPanel store={store} />
-      <DetailPanel store={store} />
       <ListPanel store={store} />
+      <DetailPanel store={store} />
 
       <StationSign store={store} />
       <Latest store={store} />
+      <MapKey store={store} />
       <ViewControls store={store} />
 
       <div id="tip" ref={tip} aria-hidden="true" />
       <FilmLayer store={store} layerRef={filmLayer} cuesRef={filmCues} />
-      <div id="hint" className="gone" ref={hint}>Scroll or drag to move through the year. Right-drag or twist to orbit. Tap a stop to open it.</div>
+      <div id="hint" className="gone" ref={hint}>{matchMedia('(pointer: coarse)').matches ? 'Pinch to zoom in and see names. Tap a stop to open it.' : 'Scroll to zoom in and see more names. Drag to move. Click a stop to open it.'}</div>
 
       <TimelineStrip store={store} />
       <CompareTray store={store} />
       <Board store={store} />
       <Palette store={store} />
       <CompareSheet store={store} />
+      </div>
+      <Stage store={store} />
       <Loading done={store.ui.ready} />
     </div>
   );

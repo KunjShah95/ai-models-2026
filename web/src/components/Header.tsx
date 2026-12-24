@@ -1,95 +1,90 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import type { Store } from '../lib/store';
 import { useStore } from '../lib/store';
-import { ACCESS_COUNTS, MAKER_COUNT, RELEASES } from '../lib/models';
+import { MAKER_COUNT, OPEN_COUNT, RELEASES } from '../lib/models';
 import type { View } from '../types';
-import { IconBoard, IconFilm, IconFilter, IconList, IconMoon, IconSearch, IconSun, Mark } from './Icons';
+import { IconBoard, IconFilm, IconList, IconMap, IconMoon, IconRide, IconRing, IconSearch, IconSun, Mark } from './Icons';
 
-const VIEWS: { k: View; name: string }[] = [
-  { k: 'ride', name: 'Ride' },
-  { k: 'map', name: 'Map' },
-  { k: 'ring', name: 'Ring' },
-];
+const VIEWS = [
+  { k: 'map', name: 'Map', Icon: IconMap, tip: 'The whole year at a glance' },
+  { k: 'ride', name: '3D ride', Icon: IconRide, tip: 'Travel through the year' },
+  { k: 'ring', name: 'Year ring', Icon: IconRing, tip: 'The year as a clock' },
+  { k: 'list', name: 'List', Icon: IconList, tip: 'Every release as a table' },
+] as const;
 
-function ViewSwitch({ store }: { store: Store }) {
-  useStore(store);
-  const seg = useRef<HTMLDivElement>(null);
-  const [thumb, setThumb] = useState({ w: 0, x: 0 });
+/** Four ways to see the same releases, in one place. */
+function ViewTabs({ store }: { store: Store }) {
+  const now = store.ui.listOpen ? 'list' : store.ui.view;
+  const nav = useRef<HTMLElement>(null);
+  // The lit plate slides to the view you picked.
   useLayoutEffect(() => {
-    const el = seg.current;
-    if (!el) return;
-    const update = () => {
-      const on = el.querySelector<HTMLButtonElement>('button[aria-pressed="true"]');
-      if (on) setThumb({ w: on.offsetWidth, x: on.offsetLeft });
+    const el = nav.current!;
+    const place = () => {
+      const b = el.querySelector<HTMLElement>('[aria-pressed="true"]');
+      if (b) { el.style.setProperty('--x', b.offsetLeft + 'px'); el.style.setProperty('--w', b.offsetWidth + 'px'); }
     };
-    update();
-    const ro = new ResizeObserver(update);
+    place();
+    const ro = new ResizeObserver(place);
     ro.observe(el);
-    document.fonts?.ready.then(update).catch(() => {});
     return () => ro.disconnect();
-  }, [store.ui.view]);
+  }, [now]);
   return (
-    <div className={'seg' + (thumb.w ? ' ready' : '')} ref={seg} role="group" aria-label="View">
-      <span className="thumb" aria-hidden="true" style={{ width: thumb.w, transform: `translateX(${thumb.x}px)` }} />
-      {VIEWS.map((v) => (
-        <button key={v.k} data-view={v.k} aria-pressed={store.ui.view === v.k} onClick={() => store.setView(v.k)}>
-          {v.name}
+    <nav className="views" aria-label="View" ref={nav}>
+      {VIEWS.map(({ k, name, Icon, tip }) => (
+        <button
+          key={k}
+          data-view={k}
+          id={k === 'list' ? 'listBtn' : undefined}
+          title={tip}
+          aria-pressed={now === k}
+          disabled={store.ui.no3d && k !== 'list'}
+          onClick={() => {
+            store.setListOpen(k === 'list');
+            if (k !== 'list') store.setView(k as View);
+          }}
+        >
+          <Icon />
+          {name}
         </button>
       ))}
-    </div>
+    </nav>
   );
 }
 
 export function Header({ store }: { store: Store }) {
   useStore(store);
-  const themeBtn = useRef<HTMLButtonElement>(null);
   const dark = store.ui.theme === 'dark';
   return (
     <header className="top">
       <div className="brand">
-        <Mark />
+        <button className="home" aria-label="Back to the opening" title="Back to the opening" disabled={store.ui.no3d} onClick={() => store.openStage()}><Mark /></button>
         <div className="brand-text">
           <h1>
-            Every AI model released in 2026<span className="h1x">, on one map</span>
+            <span className="h1-long">Every AI model released in 2026</span>
+            <span className="h1-short">AI models of 2026</span>
           </h1>
           <p id="stats">
-            {RELEASES.length} releases from {MAKER_COUNT} labs
-            <span className="sx">, {ACCESS_COUNTS['open-weights'] + ACCESS_COUNTS['open-source']} you can download</span>
+            {RELEASES.length} releases, {MAKER_COUNT} labs<span className="sx">, {OPEN_COUNT} you can download</span>
           </p>
         </div>
       </div>
-      <ViewSwitch store={store} />
+      <ViewTabs store={store} />
       <div className="actions">
-        <button className="tbtn search-btn" id="searchBtn" aria-label="Search models and actions" onClick={() => store.overlay('palette')}>
+        <button className="search-btn" id="searchBtn" aria-label="Search models, labs and skills" onClick={() => store.overlay('palette')}>
           <IconSearch />
-          <span className="lbl">Search</span>
-          <kbd className="lbl">{/Mac|iP(hone|ad)/.test(navigator.platform) ? '⌘K' : 'Ctrl K'}</kbd>
+          <span className="lbl">Search models</span>
+          <kbd className="lbl">/</kbd>
         </button>
-        <button className="tbtn" id="boardBtn" aria-label={store.fresh.size ? `Arrivals board, ${store.fresh.size} new` : 'Arrivals board'} onClick={() => store.overlay('board')}>
+        <button className="tbtn" id="boardBtn" aria-label={store.fresh.size ? `What’s new, ${store.fresh.size} since your last visit` : 'What’s new'} onClick={() => store.overlay('board')}>
           <IconBoard />
-          <span className="lbl">Arrivals</span>
-          <span className={'n' + (store.fresh.size ? ' on' : '')}>{store.fresh.size || ''}</span>
+          <span className="lbl">What’s new</span>
+          {store.fresh.size > 0 && <span className="n">{store.fresh.size}</span>}
         </button>
-        <button className="tbtn" id="listBtn" aria-pressed={store.ui.listOpen} aria-controls="list" onClick={() => store.toggleList()}>
-          <IconList />
-          <span className="lbl">List</span>
-        </button>
-        <button className="tbtn" id="filtersBtn" aria-pressed={store.ui.filtersOpen} aria-controls="filters" onClick={() => store.toggleFilters()}>
-          <IconFilter />
-          <span className="lbl">Filters</span>
-          <span className={'n' + (store.activeFilterCount() > 0 ? ' on' : '')} id="fcount">{store.activeFilterCount() || ''}</span>
-        </button>
-        <button className="tbtn wide" id="filmBtn" aria-label="Watch the film: the year in one minute" onClick={() => store.scene?.startFilm()}>
+        <button className="tbtn" id="filmBtn" aria-label="Watch the film: the year in one minute" title="The year in one minute" disabled={store.ui.no3d} onClick={() => store.scene?.startFilm()}>
           <IconFilm />
           <span className="lbl">Film</span>
         </button>
-        <button
-          className="tbtn icon"
-          id="themeBtn"
-          ref={themeBtn}
-          aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
-          onClick={() => store.toggleTheme()}
-        >
+        <button className="tbtn icon" id="themeBtn" aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'} title={dark ? 'Light theme' : 'Dark theme'} onClick={() => store.toggleTheme()}>
           {dark ? <IconSun /> : <IconMoon />}
         </button>
       </div>

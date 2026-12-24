@@ -3,40 +3,12 @@ import type { Release } from '../types';
 import type { Store } from '../lib/store';
 import { useStore } from '../lib/store';
 import { ACCESS, BY_DATE, LAB_BY_KEY, LAST_LABEL, labColor, makerName, shortDate } from '../lib/models';
+import { Flaps } from './Flaps';
 import { Modal } from './Modal';
 import { IconClose, IconStar } from './Icons';
 
-const GLYPHS = 'ABCDEFGHJKLMNPRSTUVWXYZ0123456789';
 const NEWEST = [...BY_DATE].reverse();
 type Tab = 'latest' | 'new' | 'saved' | 'following';
-
-/** Split-flap lettering: cells riffle through glyphs and land left to right.
-    Timed by the clock, not by frame count, so a busy 3D scene cannot leave the board unreadable. */
-function Flaps({ text, delay, animate }: { text: string; delay: number; animate: boolean }) {
-  const length = text.replace(/ /g, '').length;
-  const total = delay + 380;
-  const [ms, setMs] = useState(() => (!animate || matchMedia('(prefers-reduced-motion: reduce)').matches ? total : 0));
-  useEffect(() => {
-    if (ms >= total) return;
-    const start = performance.now() - ms;
-    const id = window.setTimeout(() => setMs(performance.now() - start), 45);
-    return () => window.clearTimeout(id);
-  }, [ms, total]);
-  let i = 0;
-  return (
-    <span className="flaps" aria-hidden="true">
-      {text.split(' ').map((word, w) => (
-        <span className="fw" key={w}>
-          {[...word].map((ch, c) => {
-            const n = i++;
-            const landed = ms >= delay + (380 * (n + 1)) / length;
-            return <i key={c}>{landed ? ch : GLYPHS[(n * 7 + Math.floor(ms / 45)) % GLYPHS.length]}</i>;
-          })}
-        </span>
-      ))}
-    </span>
-  );
-}
 
 function Clock() {
   const [now, setNow] = useState(() => new Date());
@@ -50,8 +22,8 @@ function Clock() {
 const EMPTY: Record<Tab, string> = {
   latest: 'No releases yet.',
   new: 'You are up to date. Releases added after this visit will wait here.',
-  saved: 'Nothing saved yet. Press the star on any arrival, or press S on an open station, and it stays on this device.',
-  following: 'You are not following a line yet. Open any station and press “Follow line” to get that lab’s releases here.',
+  saved: 'Nothing saved yet. Press the star next to any model and it is kept here, on this device.',
+  following: 'You are not following a lab yet. Open any model and press “Follow” to collect that lab’s releases here.',
 };
 
 function Board_({ store }: { store: Store }) {
@@ -70,11 +42,11 @@ function Board_({ store }: { store: Store }) {
     <>
       <div className="bhead">
         <div>
-          <h2>Arrivals</h2>
+          <h2>What’s new</h2>
           <div className="sub">Data through {LAST_LABEL}</div>
         </div>
         <Clock />
-        <button className="x" aria-label="Close the arrivals board" onClick={() => store.overlay(null)}><IconClose /></button>
+        <button className="x" aria-label="Close what’s new" onClick={() => store.overlay(null)}><IconClose /></button>
       </div>
       <div className="tabs" role="group" aria-label="Board">
         {(Object.keys(names) as Tab[]).map((k) => (
@@ -110,7 +82,7 @@ function Board_({ store }: { store: Store }) {
 export function Board({ store }: { store: Store }) {
   useStore(store);
   return (
-    <Modal open={store.ui.boardOpen} onClose={() => store.overlay(null)} className="board" label="Arrivals board">
+    <Modal open={store.ui.boardOpen} onClose={() => store.overlay(null)} className="board" label="What’s new">
       <Board_ store={store} />
     </Modal>
   );

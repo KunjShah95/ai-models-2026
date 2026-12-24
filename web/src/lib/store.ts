@@ -26,6 +26,12 @@ export interface UIState {
   boardOpen: boolean;
   paletteOpen: boolean;
   compareOpen: boolean;
+  /** the "How to read" strip */
+  keyOpen: boolean;
+  /** the opening screen is up; the map waits behind it */
+  stage: boolean;
+  /** the lab being pointed at in the filter panel */
+  focusLab: string | null;
 }
 
 /** What the 3D scene needs from the store; kept narrow so the scene stays decoupled. */
@@ -40,6 +46,7 @@ export interface SceneHandle {
   retheme(): void;
   orbit(delta: number): void;
   resetView(): void;
+  zoomBy(factor: number): void;
   dispose(): void;
 }
 
@@ -79,6 +86,19 @@ function save(key: string, v: Iterable<string>) {
 }
 
 export const COMPARE_MAX = 3;
+/** Phones and small tablets: panels become bottom sheets. Keep in step with styles.css. */
+export const isNarrow = () => innerWidth <= 820;
+/** Wide enough to keep the filter panel docked beside the map. */
+const isRoomy = () => innerWidth >= 1180;
+
+/** Every filter group works the same way: "all" is the resting state, the first pick means "only this",
+    more picks add to it, and removing the last one returns to "all". */
+export function pick<T>(set: Set<T>, key: T, all: readonly T[]): Set<T> {
+  if (set.size === all.length) return new Set([key]);
+  const next = new Set(set);
+  next.has(key) ? next.delete(key) : next.add(key);
+  return next.size ? next : new Set(all);
+}
 
 /** Releases added since the visitor last read the board. A first visit has nothing new. */
 function unseen(): Set<string> {
@@ -91,12 +111,22 @@ function unseen(): Set<string> {
   return new Set(RELEASES.filter((m) => !s.has(m.slug)).map((m) => m.slug));
 }
 
+/** The opening plays once per visit, and never in front of a link to something specific. */
+function opening(): boolean {
+  if (location.hash.length > 1) return false;
+  try {
+    return !sessionStorage.getItem('opened');
+  } catch {
+    return true;
+  }
+}
+
 export class Store {
   saved = new Set((load('saved') || []).filter((s) => BY_SLUG[s]));
   follows = new Set(load('follows') || []);
   compare: string[] = (load('compare') || []).filter((s) => BY_SLUG[s]).slice(0, COMPARE_MAX);
   fresh = unseen();
-  T = 0;
+  T = TODAY;
   ui: UIState;
   filters: Filters = initialFilters();
   scene: SceneHandle | null = null;
@@ -107,12 +137,12 @@ export class Store {
 
   constructor() {
     this.ui = {
-      view: 'ride',
+      view: 'map',
       sel: null,
       playing: false,
       panelOpen: false,
       listOpen: false,
-      filtersOpen: false,
+      filtersOpen: isRoomy(),
       theme: initialTheme(),
       ready: false,
       film: false,
@@ -121,6 +151,9 @@ export class Store {
       boardOpen: false,
       paletteOpen: false,
       compareOpen: false,
+      keyOpen: !isNarrow() && load('key')?.[0] !== 'hidden',
+      stage: opening(),
+      focusLab: null,
     };
   }
 
@@ -167,7 +200,8 @@ export class Store {
   /** Jump to a release from anywhere in the UI, lifting any filter that would hide it. */
   visit(m: Release) {
     if (!this.visible(m)) this.resetFilters();
-    this.patchUI({ boardOpen: false, paletteOpen: false, compareOpen: false, listOpen: false });
+    // Without 3D the list is the whole app, so it stays.
+    this.patchUI({ boardOpen: false, paletteOpen: false, compareOpen: false, listOpen: this.ui.no3d });
     this.stopPlay();
     this.select(m, true);
   }
@@ -213,11 +247,17 @@ export class Store {
     if (!f.access.has(m.access)) return false;
     if (!f.ver.has(m.checked)) return false;
     if (!f.months.has(monthOf(m.day))) return false;
-    if (f.q) {
-      const hay = `${m.name} ${m.maker || ''} ${LABS.find((l) => l.key === m.lab)?.name || ''} ${m.summary} ${(m.capabilities || []).join(' ')} ${m.makes.join(' ')} ${m.access}`.toLowerCase();
-      if (!f.q.split(/\s+/).every((w) => hay.includes(w))) return false;
-    }
-    return true;
+    return !f.q || this.matches(m, f.q);
+  }
+
+  /** Every word appears somewhere in the name, lab, summary, skills or access. */
+  matches(m: Release, q: string): boolean {
+    const hay = `${m.name} ${m.maker || ''} ${LABS.find((l) => l.key === m.lab)?.name || ''} ${m.summary} ${(m.capabilities || []).join(' ')} ${m.makes.join(' ')} ${m.access}`.toLowerCase();
+    return q.toLowerCase().split(/\s+/).every((w) => hay.includes(w));
+  }
+
+  countMatching(q: string): number {
+    return RELEASES.filter((m) => this.matches(m, q)).length;
   }
 
   activeFilterCount(): number {
@@ -244,6 +284,21 @@ export class Store {
     this.scene?.onFilter();
     this.notify();
     this.scene?.wake();
+  }
+
+  setKeyOpen(open: boolean) {
+    if (!isNarrow()) save('key', [open ? 'shown' : 'hidden']);
+    this.patchUI({ keyOpen: open });
+  }
+
+  focusLab(lab: string | null) {
+    if (this.ui.focusLab === lab) return;
+    this.patchUI({ focusLab: lab });
+    this.scene?.wake();
+  }
+
+  visibleCount(): number {
+    return RELEASES.filter((m) => this.visible(m)).length;
   }
 
   setView(v: View) {
@@ -274,7 +329,7 @@ export class Store {
   select(m: Release, fly = true) {
     this.setSelection(m, { fly, openPanel: true });
     this.dismissHint();
-    if (innerWidth <= 820 && this.ui.filtersOpen) this.patchUI({ filtersOpen: false });
+    if (isNarrow() && this.ui.filtersOpen) this.patchUI({ filtersOpen: false });
   }
 
   closePanel() {
@@ -294,6 +349,7 @@ export class Store {
   togglePlay() {
     const next = !this.ui.playing;
     if (next) {
+      this.setListOpen(false);
       if (this.T >= TODAY - 1) this.setT(0);
       if (this.ui.view !== 'ride') this.setView('ride');
       this.closePanel();
@@ -305,25 +361,22 @@ export class Store {
     if (this.ui.playing) this.setPlaying(false);
   }
 
-  toggleList() {
-    const open = !this.ui.listOpen;
-    this.patchUI({ listOpen: open });
-    if (open && this.ui.panelOpen) this.patchUI({ panelOpen: false });
-    if (open && innerWidth <= 820 && this.ui.filtersOpen) this.patchUI({ filtersOpen: false });
-  }
-
   toggleFilters() {
-    const open = !this.ui.filtersOpen;
-    this.patchUI({ filtersOpen: open });
-    if (open && innerWidth <= 820 && this.ui.panelOpen) this.patchUI({ panelOpen: false });
+    this.setFiltersOpen(!this.ui.filtersOpen);
   }
 
   setFiltersOpen(open: boolean) {
-    if (this.ui.filtersOpen !== open) this.patchUI({ filtersOpen: open });
+    if (this.ui.filtersOpen === open) return;
+    this.patchUI({ filtersOpen: open, focusLab: null, ...(open && isNarrow() ? { keyOpen: false } : null) });
+    // One sheet at a time on a phone.
+    if (open && isNarrow()) this.closePanel();
   }
 
   setListOpen(open: boolean) {
-    if (this.ui.listOpen !== open) this.patchUI({ listOpen: open });
+    if (this.ui.listOpen === open || this.ui.no3d) return;
+    this.stopPlay();
+    this.patchUI({ listOpen: open });
+    this.writeHash();
   }
 
   setTheme(t: 'light' | 'dark') {
@@ -338,6 +391,24 @@ export class Store {
 
   toggleTheme() {
     this.setTheme(this.ui.theme === 'dark' ? 'light' : 'dark');
+  }
+
+  endStage() {
+    try {
+      sessionStorage.setItem('opened', '1');
+    } catch {
+      /* private mode */
+    }
+    this.patchUI({ stage: false });
+    this.scene?.wake();
+  }
+
+  openStage() {
+    this.stopPlay();
+    this.setListOpen(false);
+    this.closePanel();
+    this.setView('map');
+    this.patchUI({ stage: true });
   }
 
   setReady() {
@@ -366,10 +437,11 @@ export class Store {
     if (this.ui.hintVisible) this.patchUI({ hintVisible: false });
   }
 
-  /* ---- shareable links: #model, #map, #ring, #map-model ---- */
+  /* ---- shareable links: #model, #ride, #ring, #list, #ride-model ---- */
   hashFor(): string {
     const s = this.ui.sel ? this.ui.sel.slug : '';
-    return this.ui.view === 'ride' ? s : this.ui.view + (s ? `-${s}` : '');
+    const v = this.ui.listOpen && !this.ui.no3d ? 'list' : this.ui.view;
+    return v === 'map' ? s : v + (s ? `-${s}` : '');
   }
 
   writeHash() {
@@ -389,12 +461,14 @@ export class Store {
     const h = location.hash.slice(1).toLowerCase();
     if (fromEvent && h === this.lastHash) return;
     this.lastHash = h;
-    const vm = /^(ride|map|ring)(?:-(.+))?$/.exec(h);
-    const view = (vm ? vm[1] : 'ride') as View;
+    const vm = /^(ride|map|ring|list)(?:-(.+))?$/.exec(h);
+    const list = vm?.[1] === 'list';
+    const view = (vm && !list ? vm[1] : 'map') as View;
     const m = BY_SLUG[vm ? vm[2] || '' : h] || null;
     if (h && !vm && !m) return;
     this.hashBusy = true;
     if (view !== this.ui.view) this.setView(view);
+    if (list !== this.ui.listOpen) this.setListOpen(list);
     if (m) {
       if (m !== this.ui.sel) {
         this.stopPlay();
@@ -430,10 +504,6 @@ export class Store {
     }
     this.stopPlay();
     this.select(vis[i], true);
-  }
-
-  countReleases(): number {
-    return RELEASES.length;
   }
 }
 

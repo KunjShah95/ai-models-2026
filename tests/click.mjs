@@ -1,21 +1,43 @@
-import chromium from '@sparticuz/chromium';
-import puppeteer from 'puppeteer-core';
-import fs from 'fs';
-const three = fs.readFileSync('node_modules/three/build/three.min.js');
-const html = fs.readFileSync(new URL('../index.html', import.meta.url));
-const b = await puppeteer.launch({ executablePath: await chromium.executablePath(), args:[...chromium.args,'--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'], headless:'shell' });
-const p = await b.newPage(); await p.setViewport({width:1440,height:900});
-await p.setRequestInterception(true);
-p.on('request', r=>{ const u=r.url(); if (u==='https://app.test/') return r.respond({status:200, contentType:'text/html', body:html}); if (u.includes('three.min.js')) return r.respond({status:200, contentType:'application/javascript', body:three}); if (u.includes('fonts.g')) return r.abort(); r.continue(); });
-await p.goto('https://app.test/'); await p.waitForFunction('window.__ready===true'); await new Promise(r=>setTimeout(r,4500));
-await p.mouse.move(748,462); await new Promise(r=>setTimeout(r,300));
-console.log('tip:', await p.$eval('#tip', e=>e.classList.contains('on')+' '+e.textContent));
-await p.mouse.click(748,462); await new Promise(r=>setTimeout(r,800));
-console.log('panel:', await p.$eval('#pname', e=>e.textContent), await p.$eval('#panel', e=>e.className));
-// filter test
-await p.click('#filtersBtn'); await p.type('#q','open'); await new Promise(r=>setTimeout(r,400));
-await p.click('#openOnly'); await new Promise(r=>setTimeout(r,1200));
-console.log('ticks off:', await p.$$eval('.ticks i.off', e=>e.length));
-await p.click('[data-view="map"]'); await new Promise(r=>setTimeout(r,2500));
-await p.screenshot({path:'shots/filtered-map.png'});
+// The opening, picking a stop, filters and the keyboard.
+import { check, launch, open, sleep } from './page.mjs';
+const b = await launch();
+async function opening() {
+  const p = await open(b);
+  check('opening is shown first', await p.locator('#stage').count(), 1);
+  check('the app behind it is inert', await p.evaluate(() => document.querySelector('.shell').inert));
+  check('headline is readable text', await p.locator('#stage h2').getAttribute('aria-label'), 'Every AI model released in 2026');
+  await p.keyboard.press('Escape');
+  await p.waitForSelector('#stage', { state: 'detached', timeout: 30000 });
+  check('Escape leaves it', await p.evaluate(() => document.querySelector('.shell').inert), false);
+  await p.reload(); await p.waitForFunction('window.__ready===true');
+  check('it shows once per visit', await p.locator('#stage').count(), 0);
+  const q = await open(b);
+  const name = await q.evaluate(() => { const d = document.querySelector('.deps button'); d.click(); return d.getAttribute('aria-label').split(',')[0]; });
+  await q.waitForSelector('#panel:not(.closed)', { timeout: 30000 });
+  check('a departure opens its model', await q.textContent('#pname'), name);
+  check('no errors', [...p.errs, ...q.errs], []);
+}
+async function using() {
+  const p = await open(b, '#map');
+  await sleep(6000);
+  let tip = '';
+  for (let y = 170; y < 560 && !tip; y += 9) for (let x = 560; x < 700 && !tip; x += 14) {
+    await p.mouse.move(x, y);
+    tip = await p.evaluate(() => { const t = document.getElementById('tip'); return t.classList.contains('on') ? t.textContent : ''; });
+    if (tip) await p.mouse.click(x, y);
+  }
+  check('pointing at a stop names it', tip, Boolean);
+  await p.waitForSelector('#panel:not(.closed)');
+  check('clicking it opens it', tip.includes(await p.textContent('#pname')));
+  await p.keyboard.press('ArrowRight'); await sleep(300);
+  check('arrow steps to the next', tip.includes(await p.textContent('#pname')), false);
+  await p.keyboard.press('Escape'); await sleep(300);
+  check('Escape closes it', await p.locator('#panel.closed').count(), 1);
+  await p.evaluate(() => document.querySelector('[data-acc=open-weights]').click()); await sleep(300);
+  check('filtering counts', await p.textContent('.stagebar'), (t) => t.includes('29'));
+  await p.keyboard.press('/'); await p.keyboard.type('kimi');
+  check('search finds', await p.textContent('#pal-list'), (t) => t.includes('Kimi K3'));
+  check('no errors', p.errs, []);
+}
+await Promise.all([opening(), using()]);
 await b.close();
