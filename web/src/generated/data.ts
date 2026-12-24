@@ -3245,7 +3245,8 @@ export const MODELS: Model[] = [
   "lab": "others",
   "maker": "Meituan",
   "date": "2026-11-02",
-  "access": "closed",
+  "access": "open-source",
+  "license": "MIT",
   "makes": [
    "text",
    "code"
@@ -3253,6 +3254,7 @@ export const MODELS: Model[] = [
   "tier": 1,
   "summary": "1.6T natively multimodal agent model with about 48B active parameters.",
   "capabilities": [
+   "Weights released in December under MIT",
    "Images read as discrete tokens",
    "Long-horizon agent and visual coding",
    "Works in Claude Code and Codex"
@@ -4019,5 +4021,141 @@ export const MODELS: Model[] = [
   ],
   "source": "SiliconANGLE",
   "checked": "reference"
+ },
+ {
+  "name": "IBM Granite Switch 4.2 8B Preview",
+  "lab": "others",
+  "maker": "IBM",
+  "date": "2026-12-17",
+  "makes": [
+   "text"
+  ],
+  "access": "open-source",
+  "license": "Apache 2.0",
+  "tier": 3,
+  "summary": "One checkpoint that writes text, judges safety and routes requests.",
+  "capabilities": [
+   "8B Granite 4.2 base with 128K context",
+   "One adapter and eleven activation probes"
+  ],
+  "context": "128K",
+  "source": "hotrank.ai",
+  "checked": "reference"
+ },
+ {
+  "name": "Prime Intellect INTELLECT-5-mini",
+  "lab": "others",
+  "maker": "Prime Intellect",
+  "date": "2026-12-22",
+  "makes": [
+   "text"
+  ],
+  "access": "closed",
+  "tier": 3,
+  "summary": "Base model pretrained from scratch in five and a half days; weights not yet released.",
+  "capabilities": [
+   "87B total, 3.6B active",
+   "5.5T training tokens"
+  ],
+  "source": "primeintellect.ai",
+  "checked": "official"
+ },
+ {
+  "name": "Loyal Puli 30B",
+  "lab": "others",
+  "maker": "Loyal",
+  "date": "2026-12-22",
+  "makes": [
+   "text"
+  ],
+  "access": "open-weights",
+  "license": "No Anthropic License v1.0",
+  "tier": 3,
+  "summary": "Ternary compression of Muse Glimmer 30B that runs on a base MacBook Air.",
+  "capabilities": [
+   "6.9 GB download",
+   "131K context with tool calling"
+  ],
+  "context": "131K",
+  "source": "OfficeChai",
+  "checked": "reference"
+ },
+ {
+  "name": "Neuphonic NeuTTS Mini 1",
+  "lab": "others",
+  "maker": "Neuphonic",
+  "date": "2026-12-22",
+  "makes": [
+   "audio"
+  ],
+  "access": "open-weights",
+  "license": "NeuTTS Open License 1.1",
+  "tier": 3,
+  "summary": "Small text-to-speech model that runs fully on phones and laptops.",
+  "capabilities": [
+   "Nine languages",
+   "22 built-in voices and on-device cloning",
+   "80 MB download"
+  ],
+  "source": "github.com",
+  "checked": "official"
+ },
+ {
+  "name": "Picsart Firegoat 1.0",
+  "lab": "others",
+  "maker": "Picsart",
+  "date": "2026-12-23",
+  "makes": [
+   "video"
+  ],
+  "access": "closed",
+  "tier": 3,
+  "summary": "Picsart's own video model, in standard and Turbo versions, with sound.",
+  "capabilities": [
+   "5 to 15 second clips",
+   "480p to 1080p",
+   "Up to 15 reference files"
+  ],
+  "source": "picsart.com",
+  "checked": "official"
+ },
+ {
+  "name": "SenseNova-Decision-4B",
+  "lab": "others",
+  "maker": "SenseTime",
+  "date": "2026-12-23",
+  "makes": [
+   "text"
+  ],
+  "access": "open-source",
+  "license": "Apache 2.0",
+  "tier": 3,
+  "summary": "4B multimodal model that returns structured decisions instead of prose.",
+  "capabilities": [
+   "Text, image and video input",
+   "256K context"
+  ],
+  "context": "256K",
+  "source": "Hugging Face card",
+  "checked": "official"
+ },
+ {
+  "name": "MiniCPM-o 5.5",
+  "lab": "others",
+  "maker": "ModelBest",
+  "date": "2026-12-23",
+  "makes": [
+   "audio",
+   "text"
+  ],
+  "access": "closed",
+  "tier": 3,
+  "summary": "Full-duplex agent that listens, watches and speaks while calling tools; API first, weights to follow.",
+  "capabilities": [
+   "35B total, about 3B active",
+   "Tool calls during live speech"
+  ],
+  "source": "github.com",
+  "checked": "official"
  }
 ];
