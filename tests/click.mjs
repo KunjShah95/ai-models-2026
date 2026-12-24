@@ -1,5 +1,10 @@
 // The opening, picking a stop, filters and the keyboard.
+import fs from 'node:fs';
 import { check, launch, open, sleep } from './page.mjs';
+
+globalThis.window = {};
+(0, eval)(fs.readFileSync(new URL('../src/data.js', import.meta.url), 'utf8'));
+const openWeights = window.MODELS.filter((m) => m.access === 'open-weights').length;
 const b = await launch();
 async function opening() {
   const p = await open(b);
@@ -34,7 +39,7 @@ async function using() {
   await p.keyboard.press('Escape'); await sleep(300);
   check('Escape closes it', await p.locator('#panel.closed').count(), 1);
   await p.evaluate(() => document.querySelector('[data-acc=open-weights]').click()); await sleep(300);
-  check('filtering counts', await p.textContent('.stagebar'), (t) => t.includes('29'));
+  check('filtering counts', await p.textContent('.stagebar'), (t) => t.includes(String(openWeights)));
   await p.keyboard.press('/'); await p.keyboard.type('kimi');
   check('search finds', await p.textContent('#pal-list'), (t) => t.includes('Kimi K3'));
   check('no errors', p.errs, []);

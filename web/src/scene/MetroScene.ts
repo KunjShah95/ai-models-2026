@@ -18,6 +18,7 @@ interface SceneDeps {
 interface Station {
   m: Release;
   lab: (typeof LABS)[number];
+  lane: number;
   shape: string;
   s: number;
   ph: number;
@@ -58,6 +59,7 @@ interface Label {
 
 interface Line {
   lab: (typeof LABS)[number];
+  lane: number;
   ts: number[];
   geo: THREE.BufferGeometry;
   P: Float32Array;
@@ -156,11 +158,13 @@ export class MetroScene implements SceneHandle {
 
     /* layout */
     const DX = 1.6, HUB = -70, LANE = 14, NL = LABS.length, R0 = 215;
+    // "Other labs" is a yard, not one line: YARD tracks half a lane apart, so its many stops do not pile up.
+    const YARD = 5, TRACK = 0.5, SPAN = NL - 1 + (YARD - 1) * TRACK;
     const RING_ARC = 0.87; // the ring stays open at the top left, where the lab names sit
     // S spreads the lanes: 1 in the ride, wider on the flat map and the ring so names and stops have room.
     // A is how flat the drawing is: 0 is the 3D ride, 1 is a diagram seen from above.
     let S = 1, A = 0;
-    const laneOff = (i: number) => (i - (NL - 1) / 2) * LANE * S;
+    const laneOff = (i: number) => (i - SPAN / 2) * LANE * S;
     const lin = (t: number, off: number, out: THREE.Vector3) => out.set((t - 174) * DX, 0, off);
     const ringP = (t: number, off: number, out: THREE.Vector3) => {
       const tt = t < 0 ? t * 0.12 : t;
@@ -274,7 +278,9 @@ export class MetroScene implements SceneHandle {
     /* lab lines as ribbons */
     const lines: Line[] = [];
     const W = 1.5, STEP = 1.5;
-    LABS.forEach((l) => {
+    // The first NL entries are the labs in order; the yard's extra tracks follow.
+    const tracks = [...LABS.map((l, lane) => ({ l, lane })), ...LABS.flatMap((l, lane) => (l.dashed ? Array.from({ length: YARD - 1 }, (_, i) => ({ l, lane: lane + (i + 1) * TRACK })) : []))];
+    tracks.forEach(({ l, lane }) => {
       const ms = BY_DATE.filter((m) => m.lab === l.key);
       const end = Math.min(TODAY + 4, Math.max(...ms.map((m) => m.day)) + 4);
       const ts: number[] = [];
@@ -322,7 +328,7 @@ export class MetroScene implements SceneHandle {
       gmesh.renderOrder = 2;
       gmesh.frustumCulled = false;
       scene.add(gmesh);
-      lines.push({ lab: l, ts, geo, P, mat, mesh, cap, end, n, op: 1, opT: 1, ggeo, G, gmat });
+      lines.push({ lab: l, lane, ts, geo, P, mat, mesh, cap, end, n, op: 1, opT: 1, ggeo, G, gmat });
     });
 
     const tmp = new THREE.Vector3(), tmp2 = new THREE.Vector3(), tmp3 = new THREE.Vector3();
@@ -330,13 +336,13 @@ export class MetroScene implements SceneHandle {
     function layoutLine(L: Line) {
       const { ts, P } = L, n = ts.length, y = 0.25;
       for (let i = 0; i < n; i++) {
-        pos(LAB_POS[L.lab.key], ts[i], tmp);
-        pos(LAB_POS[L.lab.key], ts[Math.min(n - 1, i + 1)], tmp2);
-        pos(LAB_POS[L.lab.key], ts[Math.max(0, i - 1)], tmp3);
+        pos(L.lane, ts[i], tmp);
+        pos(L.lane, ts[Math.min(n - 1, i + 1)], tmp2);
+        pos(L.lane, ts[Math.max(0, i - 1)], tmp3);
         let dx = tmp2.x - tmp3.x, dz = tmp2.z - tmp3.z;
         const len = Math.hypot(dx, dz) || 1;
         dx /= len; dz /= len;
-        const nx = -dz * W, nz = dx * W;
+        const w = L.lab.dashed ? W * 0.45 : W, nx = -dz * w, nz = dx * w;
         P[i * 6] = tmp.x + nx; P[i * 6 + 1] = y; P[i * 6 + 2] = tmp.z + nz;
         P[i * 6 + 3] = tmp.x - nx; P[i * 6 + 4] = y; P[i * 6 + 5] = tmp.z - nz;
         const G = L.G, gx = nx * 4.2, gz = nz * 4.2;
@@ -346,8 +352,8 @@ export class MetroScene implements SceneHandle {
       L.geo.attributes.position.needsUpdate = true;
       L.geo.computeBoundingSphere();
       L.ggeo.attributes.position.needsUpdate = true;
-      pos(LAB_POS[L.lab.key], L.end, tmp);
-      pos(LAB_POS[L.lab.key], L.end - 1, tmp2);
+      pos(L.lane, L.end, tmp);
+      pos(L.lane, L.end - 1, tmp2);
       L.cap.position.set(tmp.x, 0.4, tmp.z);
       L.cap.rotation.y = -Math.atan2(tmp.z - tmp2.z, tmp.x - tmp2.x);
     }
@@ -429,7 +435,7 @@ export class MetroScene implements SceneHandle {
     const mMat = new THREE.LineBasicMaterial({ color: TC.muted, transparent: true, opacity: 0.55 });
     const mLines = new THREE.LineSegments(mGeo, mMat);
     scene.add(mLines);
-    const edge = () => laneOff(NL - 1) + 12;
+    const edge = () => laneOff(SPAN) + 12;
     let mOff = -(edge() + 16);
 
     function layoutMonths() {
@@ -500,13 +506,33 @@ export class MetroScene implements SceneHandle {
     BY_DATE.forEach((m) => {
       const lab = LAB_BY_KEY[m.lab];
       const st: Station = {
-        m, lab, shape: GEO[m.makes[0]] ? m.makes[0] : 'text', s: SIZE[m.tier] || 2.3,
+        m, lab, lane: LAB_POS[lab.key], shape: GEO[m.makes[0]] ? m.makes[0] : 'text', s: SIZE[m.tier] || 2.3,
         ph: m.tier === 1 ? 13 + (m.id % 3) * 4 : 0, col: new THREE.Color(labColor(lab)),
         base: new THREE.Vector3(), sc: 0, lift: 0, label: null, vis: 1, visT: 1, labA: 1,
         pop: reduce ? 1 : 0, hover: 0, hoverT: 0, sel: 0, selT: 0, em: 1, phase: Math.random() * 6.28,
       };
       stations.push(st);
       stationOf.set(m, st);
+    });
+    // Where a stop sits across its line. Yard stops take the track with the most room;
+    // elsewhere two stops on one day straddle the line, like an interchange.
+    LABS.forEach((l, lane) => {
+      const list = stations.filter((st) => st.lab === l);
+      if (l.dashed) {
+        const free = new Array(YARD).fill(-1e9);
+        list.forEach((st) => {
+          const half = (st.s * PART.outer.sx) / DX;
+          let row = free.findIndex((x) => x <= st.m.day - half);
+          if (row < 0) row = free.indexOf(Math.min(...free));
+          st.lane = lane + row * TRACK;
+          free[row] = st.m.day + half;
+        });
+      } else {
+        list.forEach((st) => {
+          const day = list.filter((o) => o.m.day === st.m.day);
+          if (day.length > 1) st.lane = lane + (day.indexOf(st) / (day.length - 1) - 0.5) * 0.46;
+        });
+      }
     });
 
     const rimMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
@@ -544,7 +570,7 @@ export class MetroScene implements SceneHandle {
 
     function layoutStations() {
       stations.forEach((st, i) => {
-        pos(LAB_POS[st.lab.key], st.m.day, st.base);
+        pos(st.lane, st.m.day, st.base);
         _m4.compose(_p.set(st.base.x, 2, st.base.z), _q, _s.set(st.s, 1, st.s));
         hitIM.setMatrixAt(i, _m4);
       });
@@ -822,7 +848,7 @@ export class MetroScene implements SceneHandle {
       const lanes = isTall()
         ? ((f.w - TALL_AXIS - TALL_EDGE) / (canvas.clientHeight - 248)) * (MAP_X1 - MAP_X0)
         : ((canvas.clientHeight - 124 - 104 - (store.ui.keyOpen ? 56 : 12)) / (f.w + f.r)) * (MAP_X1 - MAP_X0) - 2 * (12 + MAP_PAD);
-      return Math.max(1, Math.min(2.4, lanes / ((NL - 1) * LANE)));
+      return Math.max(1, Math.min(2.4, lanes / (SPAN * LANE)));
     }
 
     function viewGoal() {
@@ -861,7 +887,7 @@ export class MetroScene implements SceneHandle {
         } else {
           // Straight down, like a printed line diagram: every lab is a level row and every date a column.
           const f = freeRect(), x = MAP_X1 - MAP_X0, z = 2 * (edge() + MAP_PAD);
-          const zoom = tall ? Math.min((f.w - TALL_AXIS - TALL_EDGE) / (2 * laneOff(NL - 1)), f.h / x) : Math.min(f.w / x, f.h / z);
+          const zoom = tall ? Math.min((f.w - TALL_AXIS - TALL_EDGE) / (2 * laneOff(SPAN)), f.h / x) : Math.min(f.w / x, f.h / z);
           goal.target.set((MAP_X0 + MAP_X1) / 2, 0, tall ? -(TALL_AXIS - TALL_EDGE) / 2 / zoom : -MAP_PAD / 3);
           goal.yaw = tall ? Math.PI / 2 : 0;
           goal.pitch = 1.54;
@@ -909,7 +935,7 @@ export class MetroScene implements SceneHandle {
       hub.position.set(tmp.x, 0.8, tmp.z);
       hubRing.position.set(tmp.x, 0.6, tmp.z);
       labLabels.forEach((o, i) => {
-        pos(i, -5, tmp);
+        pos(LABS[i].dashed ? (i + SPAN) / 2 : i, -5, tmp); // the yard's name sits at its middle track
         o.sprite.center.set(1, 0.5);
         o.sprite.position.set(tmp.x, 3.2, tmp.z);
       });
@@ -1277,7 +1303,7 @@ export class MetroScene implements SceneHandle {
         cue(a, b, 'chapter', [['div', 'h', name], ['div', 'n', `${monthN(mo)} releases`]]));
       cue(13.4, 16, 'lower r', [['div', 'k', 'February 12'], ['h2', 'h', 'Five releases in one day.'], ['p', 's', 'GLM-5, Seedance 2.0, MiniMax M2.5, GPT-5.3-Codex-Spark, Gemini 3 Deep Think.']], labC('zai'));
       cue(19, 23.4, 'lower r', [['div', 'k', 'April 23 and 24'], ['h2', 'h', 'Two flagships, a day apart.'], ['p', 's', 'OpenAI ships GPT-5.5. DeepSeek answers with V4 Pro and Flash, open source.']], labC('deepseek'));
-      cue(24.2, 28.4, 'lower r', [['div', 'k', 'July 15 and 16'], ['h2', 'h', 'Open weights keep coming.'], ['p', 's', "Thinking Machines Inkling, then Moonshot's Kimi K3: two open models in two days."]], labC('moonshot'));
+      cue(24.2, 28.4, 'lower r', [['div', 'k', 'July 15 and 16'], ['h2', 'h', 'Open weights keep coming.'], ['p', 's', "Thinking Machines Inkling, then Moonshot's Kimi K3: two big open models in two days."]], labC('moonshot'));
       cue(28.8, 31.2, 'lower r', [['div', 'k', 'September 3'], ['h2', 'h', 'GPT-6 Astra.'], ['p', 's', 'A new generation on the OpenAI line.']], labC('openai'));
       cue(33.4, 36.2, 'lower r', [['div', 'k', 'The busiest month'], ['h2', 'h', `December: ${monthN(11)} releases.`], ['p', 's', 'GPT-6.3 Astra, MiniMax M4, Nano Banana 3 and Claude Opus 5.6 among them.']], labC('anthropic'));
       cue(37, 43.4, 'lower', [['div', 'k', 'Pull back'], ['h2', 'h', 'And the year becomes a map.'], ['p', 's', `${LABS.length} lines, ${labsN} labs, ${N} stops, January to December.`]]);
@@ -1656,7 +1682,7 @@ export class MetroScene implements SceneHandle {
         L.gmat.uniforms.uStrength.value = store.ui.film ? FXC().line : lead === L.lab.key ? 1 : FXC().line * (1 - 0.3 * A);
       });
       motes.visible = A < 0.98;
-      const mo = store.ui.film ? (store.ui.view === 'ride' ? -(edge() + 16) : edge() + 26) : store.ui.view === 'ring' ? edge() + 12 : isTall() && store.ui.view === 'map' ? -(laneOff(NL - 1) + (TALL_AXIS / 2 + 3) / zoomPx) : -(edge() + (store.ui.view === 'map' ? Math.max(14, 44 / zoomPx) : 14));
+      const mo = store.ui.film ? (store.ui.view === 'ride' ? -(edge() + 16) : edge() + 26) : store.ui.view === 'ring' ? edge() + 12 : isTall() && store.ui.view === 'map' ? -(laneOff(SPAN) + (TALL_AXIS / 2 + 3) / zoomPx) : -(edge() + (store.ui.view === 'map' ? Math.max(14, 44 / zoomPx) : 14));
       const monthGap = (monthLabels[8].sprite.position.x - monthLabels[7].sprite.position.x) * zoomPx;
       setMonthText(!store.ui.film && ((store.ui.view === 'map' && A > 0.9 && (isTall() || monthGap < 88)) || (narrowNow && store.ui.view === 'ring')));
       if (mo !== mOff) { busy = true; mOff = approach(mOff, mo, reduce ? 1 : Math.min(1, dt * 5), 0.01); layoutMonths(); }
@@ -1718,8 +1744,8 @@ export class MetroScene implements SceneHandle {
         const L = tr.L;
         tr.u = (tr.u + adt * tr.speed * (store.ui.playing ? 2 : 1)) % 1;
         const t = HUB + (L.end - HUB) * tr.u;
-        pos(LAB_POS[L.lab.key], t, tmp);
-        pos(LAB_POS[L.lab.key], t + 1, tmp2);
+        pos(L.lane, t, tmp);
+        pos(L.lane, t + 1, tmp2);
         tr.car.position.set(tmp.x, 0.2, tmp.z);
         tr.car.rotation.y = -Math.atan2(tmp2.z - tmp.z, tmp2.x - tmp.x);
         tr.car.visible = reveal > t && L.op > 0.5 && (store.ui.film || (store.ui.view === 'ride' && store.filters.months.size === 12));
