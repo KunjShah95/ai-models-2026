@@ -44,7 +44,7 @@ function ViewTabs({ store }: { store: Store }) {
           }}
         >
           <Icon />
-          {name}
+          <span>{name}</span>
         </button>
       ))}
     </nav>

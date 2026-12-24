@@ -28,6 +28,8 @@ export interface UIState {
   compareOpen: boolean;
   /** the map names every release, not only the big ones */
   mapAll: boolean;
+  /** the list runs by month or by lab */
+  listBy: 'date' | 'lab';
   /** the "How to read" strip */
   keyOpen: boolean;
   /** the opening screen is up; the map waits behind it */
@@ -90,6 +92,8 @@ function save(key: string, v: Iterable<string>) {
 export const COMPARE_MAX = 3;
 /** Phones and small tablets: panels become bottom sheets. Keep in step with styles.css. */
 export const isNarrow = () => innerWidth <= 820;
+/** Smooth scrolling, unless the visitor asked for less motion. */
+export const glide = (): ScrollBehavior => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
 
 /** Every filter group works the same way: "all" is the resting state, the first pick means "only this",
     more picks add to it, and removing the last one returns to "all". */
@@ -152,6 +156,7 @@ export class Store {
       paletteOpen: false,
       compareOpen: false,
       mapAll: false,
+      listBy: 'date',
       keyOpen: !isNarrow() && load('key')?.[0] !== 'hidden',
       stage: opening(),
       focusLab: null,
@@ -256,9 +261,14 @@ export class Store {
     return q.toLowerCase().split(/\s+/).every((w) => hay.includes(w));
   }
 
-  /** The line map is on screen, so the 3D scene behind it can rest. */
+  /** The line map is on screen. */
   mapShown(): boolean {
     return this.ui.view === 'map' && !this.ui.listOpen && !this.ui.film;
+  }
+
+  /** The map or the list covers the screen, so the 3D scene behind it can rest. */
+  sceneHidden(): boolean {
+    return !this.ui.film && (this.ui.listOpen || this.ui.view === 'map');
   }
 
   countMatching(q: string): number {

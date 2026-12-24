@@ -7,7 +7,8 @@ An interactive map of AI model releases from January 1 to December 24, 2026, dra
 - **Four views**: the **Map** (the default), the **3D ride**, the **Year ring** and the **List**
 - **415 releases from 62 labs**, each marked closed (242), open weights (59) or open source (114), with its licence
 - Filters for lab, what the model makes, access and how each release was checked, plus fuzzy search
-- The list opens with the year at a glance (busiest months, most active labs, how many you can download, what they make); every part of it filters the list
+- **A list to scan**: one long line of stops, newest first, grouped by month or by lab, with a find box, quick filters and an index that shows where you are
+- On a phone the four views sit under the thumb, panels are sheets, and the controls are at least 44 px tall
 - A station card for every stop: summary, capabilities, reported scores, price, context, licence, source and verification
 - Shareable links: `#gpt-5-5` opens a model; `#map`, `#ride`, `#ring` or `#list` opens a view, `#ring-kimi-k2-5` does both
 - Renders only while something moves, so it sits idle at zero frames
