@@ -142,10 +142,27 @@ export const MODELS: Model[] = [
   "checked": "trackers"
  },
  {
+  "name": "gpt-realtime-1.5 and gpt-audio-1.5",
+  "lab": "openai",
+  "date": "2026-02-23",
+  "access": "closed",
+  "makes": [
+   "audio"
+  ],
+  "tier": 3,
+  "summary": "Voice agent model update, with an audio-in, audio-out sibling for chat.",
+  "capabilities": [
+   "Speech to speech",
+   "Takes image input"
+  ],
+  "context": "32K to 128K",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
   "name": "GPT-5.3 Instant",
   "lab": "openai",
   "date": "2026-03-03",
-  "monthOnly": true,
   "access": "closed",
   "makes": [
    "text"
@@ -155,8 +172,8 @@ export const MODELS: Model[] = [
   "capabilities": [
    "Faster default chat"
   ],
-  "source": "Release trackers",
-  "checked": "trackers"
+  "source": "theaiengineering.com",
+  "checked": "reference"
  },
  {
   "name": "GPT-5.4",
@@ -204,6 +221,23 @@ export const MODELS: Model[] = [
   "checked": "reference"
  },
  {
+  "name": "GPT-Rosalind",
+  "lab": "openai",
+  "date": "2026-04-16",
+  "access": "closed",
+  "makes": [
+   "text"
+  ],
+  "tier": 3,
+  "summary": "First of OpenAI's life sciences models, for vetted organisations only.",
+  "capabilities": [
+   "Biology and drug discovery",
+   "Trusted access program"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
   "name": "ChatGPT Images 2.0",
   "lab": "openai",
   "date": "2026-04-21",
@@ -230,6 +264,25 @@ export const MODELS: Model[] = [
   ],
   "source": "openai.com",
   "checked": "official"
+ },
+ {
+  "name": "OpenAI Privacy Filter",
+  "lab": "openai",
+  "date": "2026-04-22",
+  "access": "open-source",
+  "license": "Apache 2.0",
+  "makes": [
+   "text"
+  ],
+  "tier": 3,
+  "summary": "Small open model that finds and masks personal data, and can run locally.",
+  "capabilities": [
+   "1.5B total, 50M active",
+   "Eight privacy categories"
+  ],
+  "context": "128K",
+  "source": "theaiengineering.com",
+  "checked": "reference"
  },
  {
   "name": "GPT-5.5",
@@ -261,6 +314,94 @@ export const MODELS: Model[] = [
    ]
   ],
   "source": "Wikipedia",
+  "checked": "reference"
+ },
+ {
+  "name": "GPT-5.5 Instant",
+  "lab": "openai",
+  "date": "2026-05-05",
+  "access": "closed",
+  "makes": [
+   "text"
+  ],
+  "tier": 2,
+  "summary": "Became the default ChatGPT model for everyone.",
+  "capabilities": [
+   "Fewer factual errors",
+   "Shorter, clearer answers",
+   "API name chat-latest"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "GPT-Realtime-2, Translate and Whisper",
+  "lab": "openai",
+  "date": "2026-05-07",
+  "access": "closed",
+  "makes": [
+   "audio"
+  ],
+  "tier": 2,
+  "summary": "Live voice with GPT-5-class reasoning, plus streaming translation and transcription.",
+  "capabilities": [
+   "Translates 70+ languages into 13",
+   "Adjustable reasoning effort"
+  ],
+  "context": "128K",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "GPT-Rosalind-5.5",
+  "lab": "openai",
+  "date": "2026-06-03",
+  "access": "closed",
+  "makes": [
+   "text"
+  ],
+  "tier": 3,
+  "summary": "Life sciences model rebuilt on GPT-5.5's coding and tool use.",
+  "capabilities": [
+   "Medicinal chemistry and genomics",
+   "Opened to eligible groups worldwide"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "gpt-realtime-2.1 and mini",
+  "lab": "openai",
+  "date": "2026-07-06",
+  "access": "closed",
+  "makes": [
+   "audio"
+  ],
+  "tier": 3,
+  "summary": "Better with numbers, silence, noise and interruptions, with a cheaper mini.",
+  "capabilities": [
+   "Speech to speech",
+   "Phone calls over SIP"
+  ],
+  "context": "128K",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "GPT-Live-1 and mini",
+  "lab": "openai",
+  "date": "2026-07-08",
+  "access": "closed",
+  "makes": [
+   "audio"
+  ],
+  "tier": 2,
+  "summary": "Voice that listens and speaks at the same time, now behind ChatGPT Voice.",
+  "capabilities": [
+   "Full duplex",
+   "Hands harder questions to a bigger model"
+  ],
+  "source": "theaiengineering.com",
   "checked": "reference"
  },
  {
@@ -298,6 +439,23 @@ export const MODELS: Model[] = [
   ],
   "source": "openai.com",
   "checked": "official"
+ },
+ {
+  "name": "GPT Transcribe and GPT Live Transcribe",
+  "lab": "openai",
+  "date": "2026-07-28",
+  "access": "closed",
+  "makes": [
+   "audio"
+  ],
+  "tier": 3,
+  "summary": "Speech to text for files and for live audio.",
+  "capabilities": [
+   "Context and keyword hints",
+   "Replaces whisper-1"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
  },
  {
   "name": "GPT-5.6 Cyber",
@@ -349,6 +507,23 @@ export const MODELS: Model[] = [
   "checked": "official"
  },
  {
+  "name": "GPT Image 2.5 Sunburst and Flare",
+  "lab": "openai",
+  "date": "2026-09-08",
+  "access": "closed",
+  "makes": [
+   "image"
+  ],
+  "tier": 2,
+  "summary": "Sharper images and more precise edits, at up to half the wait of Images 2.0.",
+  "capabilities": [
+   "Flare for everyday images",
+   "Sunburst for precision editing"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
   "name": "GPT-6 Sol and Luna",
   "lab": "openai",
   "date": "2026-09-22",
@@ -393,6 +568,40 @@ export const MODELS: Model[] = [
   ],
   "source": "openai.com",
   "checked": "official"
+ },
+ {
+  "name": "GPT-6 Instant",
+  "lab": "openai",
+  "date": "2026-10-07",
+  "access": "closed",
+  "makes": [
+   "text"
+  ],
+  "tier": 2,
+  "summary": "GPT-6 for every ChatGPT plan, with answers that mix text, visuals and controls.",
+  "capabilities": [
+   "Intelligent UI",
+   "Starts answering while it keeps thinking"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "GPT-Live-1.1 and Quip",
+  "lab": "openai",
+  "date": "2026-10-15",
+  "access": "closed",
+  "makes": [
+   "audio"
+  ],
+  "tier": 3,
+  "summary": "ChatGPT Voice update with more natural accents.",
+  "capabilities": [
+   "Full duplex",
+   "In the API from Nov 19"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
  },
  {
   "name": "GPT-6.1 Terra",
@@ -478,6 +687,30 @@ export const MODELS: Model[] = [
   "price": "Astra $8 / $40",
   "source": "openai.com",
   "checked": "official"
+ },
+ {
+  "name": "GPT-6.2 in ChatGPT",
+  "lab": "openai",
+  "date": "2026-11-23",
+  "access": "closed",
+  "makes": [
+   "text"
+  ],
+  "tier": 3,
+  "summary": "GPT-6.2 Sol tuned for everyday conversation, in the Chat tab.",
+  "capabilities": [
+   "Image understanding",
+   "Online research",
+   "Price-drop alerts"
+  ],
+  "scores": [
+   [
+    "Image understanding (OpenAI's test)",
+    "71.7%"
+   ]
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
  },
  {
   "name": "GPT-6.2 Cyber",
@@ -773,6 +1006,27 @@ export const MODELS: Model[] = [
   "checked": "reference"
  },
  {
+  "name": "Claude Opus 5.5",
+  "lab": "anthropic",
+  "date": "2026-09-22",
+  "access": "closed",
+  "makes": [
+   "text",
+   "code"
+  ],
+  "tier": 1,
+  "summary": "First Claude 5.5 model, for long coding and office work, using less compute than Opus 5.",
+  "capabilities": [
+   "Always-on adaptive thinking",
+   "128K output tokens",
+   "On AWS, Google Cloud and Azure"
+  ],
+  "price": "$4 / $20",
+  "context": "1M",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
   "name": "Claude Sonnet 5.5",
   "lab": "anthropic",
   "date": "2026-09-28",
@@ -891,6 +1145,60 @@ export const MODELS: Model[] = [
   "checked": "official"
  },
  {
+  "name": "MedGemma 1.5 and MedASR",
+  "lab": "google",
+  "date": "2026-01-13",
+  "access": "open-weights",
+  "license": "Health AI Developer Foundations Terms of Use",
+  "makes": [
+   "text"
+  ],
+  "tier": 3,
+  "summary": "Open medical models: one reads scans, the other takes dictation.",
+  "capabilities": [
+   "3D CT and MRI volumes",
+   "MedGemma 4B, MedASR 105M"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "TranslateGemma",
+  "lab": "google",
+  "date": "2026-01-15",
+  "access": "open-weights",
+  "license": "Gemma Terms of Use",
+  "makes": [
+   "text"
+  ],
+  "tier": 3,
+  "summary": "Open translation models for 55 languages.",
+  "capabilities": [
+   "4B, 12B and 27B sizes",
+   "Translates text inside images"
+  ],
+  "context": "2K",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Genie 3 (Project Genie)",
+  "lab": "google",
+  "date": "2026-01-29",
+  "access": "closed",
+  "makes": [
+   "video"
+  ],
+  "tier": 2,
+  "summary": "Type a place, then walk around it in real time.",
+  "capabilities": [
+   "720p at 24 fps",
+   "Up to 60 seconds per world"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
   "name": "Gemini 3 Deep Think upgrade",
   "lab": "google",
   "date": "2026-02-12",
@@ -905,6 +1213,23 @@ export const MODELS: Model[] = [
   ],
   "source": "Release trackers",
   "checked": "trackers"
+ },
+ {
+  "name": "Lyria 3",
+  "lab": "google",
+  "date": "2026-02-18",
+  "access": "closed",
+  "makes": [
+   "audio"
+  ],
+  "tier": 2,
+  "summary": "Makes 30-second songs with lyrics and cover art in the Gemini app.",
+  "capabilities": [
+   "From text, a photo or a video",
+   "SynthID watermark"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
  },
  {
   "name": "Gemini 3.1 Pro",
@@ -952,6 +1277,24 @@ export const MODELS: Model[] = [
   "checked": "official"
  },
  {
+  "name": "Gemini Embedding 2",
+  "lab": "google",
+  "date": "2026-03-10",
+  "access": "closed",
+  "makes": [
+   "text"
+  ],
+  "tier": 3,
+  "summary": "Google's first embedding model for text, images, video and audio together.",
+  "capabilities": [
+   "Over 100 languages",
+   "3,072 dimensions by default"
+  ],
+  "context": "8K",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
   "name": "Gemini 3.1 Flash Live",
   "lab": "google",
   "date": "2026-03-15",
@@ -967,6 +1310,40 @@ export const MODELS: Model[] = [
   ],
   "source": "Release trackers",
   "checked": "trackers"
+ },
+ {
+  "name": "Lyria 3 Pro",
+  "lab": "google",
+  "date": "2026-03-25",
+  "access": "closed",
+  "makes": [
+   "audio"
+  ],
+  "tier": 3,
+  "summary": "Full songs up to three minutes, with verses, choruses and bridges.",
+  "capabilities": [
+   "Prompt for song structure",
+   "In the Gemini API"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Veo 3.1 Lite",
+  "lab": "google",
+  "date": "2026-03-31",
+  "access": "closed",
+  "makes": [
+   "video"
+  ],
+  "tier": 3,
+  "summary": "The cheapest Veo 3.1, for making many clips.",
+  "capabilities": [
+   "720p or 1080p",
+   "4, 6 or 8 second clips"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
  },
  {
   "name": "Gemma 4",
@@ -997,6 +1374,23 @@ export const MODELS: Model[] = [
   "context": "256K",
   "source": "blog.google",
   "checked": "official"
+ },
+ {
+  "name": "Gemini Robotics-ER 1.6",
+  "lab": "google",
+  "date": "2026-04-14",
+  "access": "closed",
+  "makes": [
+   "text"
+  ],
+  "tier": 3,
+  "summary": "Reasoning model for robots that can read gauges and instruments.",
+  "capabilities": [
+   "Spatial and physical reasoning"
+  ],
+  "context": "128K",
+  "source": "theaiengineering.com",
+  "checked": "reference"
  },
  {
   "name": "Gemini 3.1 Flash TTS",
@@ -1080,6 +1474,77 @@ export const MODELS: Model[] = [
   "checked": "reference"
  },
  {
+  "name": "Gemma 4 12B",
+  "lab": "google",
+  "date": "2026-06-03",
+  "access": "open-source",
+  "license": "Apache 2.0",
+  "makes": [
+   "text"
+  ],
+  "tier": 3,
+  "summary": "Open laptop model that takes images and sound without separate encoders.",
+  "capabilities": [
+   "Runs in 16GB of memory",
+   "Native audio input"
+  ],
+  "context": "256K",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Magenta RealTime 2",
+  "lab": "google",
+  "date": "2026-06-04",
+  "access": "open-source",
+  "license": "CC-BY-4.0",
+  "makes": [
+   "audio"
+  ],
+  "tier": 3,
+  "summary": "Open model for playing music live on a laptop.",
+  "capabilities": [
+   "About 200 ms control delay",
+   "MIDI control"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Gemini 3.5 Live Translate",
+  "lab": "google",
+  "date": "2026-06-09",
+  "access": "closed",
+  "makes": [
+   "audio"
+  ],
+  "tier": 3,
+  "summary": "Near real-time speech translation that keeps the speaker's tone.",
+  "capabilities": [
+   "Detects 70+ languages"
+  ],
+  "context": "128K",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Nano Banana 2 Lite",
+  "lab": "google",
+  "date": "2026-06-30",
+  "access": "closed",
+  "makes": [
+   "image"
+  ],
+  "tier": 3,
+  "summary": "The fastest and cheapest Nano Banana.",
+  "capabilities": [
+   "High-volume image generation and editing"
+  ],
+  "context": "64K",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
   "name": "Gemini 3.6 Flash",
   "lab": "google",
   "date": "2026-07-21",
@@ -1096,6 +1561,58 @@ export const MODELS: Model[] = [
   "checked": "reference"
  },
  {
+  "name": "Gemini 3.5 Flash-Lite",
+  "lab": "google",
+  "date": "2026-07-21",
+  "access": "closed",
+  "makes": [
+   "text"
+  ],
+  "tier": 3,
+  "summary": "Fast, low-cost Gemini for heavy traffic and subagents.",
+  "capabilities": [
+   "High throughput"
+  ],
+  "context": "1M",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Lyria 3.5",
+  "lab": "google",
+  "date": "2026-07-29",
+  "access": "closed",
+  "makes": [
+   "audio"
+  ],
+  "tier": 3,
+  "summary": "More natural melodies and vocals, with control over tempo and length.",
+  "capabilities": [
+   "Stronger lyrics",
+   "In the Gemini API from Sep 3"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Gemini Robotics ER 2",
+  "lab": "google",
+  "date": "2026-07-30",
+  "access": "closed",
+  "makes": [
+   "text"
+  ],
+  "tier": 3,
+  "summary": "Plans a robot's steps and tracks progress from video.",
+  "capabilities": [
+   "Coordinates with other robots",
+   "Function calling"
+  ],
+  "context": "128K",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
   "name": "Gemini 3.7 Flash",
   "lab": "google",
   "date": "2026-08-13",
@@ -1109,6 +1626,24 @@ export const MODELS: Model[] = [
    "Faster Flash"
   ],
   "source": "Wikipedia",
+  "checked": "reference"
+ },
+ {
+  "name": "Gemini 3.5 Transcribe",
+  "lab": "google",
+  "date": "2026-08-26",
+  "access": "closed",
+  "makes": [
+   "audio"
+  ],
+  "tier": 3,
+  "summary": "Speech to text, for recordings and live audio.",
+  "capabilities": [
+   "Speaker labels",
+   "Word timestamps",
+   "Up to 1,000 custom terms"
+  ],
+  "source": "theaiengineering.com",
   "checked": "reference"
  },
  {
@@ -1158,6 +1693,61 @@ export const MODELS: Model[] = [
   ],
   "source": "Release trackers",
   "checked": "trackers"
+ },
+ {
+  "name": "Gemini 3.8 Flash TTS and Flash-Lite TTS",
+  "lab": "google",
+  "date": "2026-09-23",
+  "access": "closed",
+  "makes": [
+   "audio"
+  ],
+  "tier": 3,
+  "summary": "Expressive speech, with voices you design in plain words.",
+  "capabilities": [
+   "100+ languages and dialects",
+   "Voice copy from 30 seconds, with consent"
+  ],
+  "context": "8K",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Nano Banana 2.1",
+  "lab": "google",
+  "date": "2026-10-06",
+  "access": "closed",
+  "makes": [
+   "image"
+  ],
+  "tier": 3,
+  "summary": "Better quality and steadier characters at the same speed.",
+  "capabilities": [
+   "1K, 2K and 4K",
+   "Very wide and tall formats"
+  ],
+  "context": "128K",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "EmbeddingGemma 2",
+  "lab": "google",
+  "date": "2026-10-06",
+  "access": "open-source",
+  "license": "Apache 2.0",
+  "makes": [
+   "text"
+  ],
+  "tier": 3,
+  "summary": "Small open embedding model for text, code, images, audio and video.",
+  "capabilities": [
+   "740M parameters",
+   "Text-only use needs 270M"
+  ],
+  "context": "8K",
+  "source": "theaiengineering.com",
+  "checked": "reference"
  },
  {
   "name": "Gemini 4 Argon",
@@ -1240,6 +1830,25 @@ export const MODELS: Model[] = [
   ],
   "source": "blog.google",
   "checked": "official"
+ },
+ {
+  "name": "Gemini Decision 1",
+  "lab": "google",
+  "date": "2026-11-11",
+  "access": "closed",
+  "makes": [
+   "text"
+  ],
+  "tier": 3,
+  "summary": "Picks from set answers with a confidence score, and writes no text.",
+  "capabilities": [
+   "Up to 1,000 questions per request",
+   "150 to 250 ms"
+  ],
+  "price": "$0.10 / no output charge",
+  "context": "256K",
+  "source": "theaiengineering.com",
+  "checked": "reference"
  },
  {
   "name": "Gemini 4 Hydrogen",
@@ -1350,6 +1959,25 @@ export const MODELS: Model[] = [
   "checked": "official"
  },
  {
+  "name": "MedGemma 2",
+  "lab": "google",
+  "date": "2026-12-03",
+  "access": "open-weights",
+  "license": "Health AI Developer Foundations Terms of Use",
+  "makes": [
+   "text"
+  ],
+  "tier": 3,
+  "summary": "Open medical model with tool calling, built on Gemma 4.",
+  "capabilities": [
+   "26B MoE and E4B sizes",
+   "E4B understands medical audio"
+  ],
+  "context": "256K",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
   "name": "Nano Banana 3",
   "lab": "google",
   "date": "2026-12-08",
@@ -1366,6 +1994,24 @@ export const MODELS: Model[] = [
   ],
   "source": "blog.google",
   "checked": "official"
+ },
+ {
+  "name": "Magenta RealTime 3",
+  "lab": "google",
+  "date": "2026-12-08",
+  "access": "open-source",
+  "license": "CC-BY-4.0",
+  "makes": [
+   "audio"
+  ],
+  "tier": 3,
+  "summary": "Open model that listens to you play and joins in.",
+  "capabilities": [
+   "Predicts 320 ms ahead",
+   "Runs on a MacBook"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
  },
  {
   "name": "Gemini Transcribe 1",
@@ -1482,6 +2128,23 @@ export const MODELS: Model[] = [
   "checked": "official"
  },
  {
+  "name": "SAM 3.1",
+  "lab": "meta",
+  "date": "2026-03-27",
+  "access": "open-weights",
+  "license": "SAM License",
+  "makes": [
+   "video"
+  ],
+  "tier": 3,
+  "summary": "Faster tracking of many objects at once in video.",
+  "capabilities": [
+   "Drop-in update for SAM 3"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
   "name": "Muse Spark",
   "lab": "meta",
   "date": "2026-04-08",
@@ -1498,6 +2161,23 @@ export const MODELS: Model[] = [
   ],
   "source": "about.fb.com",
   "checked": "official"
+ },
+ {
+  "name": "Muse Image",
+  "lab": "meta",
+  "date": "2026-07-07",
+  "access": "closed",
+  "makes": [
+   "image"
+  ],
+  "tier": 2,
+  "summary": "Meta Superintelligence Labs' first image model, which searches and refines its own work.",
+  "capabilities": [
+   "Multi-turn editing",
+   "Several reference images"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
  },
  {
   "name": "Muse Spark 1.1",
@@ -1547,6 +2227,23 @@ export const MODELS: Model[] = [
   ],
   "source": "Release trackers",
   "checked": "trackers"
+ },
+ {
+  "name": "Muse Voice Transcribe",
+  "lab": "meta",
+  "date": "2026-09-01",
+  "access": "closed",
+  "makes": [
+   "audio"
+  ],
+  "tier": 3,
+  "summary": "Live speech to text that tells more than 20 speakers apart.",
+  "capabilities": [
+   "25 languages verified, 70+ trained",
+   "Handles mixed languages"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
  },
  {
   "name": "Muse Spark 1.3",
@@ -1798,12 +2495,14 @@ export const MODELS: Model[] = [
    "text"
   ],
   "tier": 2,
-  "summary": "Adds a multi-agent mode.",
+  "summary": "A team of agents works on a question and a lead agent writes the answer.",
   "capabilities": [
-   "Multi-agent answers"
+   "4 or 16 agents",
+   "Text and image input"
   ],
-  "source": "Release trackers",
-  "checked": "trackers"
+  "context": "1M",
+  "source": "theaiengineering.com",
+  "checked": "reference"
  },
  {
   "name": "Grok 4.3",
@@ -1821,6 +2520,56 @@ export const MODELS: Model[] = [
   ],
   "source": "Release trackers",
   "checked": "trackers"
+ },
+ {
+  "name": "Grok Text to Speech and Speech to Text",
+  "lab": "xai",
+  "date": "2026-04-17",
+  "access": "closed",
+  "makes": [
+   "audio"
+  ],
+  "tier": 3,
+  "summary": "The voice stack behind Grok, sold as two APIs.",
+  "capabilities": [
+   "25+ languages",
+   "Speech tags for laughs and whispers"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Grok Voice 1.0",
+  "lab": "xai",
+  "date": "2026-04-23",
+  "access": "closed",
+  "makes": [
+   "audio"
+  ],
+  "tier": 3,
+  "summary": "Voice agent model for support and sales calls.",
+  "capabilities": [
+   "25+ languages",
+   "Heavy tool calling"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Grok Imagine Quality Mode",
+  "lab": "xai",
+  "date": "2026-05-06",
+  "access": "closed",
+  "makes": [
+   "image"
+  ],
+  "tier": 3,
+  "summary": "More realistic images with cleaner text; retired Nov 2.",
+  "capabilities": [
+   "Image generation and editing"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
  },
  {
   "name": "Grok Build 0.1",
@@ -1847,8 +2596,7 @@ export const MODELS: Model[] = [
  {
   "name": "Grok Imagine Video 1.5",
   "lab": "xai",
-  "date": "2026-06-15",
-  "monthOnly": true,
+  "date": "2026-06-03",
   "access": "closed",
   "makes": [
    "video"
@@ -1858,8 +2606,8 @@ export const MODELS: Model[] = [
   "capabilities": [
    "Longer clips"
   ],
-  "source": "Release trackers",
-  "checked": "trackers"
+  "source": "theaiengineering.com",
+  "checked": "reference"
  },
  {
   "name": "Grok 4.5",
@@ -1880,6 +2628,39 @@ export const MODELS: Model[] = [
   "checked": "reference"
  },
  {
+  "name": "Grok Voice 2.0",
+  "lab": "xai",
+  "date": "2026-07-29",
+  "access": "closed",
+  "makes": [
+   "audio"
+  ],
+  "tier": 3,
+  "summary": "Voice agent update that thinks while it speaks.",
+  "capabilities": [
+   "Speech to speech"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Grok Imagine Image 2.0",
+  "lab": "xai",
+  "date": "2026-08-07",
+  "access": "closed",
+  "makes": [
+   "image"
+  ],
+  "tier": 2,
+  "summary": "Image model with designer-style type and layout.",
+  "capabilities": [
+   "Up to 5 input images",
+   "Region editing and background removal"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
   "name": "Grok 4.6",
   "lab": "xai",
   "date": "2026-08-12",
@@ -1888,11 +2669,30 @@ export const MODELS: Model[] = [
    "text"
   ],
   "tier": 3,
-  "summary": "Grok update.",
+  "summary": "Builds first working versions of apps from a broad idea.",
   "capabilities": [
-   "Reasoning"
+   "Long-running agents",
+   "Four effort levels"
   ],
-  "source": "Wikipedia",
+  "context": "500K",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Grok Voice Transcribe 2.0",
+  "lab": "xai",
+  "date": "2026-09-18",
+  "access": "closed",
+  "makes": [
+   "audio"
+  ],
+  "tier": 3,
+  "summary": "Speech to text that follows a change of language mid-sentence.",
+  "capabilities": [
+   "Speaker labels",
+   "Batch and streaming"
+  ],
+  "source": "theaiengineering.com",
   "checked": "reference"
  },
  {
@@ -1904,11 +2704,47 @@ export const MODELS: Model[] = [
    "text"
   ],
   "tier": 3,
-  "summary": "Grok update.",
+  "summary": "Larger base model than 4.6, trained on tasks that last hours.",
   "capabilities": [
-   "Reasoning"
+   "Coding and agent work",
+   "Fast version at twice the speed"
   ],
-  "source": "Wikipedia",
+  "context": "500K",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Grok Voice 3.0",
+  "lab": "xai",
+  "date": "2026-10-14",
+  "access": "closed",
+  "makes": [
+   "audio"
+  ],
+  "tier": 3,
+  "summary": "Voice agent model that answers in under a second, by xAI's figures.",
+  "capabilities": [
+   "Speech to speech",
+   "Same price as 2.0"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "DeepSeek-OCR 2",
+  "lab": "deepseek",
+  "date": "2026-01-27",
+  "access": "open-source",
+  "license": "Apache 2.0",
+  "makes": [
+   "text"
+  ],
+  "tier": 3,
+  "summary": "Open document reader with a new way of scanning a page.",
+  "capabilities": [
+   "Visual Causal Flow"
+  ],
+  "source": "theaiengineering.com",
   "checked": "reference"
  },
  {
@@ -2061,6 +2897,43 @@ export const MODELS: Model[] = [
   "checked": "official"
  },
  {
+  "name": "Qwen3-VL-Embedding and Reranker",
+  "lab": "qwen",
+  "date": "2026-01-08",
+  "access": "open-source",
+  "license": "Apache 2.0",
+  "makes": [
+   "text"
+  ],
+  "tier": 3,
+  "summary": "Open search models for text, images, screenshots and video.",
+  "capabilities": [
+   "2B and 8B sizes",
+   "30+ languages"
+  ],
+  "context": "32K",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Qwen3-TTS",
+  "lab": "qwen",
+  "date": "2026-01-22",
+  "access": "open-source",
+  "license": "Apache 2.0",
+  "makes": [
+   "audio"
+  ],
+  "tier": 2,
+  "summary": "Open speech models that copy or design a voice.",
+  "capabilities": [
+   "0.6B and 1.7B sizes",
+   "10 languages"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
   "name": "Qwen3-Max 2026-01-23",
   "lab": "qwen",
   "date": "2026-01-23",
@@ -2094,6 +2967,60 @@ export const MODELS: Model[] = [
   "checked": "trackers"
  },
  {
+  "name": "Qwen3-ASR",
+  "lab": "qwen",
+  "date": "2026-01-29",
+  "access": "open-source",
+  "license": "Apache 2.0",
+  "makes": [
+   "audio"
+  ],
+  "tier": 3,
+  "summary": "Open speech recognition for 52 languages and accents.",
+  "capabilities": [
+   "0.6B and 1.7B sizes",
+   "Word alignment model"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Qwen3-Coder-Next",
+  "lab": "qwen",
+  "date": "2026-02-03",
+  "access": "open-source",
+  "license": "Apache 2.0",
+  "makes": [
+   "code"
+  ],
+  "tier": 2,
+  "summary": "Open coding agent model that uses only 3B of its 80B parameters at a time.",
+  "capabilities": [
+   "80B total, 3B active",
+   "Built for local use"
+  ],
+  "context": "256K",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Qwen-Image-2.0",
+  "lab": "qwen",
+  "date": "2026-02-10",
+  "access": "closed",
+  "makes": [
+   "image"
+  ],
+  "tier": 2,
+  "summary": "One model to make and edit images, strong on slides, posters and comics.",
+  "capabilities": [
+   "Native 2K",
+   "Prompts up to 1K tokens"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
   "name": "Qwen3.5-397B-A17B",
   "lab": "qwen",
   "date": "2026-02-16",
@@ -2115,6 +3042,97 @@ export const MODELS: Model[] = [
   "checked": "official"
  },
  {
+  "name": "Qwen3.5 122B, 35B and 27B",
+  "lab": "qwen",
+  "date": "2026-02-24",
+  "access": "open-source",
+  "license": "Apache 2.0",
+  "makes": [
+   "text"
+  ],
+  "tier": 2,
+  "summary": "Mid-size open Qwen3.5 models with built-in vision.",
+  "capabilities": [
+   "122B-A10B, 35B-A3B and dense 27B",
+   "Extends to 1M tokens"
+  ],
+  "context": "256K",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Qwen3.5 9B, 4B, 2B and 0.8B",
+  "lab": "qwen",
+  "date": "2026-03-02",
+  "access": "open-source",
+  "license": "Apache 2.0",
+  "makes": [
+   "text"
+  ],
+  "tier": 3,
+  "summary": "Four small open models, all with vision.",
+  "capabilities": [
+   "Extends to 1M tokens",
+   "Base versions included"
+  ],
+  "context": "256K",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Qwen3.5-Omni",
+  "lab": "qwen",
+  "date": "2026-03-30",
+  "access": "closed",
+  "makes": [
+   "audio",
+   "text"
+  ],
+  "tier": 2,
+  "summary": "Hears, sees and speaks, in three sizes.",
+  "capabilities": [
+   "Plus, Flash and Light",
+   "Recognises speech in 113 languages",
+   "Voice cloning"
+  ],
+  "scores": [
+   [
+    "MMAU (Plus)",
+    "82.2"
+   ],
+   [
+    "VoiceBench (Plus)",
+    "93.1"
+   ],
+   [
+    "MMMU (Plus)",
+    "80.1"
+   ]
+  ],
+  "context": "256K",
+  "source": "qwen.ai",
+  "checked": "official"
+ },
+ {
+  "name": "Qwen3.6-Plus",
+  "lab": "qwen",
+  "date": "2026-04-02",
+  "access": "closed",
+  "makes": [
+   "text",
+   "code"
+  ],
+  "tier": 2,
+  "summary": "Hosted model with a big step up in agentic coding.",
+  "capabilities": [
+   "Front-end to whole-repo work",
+   "Reads images"
+  ],
+  "context": "1M",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
   "name": "Qwen3.6-35B-A3B",
   "lab": "qwen",
   "date": "2026-04-16",
@@ -2132,6 +3150,43 @@ export const MODELS: Model[] = [
   "checked": "trackers"
  },
  {
+  "name": "Qwen3.6-Max-Preview",
+  "lab": "qwen",
+  "date": "2026-04-18",
+  "access": "closed",
+  "makes": [
+   "text"
+  ],
+  "tier": 3,
+  "summary": "Early look at the next closed flagship.",
+  "capabilities": [
+   "World knowledge",
+   "Agentic coding"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Qwen3.6-27B",
+  "lab": "qwen",
+  "date": "2026-04-22",
+  "access": "open-source",
+  "license": "Apache 2.0",
+  "makes": [
+   "text",
+   "code"
+  ],
+  "tier": 2,
+  "summary": "A dense 27B open model that Qwen says beats its 397B at coding.",
+  "capabilities": [
+   "Image input",
+   "Extends to 1M tokens"
+  ],
+  "context": "256K",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
   "name": "Qwen3.7 Max",
   "lab": "qwen",
   "date": "2026-05-15",
@@ -2147,6 +3202,58 @@ export const MODELS: Model[] = [
   ],
   "source": "Release trackers",
   "checked": "trackers"
+ },
+ {
+  "name": "Qwen3.7-Plus",
+  "lab": "qwen",
+  "date": "2026-06-01",
+  "access": "closed",
+  "makes": [
+   "text"
+  ],
+  "tier": 3,
+  "summary": "Agent model that reads screens and works apps by itself.",
+  "capabilities": [
+   "Text, image and video input",
+   "Code from a picture"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Qwen-Image-3.0",
+  "lab": "qwen",
+  "date": "2026-07-21",
+  "access": "closed",
+  "makes": [
+   "image"
+  ],
+  "tier": 2,
+  "summary": "Third image generation, centred on realism.",
+  "capabilities": [
+   "Prompts up to 4.5K tokens",
+   "Newspapers and storyboards"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Wan-Animate-2",
+  "lab": "qwen",
+  "date": "2026-08-07",
+  "access": "open-source",
+  "license": "Apache 2.0",
+  "makes": [
+   "video"
+  ],
+  "tier": 3,
+  "summary": "Open model that makes a character copy the motion in a video.",
+  "capabilities": [
+   "14B",
+   "Faster distilled version"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
  },
  {
   "name": "Qwen3.8-27B",
@@ -2185,6 +3292,25 @@ export const MODELS: Model[] = [
   "checked": "trackers"
  },
  {
+  "name": "Qwen3.8-Flash-Next",
+  "lab": "qwen",
+  "date": "2026-08-26",
+  "access": "open-weights",
+  "license": "Qwen Community License 1.0",
+  "makes": [
+   "text"
+  ],
+  "tier": 2,
+  "summary": "Open preview of the design behind Qwen4.",
+  "capabilities": [
+   "125B total, 6B active",
+   "Trained at about 1/9 the cost of Qwen3.7-Plus"
+  ],
+  "context": "256K",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
   "name": "Qwen3.8-LiveTranslate",
   "lab": "qwen",
   "date": "2026-09-18",
@@ -2199,6 +3325,43 @@ export const MODELS: Model[] = [
   ],
   "source": "Release trackers",
   "checked": "trackers"
+ },
+ {
+  "name": "Qwen3.8-Omni-Flash",
+  "lab": "qwen",
+  "date": "2026-09-18",
+  "access": "closed",
+  "makes": [
+   "audio",
+   "text"
+  ],
+  "tier": 3,
+  "summary": "Live audio and video chat with a 1M context.",
+  "capabilities": [
+   "Text, image, audio and video input"
+  ],
+  "price": "$0.15 / $0.47",
+  "context": "1M",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Qwen-Image-2.1",
+  "lab": "qwen",
+  "date": "2026-09-20",
+  "access": "open-weights",
+  "license": "Qwen Research License Agreement",
+  "makes": [
+   "image"
+  ],
+  "tier": 3,
+  "summary": "Compact 7B open model that makes and edits images.",
+  "capabilities": [
+   "Transparent backgrounds",
+   "Turbo version from Oct 9"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
  },
  {
   "name": "Qwen4-Max-Preview",
@@ -2248,6 +3411,41 @@ export const MODELS: Model[] = [
   "checked": "official"
  },
  {
+  "name": "Qwen-Audio-3.1-Live",
+  "lab": "qwen",
+  "date": "2026-11-23",
+  "access": "closed",
+  "makes": [
+   "audio"
+  ],
+  "tier": 3,
+  "summary": "Voice model that keeps talking while another model does the work.",
+  "capabilities": [
+   "Full duplex",
+   "Function calling"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Qwen decision-model",
+  "lab": "qwen",
+  "date": "2026-11-25",
+  "access": "closed",
+  "makes": [
+   "text"
+  ],
+  "tier": 3,
+  "summary": "Alibaba's model for yes-or-no, sorting and scoring tasks.",
+  "capabilities": [
+   "Text and image input",
+   "Several decisions at once"
+  ],
+  "context": "262K",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
   "name": "Qwen4-35B-A3B",
   "lab": "qwen",
   "date": "2026-12-04",
@@ -2285,6 +3483,24 @@ export const MODELS: Model[] = [
   "price": "$0.05 / $0.10 / $0.20 per second (480p / 720p / 1080p)",
   "source": "help.aliyun.com",
   "checked": "official"
+ },
+ {
+  "name": "Qwen-Audio-3.1-Understanding",
+  "lab": "qwen",
+  "date": "2026-12-08",
+  "access": "closed",
+  "makes": [
+   "audio",
+   "text"
+  ],
+  "tier": 3,
+  "summary": "Transcribes speakers and understands sounds and music.",
+  "capabilities": [
+   "Speaker-attributed transcripts"
+  ],
+  "context": "64K",
+  "source": "theaiengineering.com",
+  "checked": "reference"
  },
  {
   "name": "HappyOyster 1.5 Adventure",
@@ -2347,6 +3563,25 @@ export const MODELS: Model[] = [
   ],
   "source": "Hugging Face card",
   "checked": "official"
+ },
+ {
+  "name": "Kimi K2.7 Code",
+  "lab": "moonshot",
+  "date": "2026-06-12",
+  "access": "open-weights",
+  "license": "Modified MIT License",
+  "makes": [
+   "code"
+  ],
+  "tier": 2,
+  "summary": "Coding model that thinks in about 30% fewer tokens than K2.6.",
+  "capabilities": [
+   "1T total, 32B active",
+   "Image input"
+  ],
+  "context": "256K",
+  "source": "theaiengineering.com",
+  "checked": "reference"
  },
  {
   "name": "Kimi K3",
@@ -2436,6 +3671,62 @@ export const MODELS: Model[] = [
   "checked": "official"
  },
  {
+  "name": "GLM-Image",
+  "lab": "zai",
+  "date": "2026-01-14",
+  "access": "open-source",
+  "license": "MIT",
+  "makes": [
+   "image"
+  ],
+  "tier": 2,
+  "summary": "Open image model trained fully on Chinese chips, strong at text in pictures.",
+  "capabilities": [
+   "9B generator plus 7B decoder",
+   "$0.015 per image"
+  ],
+  "source": "docs.z.ai",
+  "checked": "official"
+ },
+ {
+  "name": "GLM-4.7-Flash",
+  "lab": "zai",
+  "date": "2026-01-19",
+  "access": "open-source",
+  "license": "MIT",
+  "makes": [
+   "text",
+   "code"
+  ],
+  "tier": 3,
+  "summary": "Light open model with a free API.",
+  "capabilities": [
+   "30B total, 3B active"
+  ],
+  "price": "Free",
+  "source": "docs.z.ai",
+  "checked": "official"
+ },
+ {
+  "name": "GLM-OCR",
+  "lab": "zai",
+  "date": "2026-02-03",
+  "access": "open-source",
+  "license": "MIT",
+  "makes": [
+   "text"
+  ],
+  "tier": 3,
+  "summary": "Tiny open model for reading documents.",
+  "capabilities": [
+   "0.9B",
+   "Handwriting, tables and seals"
+  ],
+  "price": "$0.03 / $0.03",
+  "source": "docs.z.ai",
+  "checked": "official"
+ },
+ {
   "name": "GLM-5",
   "lab": "zai",
   "date": "2026-02-12",
@@ -2465,6 +3756,44 @@ export const MODELS: Model[] = [
   "checked": "official"
  },
  {
+  "name": "GLM-5-Turbo",
+  "lab": "zai",
+  "date": "2026-03-15",
+  "access": "closed",
+  "makes": [
+   "text",
+   "code"
+  ],
+  "tier": 3,
+  "summary": "GLM-5 tuned for OpenClaw-style agents.",
+  "capabilities": [
+   "Steadier on long tasks",
+   "128K output tokens"
+  ],
+  "context": "200K",
+  "source": "docs.z.ai",
+  "checked": "official"
+ },
+ {
+  "name": "GLM-5V-Turbo",
+  "lab": "zai",
+  "date": "2026-04-02",
+  "access": "closed",
+  "makes": [
+   "text",
+   "code"
+  ],
+  "tier": 2,
+  "summary": "Coding model that can see: it works from screens, images and video.",
+  "capabilities": [
+   "Image, video and file input",
+   "Draws boxes and takes screenshots"
+  ],
+  "context": "200K",
+  "source": "docs.z.ai",
+  "checked": "official"
+ },
+ {
   "name": "GLM-5.1",
   "lab": "zai",
   "date": "2026-04-07",
@@ -2486,6 +3815,23 @@ export const MODELS: Model[] = [
   ],
   "source": "z.ai",
   "checked": "official"
+ },
+ {
+  "name": "SCAIL-2",
+  "lab": "zai",
+  "date": "2026-06-09",
+  "access": "open-source",
+  "license": "MIT",
+  "makes": [
+   "video"
+  ],
+  "tier": 3,
+  "summary": "Open model that animates or swaps a character in a video.",
+  "capabilities": [
+   "Several reference images"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
  },
  {
   "name": "GLM-5.2",
@@ -2522,17 +3868,103 @@ export const MODELS: Model[] = [
   "lab": "zai",
   "date": "2026-08-14",
   "makes": [
-   "text"
+   "text",
+   "code"
   ],
   "access": "open-weights",
-  "license": "GLM-5.3 licence for the full model (review for very large hosts); the Flash version is MIT",
-  "tier": 3,
-  "summary": "GLM update, Flash version on Aug 26.",
+  "license": "GLM-5.3 License (security review for very large hosts)",
+  "tier": 2,
+  "summary": "Same base as GLM-5.2, far better at long coding jobs and at finding security holes.",
   "capabilities": [
-   "Faster Flash variant"
+   "744B total, 40B active",
+   "Always reasons, at low, high or max effort",
+   "128K output tokens"
   ],
-  "source": "Release trackers",
-  "checked": "trackers"
+  "scores": [
+   [
+    "Terminal-Bench 2.1",
+    "88.2"
+   ],
+   [
+    "Terminal-Bench 3.0",
+    "28.3"
+   ],
+   [
+    "DeepSWE v1.1",
+    "66.9"
+   ],
+   [
+    "CyberGym",
+    "84.5"
+   ],
+   [
+    "HLE with tools",
+    "62.5"
+   ]
+  ],
+  "price": "$1.40 / $4.40",
+  "context": "1M",
+  "source": "z.ai",
+  "checked": "official"
+ },
+ {
+  "name": "GLM-5.3-Flash",
+  "lab": "zai",
+  "date": "2026-08-26",
+  "access": "open-source",
+  "license": "MIT",
+  "makes": [
+   "text",
+   "code"
+  ],
+  "tier": 2,
+  "summary": "First GLM-5 that can see; Z.ai says it beats GLM-5.2 at a tenth of the price.",
+  "capabilities": [
+   "320B total, 18B active",
+   "Image, video and file input",
+   "128K output tokens"
+  ],
+  "scores": [
+   [
+    "Terminal-Bench 2.1",
+    "84.3"
+   ],
+   [
+    "DeepSWE v1.1",
+    "63.4"
+   ],
+   [
+    "AutomationBench v1.0.6",
+    "48.8"
+   ],
+   [
+    "OSWorld 2.0",
+    "59.1"
+   ]
+  ],
+  "price": "$0.15 / $0.50",
+  "context": "1M",
+  "source": "z.ai",
+  "checked": "official"
+ },
+ {
+  "name": "GLM-5.3-FlashX",
+  "lab": "zai",
+  "date": "2026-09-18",
+  "access": "closed",
+  "makes": [
+   "text",
+   "code"
+  ],
+  "tier": 3,
+  "summary": "Faster version of GLM-5.3-Flash; one for legal work followed on Nov 2.",
+  "capabilities": [
+   "Speed-tuned API",
+   "GLM-5.3-FlashX-Legal from Nov 2"
+  ],
+  "price": "$0.37 / $1.25",
+  "source": "docs.z.ai",
+  "checked": "official"
  },
  {
   "name": "GLM-5.4",
@@ -2545,18 +3977,89 @@ export const MODELS: Model[] = [
   "access": "open-weights",
   "license": "GLM-5.4 License",
   "tier": 1,
-  "summary": "First loop transformer: 750B that performs like 2 to 3T models.",
+  "summary": "First loop transformer: it runs 28 layers twice, and Z.ai says the 750B model performs like a 2 to 3T one.",
   "capabilities": [
+   "Writes code that makes videos, games, 3D scenes and CAD parts",
+   "754B total, 40B active",
    "Weights released Dec 23",
-   "754B total parameters",
-   "Reuses layers in a loop",
-   "1M context",
-   "Text, image, video and PDF input"
+   "Text, image, video and file input",
+   "128K output tokens, up to 200 tokens a second"
   ],
   "context": "1M",
   "price": "$1.40 / $4.40",
-  "source": "huggingface.co",
+  "scores": [
+   [
+    "AA Intelligence Index v5.1.1",
+    "37"
+   ],
+   [
+    "Terminal-Bench 4.1",
+    "46.5%"
+   ],
+   [
+    "FrontierCode 2.0",
+    "28.2%"
+   ],
+   [
+    "MMMU-Pro",
+    "79%"
+   ],
+   [
+    "HLE-Diamond",
+    "36.9%"
+   ]
+  ],
+  "source": "z.ai, artificialanalysis.ai",
   "checked": "official"
+ },
+ {
+  "name": "MiniMax Music 2.5",
+  "lab": "minimax",
+  "date": "2026-01-16",
+  "access": "closed",
+  "makes": [
+   "audio"
+  ],
+  "tier": 3,
+  "summary": "Songs you can direct section by section.",
+  "capabilities": [
+   "14 section tags",
+   "100+ instruments"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "MiniMax Speech 2.8",
+  "lab": "minimax",
+  "date": "2026-01-23",
+  "access": "closed",
+  "makes": [
+   "audio"
+  ],
+  "tier": 3,
+  "summary": "Speech with breaths, laughs and filler words.",
+  "capabilities": [
+   "Voice cloning from about 10 seconds"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "MiniMax M2-her",
+  "lab": "minimax",
+  "date": "2026-01-27",
+  "access": "closed",
+  "makes": [
+   "text"
+  ],
+  "tier": 3,
+  "summary": "Chat model built for role-play characters.",
+  "capabilities": [
+   "Stays in character"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
  },
  {
   "name": "MiniMax M2.5",
@@ -2575,6 +4078,22 @@ export const MODELS: Model[] = [
   ],
   "source": "Release trackers",
   "checked": "trackers"
+ },
+ {
+  "name": "MiniMax Music 2.5 Plus",
+  "lab": "minimax",
+  "date": "2026-03-04",
+  "access": "closed",
+  "makes": [
+   "audio"
+  ],
+  "tier": 3,
+  "summary": "Adds music without vocals.",
+  "capabilities": [
+   "Orchestral to ambient"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
  },
  {
   "name": "MiniMax M2.7",
@@ -2596,6 +4115,22 @@ export const MODELS: Model[] = [
   "checked": "trackers"
  },
  {
+  "name": "MiniMax Music 2.6",
+  "lab": "minimax",
+  "date": "2026-04-10",
+  "access": "closed",
+  "makes": [
+   "audio"
+  ],
+  "tier": 3,
+  "summary": "Adds a Cover mode for reworking songs.",
+  "capabilities": [
+   "First sound in under 20 seconds"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
   "name": "MiniMax M3",
   "lab": "minimax",
   "date": "2026-06-15",
@@ -2613,6 +4148,24 @@ export const MODELS: Model[] = [
   ],
   "source": "Release trackers",
   "checked": "trackers"
+ },
+ {
+  "name": "MiniMax Music 3.0",
+  "lab": "minimax",
+  "date": "2026-07-16",
+  "access": "open-weights",
+  "license": "MiniMax-Music3 Community License",
+  "makes": [
+   "audio"
+  ],
+  "tier": 2,
+  "summary": "Complete songs up to five minutes; weights followed on Aug 13.",
+  "capabilities": [
+   "8B plus 0.6B models",
+   "32 kHz stereo"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
  },
  {
   "name": "MiniMax H3",
@@ -2690,6 +4243,43 @@ export const MODELS: Model[] = [
   "checked": "official"
  },
  {
+  "name": "Voxtral Transcribe 2",
+  "lab": "mistral",
+  "date": "2026-02-04",
+  "access": "open-source",
+  "license": "Apache 2.0 for Voxtral Realtime; Mini Transcribe V2 is API only",
+  "makes": [
+   "audio"
+  ],
+  "tier": 2,
+  "summary": "Open live transcription in under 200 ms, plus a cheap batch model.",
+  "capabilities": [
+   "Realtime 4B is open",
+   "Mini Transcribe V2 is API only",
+   "13 languages"
+  ],
+  "price": "$0.003 to $0.006 per minute",
+  "source": "mistral.ai",
+  "checked": "official"
+ },
+ {
+  "name": "Mistral Moderation 2",
+  "lab": "mistral",
+  "date": "2026-03-12",
+  "access": "closed",
+  "makes": [
+   "text"
+  ],
+  "tier": 3,
+  "summary": "Safety filter with jailbreak detection.",
+  "capabilities": [
+   "Long multi-turn chats"
+  ],
+  "context": "128K",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
   "name": "Mistral Small 4",
   "lab": "mistral",
   "date": "2026-03-16",
@@ -2711,6 +4301,98 @@ export const MODELS: Model[] = [
   "checked": "official"
  },
  {
+  "name": "Leanstral",
+  "lab": "mistral",
+  "date": "2026-03-16",
+  "access": "open-source",
+  "license": "Apache 2.0",
+  "makes": [
+   "code"
+  ],
+  "tier": 3,
+  "summary": "Open code agent for writing formal proofs in Lean 4.",
+  "capabilities": [
+   "119B total, 6.5B active"
+  ],
+  "context": "256K",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Voxtral TTS",
+  "lab": "mistral",
+  "date": "2026-03-23",
+  "access": "open-weights",
+  "license": "CC-BY-NC-4.0",
+  "makes": [
+   "audio"
+  ],
+  "tier": 3,
+  "summary": "Mistral's first text-to-speech model.",
+  "capabilities": [
+   "4B",
+   "Nine languages",
+   "About 90 ms to first sound"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Mistral Medium 3.5",
+  "lab": "mistral",
+  "date": "2026-04-28",
+  "access": "open-weights",
+  "license": "Modified MIT License",
+  "makes": [
+   "text",
+   "code"
+  ],
+  "tier": 2,
+  "summary": "Dense 128B model for chat, reasoning and code in one.",
+  "capabilities": [
+   "Runs on as few as four GPUs",
+   "Image input"
+  ],
+  "context": "256K",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Mistral OCR 4",
+  "lab": "mistral",
+  "date": "2026-06-23",
+  "access": "closed",
+  "makes": [
+   "text"
+  ],
+  "tier": 3,
+  "summary": "Reads documents in 170 languages and marks where text sits.",
+  "capabilities": [
+   "Confidence scores",
+   "Self-hosting in one container"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Leanstral 1.5",
+  "lab": "mistral",
+  "date": "2026-07-02",
+  "access": "open-source",
+  "license": "Apache 2.0",
+  "makes": [
+   "code"
+  ],
+  "tier": 3,
+  "summary": "Stronger Lean 4 proof model.",
+  "capabilities": [
+   "119B total, 6B active"
+  ],
+  "context": "256K",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
   "name": "Mistral OCR 4.1",
   "lab": "mistral",
   "date": "2026-07-16",
@@ -2725,6 +4407,26 @@ export const MODELS: Model[] = [
   ],
   "source": "Release trackers",
   "checked": "trackers"
+ },
+ {
+  "name": "Shieldstral 1.0",
+  "lab": "mistral",
+  "date": "2026-08-04",
+  "access": "open-source",
+  "license": "Apache 2.0",
+  "makes": [
+   "text"
+  ],
+  "tier": 3,
+  "summary": "Open safety check you steer with a plain-language policy.",
+  "capabilities": [
+   "3.8B",
+   "Text and images",
+   "Fits a 16GB GPU"
+  ],
+  "context": "32K",
+  "source": "theaiengineering.com",
+  "checked": "reference"
  },
  {
   "name": "Voxtral 3",
@@ -2897,6 +4599,39 @@ export const MODELS: Model[] = [
   "checked": "trackers"
  },
  {
+  "name": "Seeduplex",
+  "lab": "bytedance",
+  "date": "2026-04-09",
+  "access": "closed",
+  "makes": [
+   "audio"
+  ],
+  "tier": 3,
+  "summary": "Doubao's voice model that listens while it speaks.",
+  "capabilities": [
+   "Full duplex",
+   "Knows when to wait"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Seed3D 2.0",
+  "lab": "bytedance",
+  "date": "2026-04-23",
+  "access": "closed",
+  "makes": [
+   "image"
+  ],
+  "tier": 3,
+  "summary": "Turns an image into a detailed 3D model.",
+  "capabilities": [
+   "Sharper shapes and materials"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
   "name": "Seedream 5.0 Pro",
   "lab": "bytedance",
   "date": "2026-06-15",
@@ -2914,6 +4649,39 @@ export const MODELS: Model[] = [
   "checked": "trackers"
  },
  {
+  "name": "Seed 2.1 Pro and Turbo",
+  "lab": "bytedance",
+  "date": "2026-06-23",
+  "access": "closed",
+  "makes": [
+   "text",
+   "code"
+  ],
+  "tier": 2,
+  "summary": "Agent models for office work and end-to-end coding.",
+  "capabilities": [
+   "Document and video understanding"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Seed Audio 1.0",
+  "lab": "bytedance",
+  "date": "2026-07-20",
+  "access": "closed",
+  "makes": [
+   "audio"
+  ],
+  "tier": 3,
+  "summary": "Speech, effects and ambience made together from one prompt.",
+  "capabilities": [
+   "Keeps a voice consistent"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
   "name": "Seedance 2.5",
   "lab": "bytedance",
   "date": "2026-07-31",
@@ -2928,6 +4696,23 @@ export const MODELS: Model[] = [
   ],
   "source": "Release trackers",
   "checked": "trackers"
+ },
+ {
+  "name": "SeedRealtime",
+  "lab": "bytedance",
+  "date": "2026-08-05",
+  "access": "closed",
+  "makes": [
+   "audio"
+  ],
+  "tier": 3,
+  "summary": "Lets Doubao watch, listen and talk in a live video call.",
+  "capabilities": [
+   "Full duplex",
+   "Decides when to speak"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
  },
  {
   "name": "Seedream 5.5",
@@ -3054,6 +4839,40 @@ export const MODELS: Model[] = [
   "checked": "trackers"
  },
  {
+  "name": "Keye-VL-2.0-30B-A3B",
+  "lab": "kuaishou",
+  "date": "2026-05-25",
+  "access": "open-source",
+  "license": "Apache 2.0",
+  "makes": [
+   "text"
+  ],
+  "tier": 3,
+  "summary": "Open model that understands hour-long videos.",
+  "capabilities": [
+   "30B total, 3B active"
+  ],
+  "context": "256K",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Kling 3.0 Turbo",
+  "lab": "kuaishou",
+  "date": "2026-06-17",
+  "access": "closed",
+  "makes": [
+   "video"
+  ],
+  "tier": 3,
+  "summary": "New model in the Kling 3.0 series.",
+  "capabilities": [
+   "Video generation"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
   "name": "Kling 4.0",
   "lab": "kuaishou",
   "date": "2026-10-15",
@@ -3106,41 +4925,1209 @@ export const MODELS: Model[] = [
   "checked": "trackers"
  },
  {
+  "name": "Liquid AI LFM2.5",
+  "lab": "others",
+  "maker": "Liquid AI",
+  "date": "2026-01-05",
+  "access": "open-weights",
+  "license": "LFM Open License v1.0",
+  "makes": [
+   "text",
+   "audio"
+  ],
+  "tier": 3,
+  "summary": "Tiny open models for phones, with voice and vision versions.",
+  "capabilities": [
+   "1.2B text",
+   "1.5B audio",
+   "1.6B vision"
+  ],
+  "context": "32K",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Nous Research NousCoder-14B",
+  "lab": "others",
+  "maker": "Nous Research",
+  "date": "2026-01-06",
+  "access": "open-source",
+  "license": "Apache 2.0",
+  "makes": [
+   "code"
+  ],
+  "tier": 3,
+  "summary": "Open model for programming contests.",
+  "capabilities": [
+   "14B"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "AI21 Jamba2",
+  "lab": "others",
+  "maker": "AI21 Labs",
+  "date": "2026-01-08",
+  "access": "open-source",
+  "license": "Apache 2.0",
+  "makes": [
+   "text"
+  ],
+  "tier": 3,
+  "summary": "Open models for dependable business answers.",
+  "capabilities": [
+   "3B, and Mini with 52B total, 12B active"
+  ],
+  "context": "256K",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "ElevenLabs Scribe v2",
+  "lab": "others",
+  "maker": "ElevenLabs",
+  "date": "2026-01-09",
+  "access": "closed",
+  "makes": [
+   "audio"
+  ],
+  "tier": 3,
+  "summary": "Transcribes long recordings.",
+  "capabilities": [
+   "Keyterm prompting",
+   "Finds names and entities"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Midjourney Niji 7",
+  "lab": "others",
+  "maker": "Midjourney",
+  "date": "2026-01-09",
+  "access": "closed",
+  "makes": [
+   "image"
+  ],
+  "tier": 3,
+  "summary": "Anime model with cleaner lines and detail.",
+  "capabilities": [
+   "Made with Spellbrush"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "StepFun Step3-VL-10B",
+  "lab": "others",
+  "maker": "StepFun",
+  "date": "2026-01-13",
+  "access": "open-source",
+  "license": "Apache 2.0",
+  "makes": [
+   "text"
+  ],
+  "tier": 3,
+  "summary": "Compact open model for seeing and reasoning.",
+  "capabilities": [
+   "10B"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Meituan LongCat-Flash-Thinking-2601",
+  "lab": "others",
+  "maker": "Meituan",
+  "date": "2026-01-14",
+  "access": "open-source",
+  "license": "MIT",
+  "makes": [
+   "text"
+  ],
+  "tier": 3,
+  "summary": "Open reasoning model trained on many tools.",
+  "capabilities": [
+   "560B total, about 27B active"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Black Forest Labs FLUX.2 klein",
+  "lab": "others",
+  "maker": "Black Forest Labs",
+  "date": "2026-01-15",
+  "access": "open-weights",
+  "license": "Apache 2.0 for 4B; FLUX Non-Commercial License for 9B",
+  "makes": [
+   "image"
+  ],
+  "tier": 2,
+  "summary": "Makes and edits images in under a second on a home GPU.",
+  "capabilities": [
+   "4B and 9B sizes",
+   "4B needs about 13GB of memory"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Tencent HunyuanImage 3.0-Instruct",
+  "lab": "others",
+  "maker": "Tencent",
+  "date": "2026-01-26",
+  "access": "open-weights",
+  "license": "Tencent Hunyuan Community License Agreement",
+  "makes": [
+   "image"
+  ],
+  "tier": 3,
+  "summary": "Open image model that reasons about your instructions.",
+  "capabilities": [
+   "Edits and blends several images"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Luma Ray3.14",
+  "lab": "others",
+  "maker": "Luma AI",
+  "date": "2026-01-26",
+  "access": "closed",
+  "makes": [
+   "video"
+  ],
+  "tier": 3,
+  "summary": "Native 1080p and four times faster than Ray3.",
+  "capabilities": [
+   "Edits clips up to 18 seconds"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Ai2 SERA",
+  "lab": "others",
+  "maker": "Ai2",
+  "date": "2026-01-27",
+  "access": "open-source",
+  "license": "Apache 2.0",
+  "makes": [
+   "code"
+  ],
+  "tier": 3,
+  "summary": "Open coding agents you can train on your own repository.",
+  "capabilities": [
+   "8B to 32B sizes"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Baidu PaddleOCR-VL-1.5",
+  "lab": "others",
+  "maker": "Baidu",
+  "date": "2026-01-29",
+  "access": "open-source",
+  "license": "Apache 2.0",
+  "makes": [
+   "text"
+  ],
+  "tier": 3,
+  "summary": "Open reader for skewed, bent and photographed pages.",
+  "capabilities": [
+   "0.9B"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "StepFun Step 3.5 Flash",
+  "lab": "others",
+  "maker": "StepFun",
+  "date": "2026-02-02",
+  "access": "open-source",
+  "license": "Apache 2.0",
+  "makes": [
+   "text",
+   "code"
+  ],
+  "tier": 2,
+  "summary": "Fast open reasoning model for agents.",
+  "capabilities": [
+   "196B total, 11B active"
+  ],
+  "context": "256K",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Meituan LongCat-Flash-Lite",
+  "lab": "others",
+  "maker": "Meituan",
+  "date": "2026-02-05",
+  "access": "open-source",
+  "license": "MIT",
+  "makes": [
+   "text",
+   "code"
+  ],
+  "tier": 3,
+  "summary": "Light open model for tool use and coding.",
+  "capabilities": [
+   "68.5B total, about 3B active"
+  ],
+  "context": "256K",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Sarvam Bulbul V3",
+  "lab": "others",
+  "maker": "Sarvam AI",
+  "date": "2026-02-07",
+  "access": "closed",
+  "makes": [
+   "audio"
+  ],
+  "tier": 3,
+  "summary": "Natural speech in 11 languages used in India.",
+  "capabilities": [
+   "35+ voices",
+   "Voice cloning"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "ElevenLabs Eleven v3 Conversational",
+  "lab": "others",
+  "maker": "ElevenLabs",
+  "date": "2026-02-10",
+  "access": "closed",
+  "makes": [
+   "audio"
+  ],
+  "tier": 3,
+  "summary": "Expressive speech for live agents.",
+  "capabilities": [
+   "90+ languages"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Cohere Tiny Aya",
+  "lab": "others",
+  "maker": "Cohere",
+  "date": "2026-02-17",
+  "access": "open-weights",
+  "license": "CC-BY-NC-4.0",
+  "makes": [
+   "text"
+  ],
+  "tier": 3,
+  "summary": "Open model for 70+ languages that fits on a phone.",
+  "capabilities": [
+   "3.35B"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Recraft V4",
+  "lab": "others",
+  "maker": "Recraft",
+  "date": "2026-02-17",
+  "access": "closed",
+  "makes": [
+   "image"
+  ],
+  "tier": 3,
+  "summary": "Rebuilt with designers for taste and accuracy.",
+  "capabilities": [
+   "Editable SVG versions"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "BharatGen Param2",
+  "lab": "others",
+  "maker": "BharatGen",
+  "date": "2026-02-17",
+  "access": "open-weights",
+  "license": "BharatGen Non-Commercial License",
+  "makes": [
+   "text"
+  ],
+  "tier": 3,
+  "summary": "Open model for English and all 22 scheduled Indian languages.",
+  "capabilities": [
+   "17B total, 2.4B active"
+  ],
+  "context": "4K",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Perplexity pplx-embed-v1",
+  "lab": "others",
+  "maker": "Perplexity",
+  "date": "2026-02-26",
+  "access": "open-source",
+  "license": "MIT",
+  "makes": [
+   "text"
+  ],
+  "tier": 3,
+  "summary": "Open search embeddings.",
+  "capabilities": [
+   "0.6B and 4B sizes"
+  ],
+  "context": "32K",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Microsoft Phi-4-reasoning-vision-15B",
+  "lab": "others",
+  "maker": "Microsoft",
+  "date": "2026-03-04",
+  "access": "open-source",
+  "license": "MIT",
+  "makes": [
+   "text"
+  ],
+  "tier": 3,
+  "summary": "Open 15B model that reasons over images for maths and science.",
+  "capabilities": [
+   "15B"
+  ],
+  "context": "16K",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Ai2 Olmo Hybrid",
+  "lab": "others",
+  "maker": "Ai2",
+  "date": "2026-03-05",
+  "access": "open-source",
+  "license": "Apache 2.0",
+  "makes": [
+   "text"
+  ],
+  "tier": 3,
+  "summary": "Fully open 7B that mixes attention with recurrent layers.",
+  "capabilities": [
+   "7B"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "LTX-2.3",
+  "lab": "others",
+  "maker": "Lightricks",
+  "date": "2026-03-05",
+  "access": "open-weights",
+  "license": "LTX-2 Community License",
+  "makes": [
+   "video"
+  ],
+  "tier": 2,
+  "summary": "Open video with sound, up to 4K at 50 fps.",
+  "capabilities": [
+   "22B",
+   "Up to 20 seconds",
+   "Portrait video"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Sarvam 105B and 30B",
+  "lab": "others",
+  "maker": "Sarvam AI",
+  "date": "2026-03-06",
+  "access": "open-source",
+  "license": "Apache 2.0",
+  "makes": [
+   "text",
+   "code"
+  ],
+  "tier": 2,
+  "summary": "Open reasoning models trained from scratch in India.",
+  "capabilities": [
+   "105B total, 10.3B active",
+   "Focus on Indian languages"
+  ],
+  "scores": [
+   [
+    "Math500",
+    "98.6"
+   ],
+   [
+    "LiveCodeBench v6",
+    "71.7"
+   ],
+   [
+    "MMLU",
+    "90.6"
+   ]
+  ],
+  "context": "128K",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Runway Characters",
+  "lab": "others",
+  "maker": "Runway",
+  "date": "2026-03-09",
+  "access": "closed",
+  "makes": [
+   "video"
+  ],
+  "tier": 3,
+  "summary": "Live talking characters from a single image.",
+  "capabilities": [
+   "Built on the GWM-1 world model"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Reka Edge",
+  "lab": "others",
+  "maker": "Reka",
+  "date": "2026-03-11",
+  "access": "open-weights",
+  "license": "Business Source License 1.1 (Reka Edge 2603 License)",
+  "makes": [
+   "text"
+  ],
+  "tier": 3,
+  "summary": "Small vision model for robots and devices.",
+  "capabilities": [
+   "7B",
+   "Runs on phones and Jetson"
+  ],
+  "context": "16K",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
   "name": "Xiaomi MiMo V2 Pro",
   "lab": "others",
   "maker": "Xiaomi",
-  "date": "2026-03-15",
-  "monthOnly": true,
+  "date": "2026-03-18",
   "access": "closed",
   "makes": [
    "text"
   ],
   "tier": 3,
-  "summary": "Pro and Omni models.",
+  "summary": "Flagship for agent work, released with Omni and speech models.",
   "capabilities": [
-   "Omni version takes audio"
+   "Over 1T total, 42B active",
+   "Omni version takes images, video and audio"
   ],
-  "source": "Release trackers",
-  "checked": "trackers"
+  "context": "1M",
+  "source": "theaiengineering.com",
+  "checked": "reference"
  },
  {
   "name": "NVIDIA Nemotron 3 Super",
   "lab": "others",
   "maker": "NVIDIA",
-  "date": "2026-03-15",
-  "monthOnly": true,
+  "date": "2026-03-11",
   "makes": [
    "text"
   ],
   "access": "open-weights",
   "license": "NVIDIA Nemotron Open Model License",
   "tier": 2,
-  "summary": "120B open model.",
+  "summary": "120B open model for agents and long documents.",
   "capabilities": [
-   "Open weights"
+   "120B total, 12B active",
+   "Hybrid Mamba-2 design"
   ],
-  "source": "Release trackers",
-  "checked": "trackers"
+  "context": "1M",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "NVIDIA Nemotron 3 Nano 4B",
+  "lab": "others",
+  "maker": "NVIDIA",
+  "date": "2026-03-16",
+  "access": "open-weights",
+  "license": "NVIDIA Nemotron Open Model License",
+  "makes": [
+   "text"
+  ],
+  "tier": 3,
+  "summary": "Small open model for local use.",
+  "capabilities": [
+   "About 4B"
+  ],
+  "context": "262K",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Midjourney V8 Alpha",
+  "lab": "others",
+  "maker": "Midjourney",
+  "date": "2026-03-17",
+  "access": "closed",
+  "makes": [
+   "image"
+  ],
+  "tier": 3,
+  "summary": "First V8, about five times faster.",
+  "capabilities": [
+   "Native 2K"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Baidu Qianfan-OCR",
+  "lab": "others",
+  "maker": "Baidu",
+  "date": "2026-03-18",
+  "access": "open-source",
+  "license": "Apache 2.0",
+  "makes": [
+   "text"
+  ],
+  "tier": 3,
+  "summary": "Open 4B document reader for 192 languages.",
+  "capabilities": [
+   "Layout, tables and charts"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Microsoft MAI-Image-2",
+  "lab": "others",
+  "maker": "Microsoft",
+  "date": "2026-03-19",
+  "access": "closed",
+  "makes": [
+   "image"
+  ],
+  "tier": 3,
+  "summary": "Photorealistic images with reliable text, for Copilot and Bing.",
+  "capabilities": [
+   "Detailed scenes"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Ai2 MolmoWeb",
+  "lab": "others",
+  "maker": "Ai2",
+  "date": "2026-03-24",
+  "access": "open-source",
+  "license": "Apache 2.0",
+  "makes": [
+   "text"
+  ],
+  "tier": 3,
+  "summary": "Open agent that browses the web by looking at it.",
+  "capabilities": [
+   "4B and 8B sizes",
+   "Training data included"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Meituan LongCat-Next",
+  "lab": "others",
+  "maker": "Meituan",
+  "date": "2026-03-25",
+  "access": "open-source",
+  "license": "MIT",
+  "makes": [
+   "text",
+   "image",
+   "audio"
+  ],
+  "tier": 3,
+  "summary": "One open model that reads and makes text, pictures and sound.",
+  "capabilities": [
+   "About 3B active"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Cohere Transcribe",
+  "lab": "others",
+  "maker": "Cohere",
+  "date": "2026-03-26",
+  "access": "open-source",
+  "license": "Apache 2.0",
+  "makes": [
+   "audio"
+  ],
+  "tier": 3,
+  "summary": "Cohere's first speech-to-text model, open.",
+  "capabilities": [
+   "14 languages"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Suno v5.5",
+  "lab": "others",
+  "maker": "Suno",
+  "date": "2026-03-26",
+  "access": "closed",
+  "makes": [
+   "audio"
+  ],
+  "tier": 3,
+  "summary": "Adds your own voice and custom models.",
+  "capabilities": [
+   "Voices, Custom Models and My Taste"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Microsoft MAI-Transcribe-1",
+  "lab": "others",
+  "maker": "Microsoft",
+  "date": "2026-04-02",
+  "access": "closed",
+  "makes": [
+   "audio"
+  ],
+  "tier": 3,
+  "summary": "Microsoft's first speech-to-text model.",
+  "capabilities": [
+   "25 languages",
+   "Noisy audio"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Tencent HY-OmniWeaving",
+  "lab": "others",
+  "maker": "Tencent",
+  "date": "2026-04-03",
+  "access": "open-weights",
+  "license": "Tencent HY Community License Agreement",
+  "makes": [
+   "video"
+  ],
+  "tier": 3,
+  "summary": "Open video model that mixes text, images and clips.",
+  "capabilities": [
+   "Built on HunyuanVideo 1.5"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Midjourney V8.1",
+  "lab": "others",
+  "maker": "Midjourney",
+  "date": "2026-04-14",
+  "access": "closed",
+  "makes": [
+   "image"
+  ],
+  "tier": 2,
+  "summary": "Brought back the V7 look; the default from Jun 10.",
+  "capabilities": [
+   "Native 2K",
+   "Image prompts return"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Baidu ERNIE-Image",
+  "lab": "others",
+  "maker": "Baidu",
+  "date": "2026-04-15",
+  "access": "open-source",
+  "license": "Apache 2.0",
+  "makes": [
+   "image"
+  ],
+  "tier": 3,
+  "summary": "Open image model for posters and comics.",
+  "capabilities": [
+   "8B",
+   "Runs on a 24GB GPU",
+   "8-step Turbo version"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Tencent HY-World 2.0",
+  "lab": "others",
+  "maker": "Tencent",
+  "date": "2026-04-16",
+  "access": "open-weights",
+  "license": "Tencent HY-World 2.0 Community License Agreement",
+  "makes": [
+   "image"
+  ],
+  "tier": 3,
+  "summary": "Open model that builds 3D worlds you can move through.",
+  "capabilities": [
+   "From text, images or video"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Tencent Hy3 preview",
+  "lab": "others",
+  "maker": "Tencent",
+  "date": "2026-04-23",
+  "access": "open-weights",
+  "license": "Tencent HY Community License Agreement",
+  "makes": [
+   "text",
+   "code"
+  ],
+  "tier": 3,
+  "summary": "First model from Tencent's rebuilt training system.",
+  "capabilities": [
+   "295B total, 21B active"
+  ],
+  "context": "256K",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Xiaomi MiMo-V2.5 and V2.5-Pro",
+  "lab": "others",
+  "maker": "Xiaomi",
+  "date": "2026-04-23",
+  "access": "open-source",
+  "license": "MIT",
+  "makes": [
+   "text",
+   "code"
+  ],
+  "tier": 2,
+  "summary": "Open models for agents, including one that sees and hears.",
+  "capabilities": [
+   "Pro: 1.02T total, 42B active",
+   "V2.5: 310B total, 15B active"
+  ],
+  "context": "1M",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "NVIDIA Nemotron 3 Nano Omni",
+  "lab": "others",
+  "maker": "NVIDIA",
+  "date": "2026-04-28",
+  "access": "open-weights",
+  "license": "NVIDIA Open Model Agreement",
+  "makes": [
+   "text"
+  ],
+  "tier": 3,
+  "summary": "Open model that understands video, audio, images and text.",
+  "capabilities": [
+   "31B total, about 3B active"
+  ],
+  "context": "256K",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "IBM Granite 4.1",
+  "lab": "others",
+  "maker": "IBM",
+  "date": "2026-04-29",
+  "access": "open-source",
+  "license": "Apache 2.0",
+  "makes": [
+   "text"
+  ],
+  "tier": 3,
+  "summary": "Open business models in three sizes.",
+  "capabilities": [
+   "3B, 8B and 30B",
+   "12 languages",
+   "Speech and vision versions"
+  ],
+  "context": "128K",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Luma Uni-1.1",
+  "lab": "others",
+  "maker": "Luma AI",
+  "date": "2026-05-05",
+  "access": "closed",
+  "makes": [
+   "image"
+  ],
+  "tier": 3,
+  "summary": "Image model that reasons before it draws.",
+  "capabilities": [
+   "Up to nine reference images"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Ai2 EMO",
+  "lab": "others",
+  "maker": "Ai2",
+  "date": "2026-05-08",
+  "access": "open-source",
+  "license": "Apache 2.0",
+  "makes": [
+   "text"
+  ],
+  "tier": 3,
+  "summary": "Research model that can work with an eighth of its experts.",
+  "capabilities": [
+   "14B total, 1B active"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Baidu ERNIE 5.1",
+  "lab": "others",
+  "maker": "Baidu",
+  "date": "2026-05-09",
+  "access": "closed",
+  "makes": [
+   "text"
+  ],
+  "tier": 2,
+  "summary": "Successor to ERNIE 5.0 at about a third of the size.",
+  "capabilities": [
+   "About half the active parameters"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Cohere Command A+",
+  "lab": "others",
+  "maker": "Cohere",
+  "date": "2026-05-20",
+  "access": "open-source",
+  "license": "Apache 2.0",
+  "makes": [
+   "text"
+  ],
+  "tier": 2,
+  "summary": "Open model for business: vision, reasoning, translation and agents.",
+  "capabilities": [
+   "218B total, 25B active",
+   "48 languages"
+  ],
+  "context": "128K",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Stable Audio 3.0",
+  "lab": "others",
+  "maker": "Stability AI",
+  "date": "2026-05-20",
+  "access": "open-weights",
+  "license": "Stability AI Community License",
+  "makes": [
+   "audio"
+  ],
+  "tier": 2,
+  "summary": "Tracks over six minutes, trained on licensed music.",
+  "capabilities": [
+   "Small and Medium are open",
+   "Large is API only"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Microsoft Fara1.5",
+  "lab": "others",
+  "maker": "Microsoft",
+  "date": "2026-05-21",
+  "access": "open-source",
+  "license": "MIT",
+  "makes": [
+   "text"
+  ],
+  "tier": 3,
+  "summary": "Open models that use a computer for you.",
+  "capabilities": [
+   "4B, 9B and 27B sizes"
+  ],
+  "context": "256K",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Tencent Hy-MT2",
+  "lab": "others",
+  "maker": "Tencent",
+  "date": "2026-05-21",
+  "access": "open-source",
+  "license": "Apache 2.0",
+  "makes": [
+   "text"
+  ],
+  "tier": 3,
+  "summary": "Open translation models for 33 languages.",
+  "capabilities": [
+   "1.8B, 7B and 30B-A3B sizes"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Runway Aleph 2.0",
+  "lab": "others",
+  "maker": "Runway",
+  "date": "2026-05-21",
+  "access": "closed",
+  "makes": [
+   "video"
+  ],
+  "tier": 2,
+  "summary": "Edit one frame and the whole clip follows.",
+  "capabilities": [
+   "Up to 30 seconds at 1080p"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "ElevenLabs Music v2",
+  "lab": "others",
+  "maker": "ElevenLabs",
+  "date": "2026-05-26",
+  "access": "closed",
+  "makes": [
+   "audio"
+  ],
+  "tier": 3,
+  "summary": "Better vocals and arrangements.",
+  "capabilities": [
+   "Prompts or composition plans"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Liquid AI LFM2.5-8B-A1B",
+  "lab": "others",
+  "maker": "Liquid AI",
+  "date": "2026-05-28",
+  "access": "open-weights",
+  "license": "LFM Open License v1.0",
+  "makes": [
+   "text"
+  ],
+  "tier": 3,
+  "summary": "On-device reasoning model for calling tools.",
+  "capabilities": [
+   "8.3B total, 1.5B active"
+  ],
+  "context": "128K",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "StepFun Step 3.7 Flash",
+  "lab": "others",
+  "maker": "StepFun",
+  "date": "2026-05-29",
+  "access": "open-source",
+  "license": "Apache 2.0",
+  "makes": [
+   "text",
+   "code"
+  ],
+  "tier": 2,
+  "summary": "Adds sight to Step 3.5 Flash.",
+  "capabilities": [
+   "198B total, about 11B active",
+   "Three reasoning levels"
+  ],
+  "context": "256K",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "NVIDIA Cosmos 3",
+  "lab": "others",
+  "maker": "NVIDIA",
+  "date": "2026-05-31",
+  "access": "open-source",
+  "license": "OpenMDW 1.1",
+  "makes": [
+   "video",
+   "image"
+  ],
+  "tier": 2,
+  "summary": "Open world models for robots and other physical AI.",
+  "capabilities": [
+   "Nano 16B and Super 64B",
+   "Video, images, sound and robot actions"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Microsoft MAI-Thinking-1",
+  "lab": "others",
+  "maker": "Microsoft",
+  "date": "2026-06-02",
+  "access": "closed",
+  "makes": [
+   "text",
+   "code"
+  ],
+  "tier": 2,
+  "summary": "Microsoft's own flagship reasoning model, trained from scratch.",
+  "capabilities": [
+   "About 1T total, 35B active",
+   "No distillation from other labs' models"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Microsoft MAI-Code-1-Flash",
+  "lab": "others",
+  "maker": "Microsoft",
+  "date": "2026-06-02",
+  "access": "closed",
+  "makes": [
+   "code"
+  ],
+  "tier": 3,
+  "summary": "Small coding model for GitHub Copilot.",
+  "capabilities": [
+   "5B active parameters"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Microsoft MAI-Image-2.5 and Flash",
+  "lab": "others",
+  "maker": "Microsoft",
+  "date": "2026-06-02",
+  "access": "closed",
+  "makes": [
+   "image"
+  ],
+  "tier": 3,
+  "summary": "Image editing that keeps faces the same, now in PowerPoint.",
+  "capabilities": [
+   "Precise local edits"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Microsoft MAI-Voice-2",
+  "lab": "others",
+  "maker": "Microsoft",
+  "date": "2026-06-02",
+  "access": "closed",
+  "makes": [
+   "audio"
+  ],
+  "tier": 3,
+  "summary": "Speech in 15 languages, with emotion tags.",
+  "capabilities": [
+   "Copies a voice from 5 to 60 seconds, with consent"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Microsoft Aion 1.0 Instruct",
+  "lab": "others",
+  "maker": "Microsoft",
+  "date": "2026-06-02",
+  "access": "open-source",
+  "license": "MIT",
+  "makes": [
+   "text"
+  ],
+  "tier": 3,
+  "summary": "Small model that runs on Windows PCs; weights followed on Nov 19.",
+  "capabilities": [
+   "2.3B",
+   "Replaces Phi Silica"
+  ],
+  "context": "32K",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Ideogram 4.0",
+  "lab": "others",
+  "maker": "Ideogram",
+  "date": "2026-06-03",
+  "access": "open-weights",
+  "license": "Ideogram Non-Commercial Model Agreement",
+  "makes": [
+   "image"
+  ],
+  "tier": 2,
+  "summary": "Ideogram's first open model.",
+  "capabilities": [
+   "9.3B",
+   "Commercial use needs a licence"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Apple Foundation Models 3",
+  "lab": "others",
+  "maker": "Apple",
+  "date": "2026-06-08",
+  "access": "closed",
+  "makes": [
+   "text",
+   "image"
+  ],
+  "tier": 1,
+  "summary": "The models behind Apple Intelligence, built with Google, from phone to cloud.",
+  "capabilities": [
+   "On device: 3B Core and 20B Core Advanced",
+   "In the cloud: Cloud, Cloud Pro and an image model",
+   "Runs on Private Cloud Compute"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
  },
  {
   "name": "Cohere North Mini Code",
@@ -3150,34 +6137,113 @@ export const MODELS: Model[] = [
   "makes": [
    "code"
   ],
-  "access": "open-weights",
-  "license": "Licence not confirmed",
+  "access": "open-source",
+  "license": "Apache 2.0",
   "tier": 3,
-  "summary": "30B coding model with 3B active, Apache 2.0.",
+  "summary": "Small open coding agent that runs on local hardware.",
   "capabilities": [
-   "Runs on a laptop"
+   "30B total, 3B active",
+   "64K output tokens"
   ],
-  "source": "Release trackers",
-  "checked": "trackers"
+  "context": "256K",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Luma Ray3.2",
+  "lab": "others",
+  "maker": "Luma AI",
+  "date": "2026-06-09",
+  "access": "closed",
+  "makes": [
+   "video"
+  ],
+  "tier": 2,
+  "summary": "Video you direct frame by frame.",
+  "capabilities": [
+   "Up to 16 keyframes",
+   "HDR and EXR output"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
  },
  {
   "name": "NVIDIA Nemotron 3 Ultra",
   "lab": "others",
   "maker": "NVIDIA",
-  "date": "2026-06-15",
-  "monthOnly": true,
+  "date": "2026-06-04",
   "makes": [
    "text"
   ],
-  "access": "open-weights",
-  "license": "NVIDIA Nemotron Open Model License",
+  "access": "open-source",
+  "license": "OpenMDW 1.1",
   "tier": 2,
-  "summary": "550B open model, alongside Cosmos 3.",
+  "summary": "NVIDIA's largest open Nemotron, at 550B.",
   "capabilities": [
-   "Open weights"
+   "550B total, 55B active",
+   "Complex agent work"
   ],
-  "source": "Release trackers",
-  "checked": "trackers"
+  "context": "1M",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Baidu Unlimited-OCR",
+  "lab": "others",
+  "maker": "Baidu",
+  "date": "2026-06-22",
+  "access": "open-source",
+  "license": "MIT",
+  "makes": [
+   "text"
+  ],
+  "tier": 3,
+  "summary": "Open model that reads long documents in one go.",
+  "capabilities": [
+   "Second version on Oct 27"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Meituan LongCat-2.0",
+  "lab": "others",
+  "maker": "Meituan",
+  "date": "2026-06-30",
+  "access": "open-source",
+  "license": "MIT",
+  "makes": [
+   "text",
+   "code"
+  ],
+  "tier": 2,
+  "summary": "1.6T open model trained entirely on AI ASICs, not GPUs.",
+  "capabilities": [
+   "1.6T total, about 48B active"
+  ],
+  "context": "1M",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Tencent Hy3",
+  "lab": "others",
+  "maker": "Tencent",
+  "date": "2026-07-06",
+  "access": "open-source",
+  "license": "Apache 2.0",
+  "makes": [
+   "text",
+   "code"
+  ],
+  "tier": 2,
+  "summary": "Full open release, better at reasoning and agent work.",
+  "capabilities": [
+   "295B total, 21B active"
+  ],
+  "context": "256K",
+  "source": "theaiengineering.com",
+  "checked": "reference"
  },
  {
   "name": "Thinking Machines Inkling",
@@ -3198,6 +6264,24 @@ export const MODELS: Model[] = [
   "checked": "trackers"
  },
  {
+  "name": "NVIDIA Nemotron 3 Embed",
+  "lab": "others",
+  "maker": "NVIDIA",
+  "date": "2026-07-16",
+  "access": "open-source",
+  "license": "OpenMDW 1.1",
+  "makes": [
+   "text"
+  ],
+  "tier": 3,
+  "summary": "Open multilingual search embeddings.",
+  "capabilities": [
+   "1B and 8B sizes"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
   "name": "FLUX 3",
   "lab": "others",
   "maker": "Black Forest Labs",
@@ -3216,6 +6300,60 @@ export const MODELS: Model[] = [
   "checked": "trackers"
  },
  {
+  "name": "Midjourney V8.2",
+  "lab": "others",
+  "maker": "Midjourney",
+  "date": "2026-07-24",
+  "access": "closed",
+  "makes": [
+   "image"
+  ],
+  "tier": 2,
+  "summary": "Bolder images and fewer bad ones.",
+  "capabilities": [
+   "Edit model followed on Aug 27"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Thinking Machines Inkling-Small",
+  "lab": "others",
+  "maker": "Thinking Machines",
+  "date": "2026-07-30",
+  "access": "open-source",
+  "license": "Apache 2.0",
+  "makes": [
+   "text"
+  ],
+  "tier": 2,
+  "summary": "Smaller open Inkling that takes text, images and audio.",
+  "capabilities": [
+   "276B total, 12B active"
+  ],
+  "context": "1M",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Microsoft MAI-Image-2.6",
+  "lab": "others",
+  "maker": "Microsoft",
+  "date": "2026-08-10",
+  "access": "closed",
+  "makes": [
+   "image"
+  ],
+  "tier": 3,
+  "summary": "Stronger text, portraits and product shots.",
+  "capabilities": [
+   "Several reference images",
+   "Web grounding"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
   "name": "LTX-2.5",
   "lab": "others",
   "maker": "Lightricks",
@@ -3224,32 +6362,676 @@ export const MODELS: Model[] = [
    "video"
   ],
   "access": "open-weights",
-  "license": "Licence not confirmed",
+  "license": "LTX-2.x Community License",
   "tier": 3,
-  "summary": "Open video model up to 4K.",
+  "summary": "Open video model that keeps characters and voices across shots.",
   "capabilities": [
-   "4K video"
+   "Several shots in one go",
+   "EXR output"
   ],
-  "source": "Release trackers",
-  "checked": "trackers"
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Microsoft MAI-Code-1.1-Flash",
+  "lab": "others",
+  "maker": "Microsoft",
+  "date": "2026-08-11",
+  "access": "closed",
+  "makes": [
+   "code"
+  ],
+  "tier": 3,
+  "summary": "Copilot coding model that spends fewer tokens per task.",
+  "capabilities": [
+   "Command line and .NET",
+   "Local version from Oct 7"
+  ],
+  "context": "256K",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "NVIDIA Nemotron 3.5 Lightning",
+  "lab": "others",
+  "maker": "NVIDIA",
+  "date": "2026-08-11",
+  "access": "open-source",
+  "license": "OpenMDW 1.1",
+  "makes": [
+   "text"
+  ],
+  "tier": 3,
+  "summary": "Fast open model with a 1M context.",
+  "capabilities": [
+   "30B total, 3B active"
+  ],
+  "context": "1M",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Pika Audio",
+  "lab": "others",
+  "maker": "Pika",
+  "date": "2026-08-14",
+  "access": "closed",
+  "makes": [
+   "audio"
+  ],
+  "tier": 3,
+  "summary": "Pika's first audio models: speech, music, effects and soundtracks.",
+  "capabilities": [
+   "Copies a voice from a few seconds",
+   "Scores a whole video"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "IBM Granite 4.2",
+  "lab": "others",
+  "maker": "IBM",
+  "date": "2026-08-25",
+  "access": "open-source",
+  "license": "Apache 2.0",
+  "makes": [
+   "text",
+   "code"
+  ],
+  "tier": 3,
+  "summary": "First Granite that thinks step by step.",
+  "capabilities": [
+   "3B, 8B and 30B",
+   "Extends to 512K tokens"
+  ],
+  "context": "128K",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Tencent Hy4 preview",
+  "lab": "others",
+  "maker": "Tencent",
+  "date": "2026-08-28",
+  "access": "open-source",
+  "license": "Apache 2.0",
+  "makes": [
+   "text",
+   "code"
+  ],
+  "tier": 2,
+  "summary": "Early open version of the 770B flagship.",
+  "capabilities": [
+   "770B total, 49B active",
+   "Long software projects"
+  ],
+  "context": "1M",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Microsoft MAI-Transcribe-2",
+  "lab": "others",
+  "maker": "Microsoft",
+  "date": "2026-09-03",
+  "access": "closed",
+  "makes": [
+   "audio"
+  ],
+  "tier": 3,
+  "summary": "Transcription in 60 languages with speaker labels.",
+  "capabilities": [
+   "Word timestamps",
+   "Keyword hints"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "MBZUAI K2 Horizon",
+  "lab": "others",
+  "maker": "MBZUAI",
+  "date": "2026-09-03",
+  "access": "open-source",
+  "license": "Apache 2.0",
+  "makes": [
+   "text",
+   "code"
+  ],
+  "tier": 2,
+  "summary": "Six fully open models, with data and code.",
+  "capabilities": [
+   "0.9B to 375B",
+   "Largest: 375B total, 23B active"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Tencent AuK",
+  "lab": "others",
+  "maker": "Tencent",
+  "date": "2026-09-09",
+  "access": "open-source",
+  "license": "MIT",
+  "makes": [
+   "audio"
+  ],
+  "tier": 3,
+  "summary": "Open model that makes and edits speech.",
+  "capabilities": [
+   "1.5B",
+   "Faster AuK-Flash version"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Suno v6",
+  "lab": "others",
+  "maker": "Suno",
+  "date": "2026-09-09",
+  "access": "closed",
+  "makes": [
+   "audio"
+  ],
+  "tier": 2,
+  "summary": "New music models made with Warner, BMG and Believe.",
+  "capabilities": [
+   "Up to 8 minutes at once",
+   "Free v6-mini"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "ElevenLabs Music v2.5",
+  "lab": "others",
+  "maker": "ElevenLabs",
+  "date": "2026-09-11",
+  "access": "closed",
+  "makes": [
+   "audio"
+  ],
+  "tier": 3,
+  "summary": "More layered songs and natural instruments.",
+  "capabilities": [
+   "Default in ElevenMusic"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "StepFun StepAudio 3",
+  "lab": "others",
+  "maker": "StepFun",
+  "date": "2026-09-15",
+  "access": "closed",
+  "makes": [
+   "audio"
+  ],
+  "tier": 3,
+  "summary": "Five audio models, from live chat to music.",
+  "capabilities": [
+   "Realtime, ASR, TTS, Gen and Music"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "TypeSafe AI Jev",
+  "lab": "others",
+  "maker": "TypeSafe AI",
+  "date": "2026-09-15",
+  "access": "closed",
+  "makes": [
+   "text"
+  ],
+  "tier": 3,
+  "summary": "Returns typed answers with a confidence score, not prose.",
+  "capabilities": [
+   "70 to 500 ms"
+  ],
+  "price": "$0.042 / free",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "StepFun Step 5 Preview",
+  "lab": "others",
+  "maker": "StepFun",
+  "date": "2026-09-20",
+  "access": "open-weights",
+  "license": "StepFun Model License 1.0",
+  "makes": [
+   "text",
+   "code"
+  ],
+  "tier": 2,
+  "summary": "Agent model strong in finance; weights followed on Oct 15.",
+  "capabilities": [
+   "600B total, 27B active",
+   "Text, image and video input"
+  ],
+  "context": "1M",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Tencent Hy Image 3.5 preview",
+  "lab": "others",
+  "maker": "Tencent",
+  "date": "2026-09-22",
+  "access": "closed",
+  "makes": [
+   "image"
+  ],
+  "tier": 3,
+  "summary": "Better text, layout and consistent edits.",
+  "capabilities": [
+   "Up to 2K",
+   "Five reference images"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Xiaomi MiMo-V2.6 Pro and Flash",
+  "lab": "others",
+  "maker": "Xiaomi",
+  "date": "2026-09-22",
+  "access": "open-source",
+  "license": "MIT",
+  "makes": [
+   "text",
+   "code"
+  ],
+  "tier": 2,
+  "summary": "Open models trained with far more reinforcement learning.",
+  "capabilities": [
+   "Text, image, video and audio input",
+   "Pro: 1.02T total, 42B active",
+   "Flash: 309B total, 15B active"
+  ],
+  "context": "1M",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Black Forest Labs FLUX 3 Action",
+  "lab": "others",
+  "maker": "Black Forest Labs",
+  "date": "2026-09-23",
+  "access": "open-weights",
+  "license": "FLUX Kommunity License",
+  "makes": [
+   "video"
+  ],
+  "tier": 3,
+  "summary": "Open model that predicts robot moves along with video.",
+  "capabilities": [
+   "7B"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Recraft V4.1 Flash",
+  "lab": "others",
+  "maker": "Recraft",
+  "date": "2026-09-23",
+  "access": "closed",
+  "makes": [
+   "image"
+  ],
+  "tier": 3,
+  "summary": "An image in about 1.3 seconds.",
+  "capabilities": [
+   "Photos, portraits and concepts"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "ElevenLabs Eleven v4 and v4 Turbo",
+  "lab": "others",
+  "maker": "ElevenLabs",
+  "date": "2026-09-28",
+  "access": "closed",
+  "makes": [
+   "audio"
+  ],
+  "tier": 2,
+  "summary": "Its most emotive speech model, with a fast version for agents.",
+  "capabilities": [
+   "90+ languages",
+   "Turbo answers in about 100 ms"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Cohere Embed 5",
+  "lab": "others",
+  "maker": "Cohere",
+  "date": "2026-09-30",
+  "access": "closed",
+  "makes": [
+   "text"
+  ],
+  "tier": 3,
+  "summary": "Search embeddings for documents full of charts and pictures.",
+  "capabilities": [
+   "Pro and Fast versions"
+  ],
+  "context": "128K",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Ideogram 4.5",
+  "lab": "others",
+  "maker": "Ideogram",
+  "date": "2026-09-30",
+  "access": "closed",
+  "makes": [
+   "image"
+  ],
+  "tier": 3,
+  "summary": "Edits only what you ask, again and again.",
+  "capabilities": [
+   "Native 2K",
+   "Rewrites text in place"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Microsoft MAI-Voice-2.1 and Flash",
+  "lab": "others",
+  "maker": "Microsoft",
+  "date": "2026-10-01",
+  "access": "closed",
+  "makes": [
+   "audio"
+  ],
+  "tier": 3,
+  "summary": "Speech for live voice agents in 23 languages.",
+  "capabilities": [
+   "Released with a streaming transcriber"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Black Forest Labs FLUX 3 Image",
+  "lab": "others",
+  "maker": "Black Forest Labs",
+  "date": "2026-10-01",
+  "access": "closed",
+  "makes": [
+   "image"
+  ],
+  "tier": 2,
+  "summary": "One prompt to make or edit images, up to 4K.",
+  "capabilities": [
+   "Boxes set the layout",
+   "Ten reference images"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
  },
  {
   "name": "Reflection Beam",
   "lab": "others",
   "maker": "Reflection AI",
-  "date": "2026-10-05",
+  "date": "2026-10-16",
   "makes": [
    "text"
   ],
-  "access": "open-weights",
-  "license": "Licence not confirmed",
+  "access": "open-source",
+  "license": "Apache 2.0",
   "tier": 2,
-  "summary": "501B open model, Apache 2.0.",
+  "summary": "Reflection's first open model, for coding and long agent work.",
   "capabilities": [
-   "Weights Oct 16"
+   "501B total, 23B active",
+   "Speculative decoding drafter included"
   ],
-  "source": "Release trackers",
+  "context": "1M",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Amazon Nova 2.5 Sonic",
+  "lab": "others",
+  "maker": "Amazon",
+  "date": "2026-10-05",
+  "access": "closed",
+  "makes": [
+   "audio"
+  ],
+  "tier": 3,
+  "summary": "Voice agent model on Bedrock.",
+  "capabilities": [
+   "Seven languages",
+   "Tool calls while talking"
+  ],
+  "context": "256K",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Liquid AI LFM2.5-24B-A2B",
+  "lab": "others",
+  "maker": "Liquid AI",
+  "date": "2026-10-13",
+  "access": "open-weights",
+  "license": "LFM Open License v1.0",
+  "makes": [
+   "text"
+  ],
+  "tier": 3,
+  "summary": "Largest LFM2.5, trained inside agent apps.",
+  "capabilities": [
+   "24B total, 2.45B active"
+  ],
+  "context": "128K",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "NVIDIA Nemotron 3.5 Super VL and Bolt",
+  "lab": "others",
+  "maker": "NVIDIA",
+  "date": "2026-10-15",
+  "access": "open-source",
+  "license": "OpenMDW 1.1",
+  "makes": [
+   "text"
+  ],
+  "tier": 2,
+  "summary": "Open 120B model with vision, plus Bolt, squeezed into 24GB.",
+  "capabilities": [
+   "Super VL: 120B total, 12B active",
+   "Bolt: 74B total, 9B active"
+  ],
+  "context": "1M",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Black Forest Labs FLUX 3 Image Klein",
+  "lab": "others",
+  "maker": "Black Forest Labs",
+  "date": "2026-10-15",
+  "access": "open-weights",
+  "license": "FLUX Kommunity License",
+  "makes": [
+   "image"
+  ],
+  "tier": 3,
+  "summary": "Open version of FLUX 3 Image that runs in 8GB.",
+  "capabilities": [
+   "5.6B",
+   "Up to 4K"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "MBZUAI Jais 3",
+  "lab": "others",
+  "maker": "MBZUAI",
+  "date": "2026-10-15",
+  "access": "open-source",
+  "license": "Apache 2.0",
+  "makes": [
+   "text"
+  ],
+  "tier": 3,
+  "summary": "Open Arabic-first models.",
+  "capabilities": [
+   "0.9B to 375B",
+   "Dialects and Arabizi"
+  ],
+  "context": "512K",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Inception Mercury 3",
+  "lab": "others",
+  "maker": "Inception",
+  "date": "2026-10-19",
+  "access": "closed",
+  "makes": [
+   "text",
+   "code"
+  ],
+  "tier": 3,
+  "summary": "Writes by diffusion, many words at once, instead of one by one.",
+  "capabilities": [
+   "Diffusion language model"
+  ],
+  "price": "$0.20 / $0.70",
+  "context": "1M",
+  "source": "promptzone.com",
   "checked": "trackers"
+ },
+ {
+  "name": "ElevenLabs Eleven Realtime v1",
+  "lab": "others",
+  "maker": "ElevenLabs",
+  "date": "2026-10-20",
+  "access": "closed",
+  "makes": [
+   "audio"
+  ],
+  "tier": 3,
+  "summary": "Ready-made voice agents in two sizes.",
+  "capabilities": [
+   "90+ languages",
+   "Works with OpenAI Realtime events"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Tencent Hy-Nomas",
+  "lab": "others",
+  "maker": "Tencent",
+  "date": "2026-10-21",
+  "access": "open-source",
+  "license": "Apache 2.0",
+  "makes": [
+   "video"
+  ],
+  "tier": 3,
+  "summary": "Open model for video worlds you steer with text or a camera.",
+  "capabilities": [
+   "Runs on one RTX 4090"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Liquid AI LFM3",
+  "lab": "others",
+  "maker": "Liquid AI",
+  "date": "2026-10-27",
+  "access": "open-weights",
+  "license": "LFM Open License v1.0",
+  "makes": [
+   "text",
+   "audio"
+  ],
+  "tier": 2,
+  "summary": "New small open family, with one model that sees, hears and speaks.",
+  "capabilities": [
+   "Text, vision, audio and omni models",
+   "About 2B each"
+  ],
+  "context": "256K",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "NVIDIA Nemotron 3.5 Transcribe",
+  "lab": "others",
+  "maker": "NVIDIA",
+  "date": "2026-10-28",
+  "access": "open-source",
+  "license": "OpenMDW 1.1",
+  "makes": [
+   "audio"
+  ],
+  "tier": 3,
+  "summary": "Open transcription for recordings up to an hour.",
+  "capabilities": [
+   "40 languages",
+   "34B total, 4.3B active"
+  ],
+  "context": "64K",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "ElevenLabs SFX v3",
+  "lab": "others",
+  "maker": "ElevenLabs",
+  "date": "2026-10-29",
+  "access": "closed",
+  "makes": [
+   "audio"
+  ],
+  "tier": 3,
+  "summary": "Sound effects that follow longer prompts.",
+  "capabilities": [
+   "Seamless loops"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Pika H3 Flex",
+  "lab": "others",
+  "maker": "Pika",
+  "date": "2026-10-29",
+  "access": "open-weights",
+  "license": "MiniMax H3 Community License Agreement",
+  "makes": [
+   "video"
+  ],
+  "tier": 3,
+  "summary": "Open model that makes video with stereo sound.",
+  "capabilities": [
+   "Up to 15 seconds",
+   "Up to 12 references",
+   "Built on MiniMax H3"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
  },
  {
   "name": "Meituan LongCat-2.5",
@@ -3369,6 +7151,86 @@ export const MODELS: Model[] = [
   "checked": "official"
  },
  {
+  "name": "Nous Research Arete-27B",
+  "lab": "others",
+  "maker": "Nous Research",
+  "date": "2026-11-06",
+  "access": "open-source",
+  "license": "Apache 2.0",
+  "makes": [
+   "text"
+  ],
+  "tier": 3,
+  "summary": "Qwen3.8-27B retrained to refuse less on political topics.",
+  "capabilities": [
+   "27B",
+   "Training data published"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "ElevenLabs Scribe v3 and v3 Live",
+  "lab": "others",
+  "maker": "ElevenLabs",
+  "date": "2026-11-10",
+  "access": "closed",
+  "makes": [
+   "audio"
+  ],
+  "tier": 2,
+  "summary": "27% fewer word errors than Scribe v2, by its own test.",
+  "capabilities": [
+   "102 languages",
+   "Live version tells speakers apart"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "MBZUAI PAN 2",
+  "lab": "others",
+  "maker": "MBZUAI",
+  "date": "2026-11-10",
+  "access": "open-source",
+  "license": "Apache 2.0",
+  "makes": [
+   "video"
+  ],
+  "tier": 3,
+  "summary": "Open world model that shows what an action would lead to.",
+  "capabilities": [
+   "29B",
+   "Up to 20 seconds"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Runway Praxis-1",
+  "lab": "others",
+  "maker": "Runway",
+  "date": "2026-11-11",
+  "access": "open-source",
+  "license": "Apache 2.0",
+  "makes": [
+   "video"
+  ],
+  "tier": 3,
+  "summary": "Open model that turns video knowledge into robot moves.",
+  "capabilities": [
+   "27B"
+  ],
+  "scores": [
+   [
+    "RoboLab-120 success",
+    "46.2%"
+   ]
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
   "name": "Thinking Machines Inkling 2 Small",
   "lab": "others",
   "maker": "Thinking Machines",
@@ -3409,6 +7271,25 @@ export const MODELS: Model[] = [
   "checked": "official"
  },
  {
+  "name": "Tencent MovieRoll",
+  "lab": "others",
+  "maker": "Tencent",
+  "date": "2026-11-16",
+  "access": "open-weights",
+  "license": "Tencent Hunyuan Community License Agreement",
+  "makes": [
+   "video"
+  ],
+  "tier": 3,
+  "summary": "Open method for long videos that hold their quality.",
+  "capabilities": [
+   "480p",
+   "Built on HunyuanVideo 1.5"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
   "name": "Microsoft MAI Image 2.7 Flash",
   "lab": "others",
   "maker": "Microsoft",
@@ -3444,6 +7325,25 @@ export const MODELS: Model[] = [
   ],
   "source": "microsoft.ai",
   "checked": "official"
+ },
+ {
+  "name": "Microsoft MAI-Realtime-1",
+  "lab": "others",
+  "maker": "Microsoft",
+  "date": "2026-11-17",
+  "access": "closed",
+  "makes": [
+   "audio"
+  ],
+  "tier": 2,
+  "summary": "Microsoft's first speech-to-speech model.",
+  "capabilities": [
+   "Handles interruptions",
+   "Calls a stronger model when needed",
+   "Limited preview"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
  },
  {
   "name": "Tencent Hy4 flash open weights",
@@ -3555,6 +7455,25 @@ export const MODELS: Model[] = [
   "checked": "official"
  },
  {
+  "name": "Sarvam-105B-1711",
+  "lab": "others",
+  "maker": "Sarvam AI",
+  "date": "2026-11-22",
+  "access": "open-source",
+  "license": "Apache 2.0",
+  "makes": [
+   "text"
+  ],
+  "tier": 3,
+  "summary": "Follows instructions and calls tools better than the first 105B.",
+  "capabilities": [
+   "105B total, 10.3B active",
+   "Runs on one workstation GPU"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
   "name": "Baidu ERNIE 5.5 Flash Preview",
   "lab": "others",
   "maker": "Baidu",
@@ -3610,8 +7529,18 @@ export const MODELS: Model[] = [
    "Agentic coding",
    "RL on top of Kimi K3"
   ],
-  "source": "Release trackers",
-  "checked": "trackers"
+  "scores": [
+   [
+    "FrontierCode 2.0",
+    "41.3"
+   ],
+   [
+    "Terminal-Bench 4.1",
+    "50.0"
+   ]
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
  },
  {
   "name": "NVIDIA Nemotron-Labs-Image",
@@ -3630,6 +7559,42 @@ export const MODELS: Model[] = [
   ],
   "source": "Release trackers",
   "checked": "trackers"
+ },
+ {
+  "name": "Tencent Hy-MT3",
+  "lab": "others",
+  "maker": "Tencent",
+  "date": "2026-11-24",
+  "access": "open-source",
+  "license": "Apache 2.0",
+  "makes": [
+   "text"
+  ],
+  "tier": 3,
+  "summary": "Open translation models, now for 102 languages.",
+  "capabilities": [
+   "1.8B, 7B and 30B-A3B sizes",
+   "Game and image translation"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Midjourney Niji 8",
+  "lab": "others",
+  "maker": "Midjourney",
+  "date": "2026-11-24",
+  "access": "closed",
+  "makes": [
+   "image"
+  ],
+  "tier": 3,
+  "summary": "Fastest Niji, good enough for simple comic pages.",
+  "capabilities": [
+   "Keeps a character from one or two images"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
  },
  {
   "name": "Sber GigaChat 4",
@@ -3673,6 +7638,43 @@ export const MODELS: Model[] = [
   "checked": "reference"
  },
  {
+  "name": "Tencent Hy3D 3.6",
+  "lab": "others",
+  "maker": "Tencent",
+  "date": "2026-11-30",
+  "access": "closed",
+  "makes": [
+   "image"
+  ],
+  "tier": 3,
+  "summary": "Detailed 3D assets from text or images.",
+  "capabilities": [
+   "Realistic materials",
+   "Cleaner surfaces"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "IBM Granite Vision 5.0 and Docling V2",
+  "lab": "others",
+  "maker": "IBM",
+  "date": "2026-11-30",
+  "access": "open-source",
+  "license": "Apache 2.0",
+  "makes": [
+   "text"
+  ],
+  "tier": 3,
+  "summary": "Open readers for charts, tables, forms and pages.",
+  "capabilities": [
+   "Vision 4B",
+   "Docling 500M and 2B"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
   "name": "Amazon Ergo",
   "lab": "others",
   "maker": "Amazon",
@@ -3702,12 +7704,46 @@ export const MODELS: Model[] = [
    "text"
   ],
   "tier": 3,
-  "summary": "Step model update.",
+  "summary": "Agent flagship that uses about 38% fewer tokens than its preview.",
   "capabilities": [
-   "Reasoning"
+   "Text, image and video input",
+   "Five effort levels",
+   "64K output tokens"
   ],
-  "source": "Release trackers",
-  "checked": "trackers"
+  "scores": [
+   [
+    "AA Intelligence Index (StepFun's figure)",
+    "40"
+   ]
+  ],
+  "price": "$1.00 / $2.70",
+  "context": "1M",
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Ai2 MolmoWeb 2",
+  "lab": "others",
+  "maker": "Ai2",
+  "date": "2026-12-02",
+  "access": "open-source",
+  "license": "Apache 2.0",
+  "makes": [
+   "text"
+  ],
+  "tier": 3,
+  "summary": "Web agent with reinforcement learning added.",
+  "capabilities": [
+   "4B, 9B and 27B sizes"
+  ],
+  "scores": [
+   [
+    "Odysseys (27B)",
+    "46.0%"
+   ]
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
  },
  {
   "name": "Ai2 Molmo 3",
@@ -3751,6 +7787,54 @@ export const MODELS: Model[] = [
   "checked": "official"
  },
  {
+  "name": "Microsoft MAI-Transcribe-2.5",
+  "lab": "others",
+  "maker": "Microsoft",
+  "date": "2026-12-03",
+  "access": "closed",
+  "makes": [
+   "audio"
+  ],
+  "tier": 3,
+  "summary": "Writes up an hour of audio in under six seconds, by Microsoft's figures.",
+  "capabilities": [
+   "65 languages"
+  ],
+  "scores": [
+   [
+    "FLEURS word error rate",
+    "4.5%"
+   ]
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "Cohere Transcribe 2 and Nano",
+  "lab": "others",
+  "maker": "Cohere",
+  "date": "2026-12-07",
+  "access": "open-source",
+  "license": "Apache 2.0",
+  "makes": [
+   "audio"
+  ],
+  "tier": 3,
+  "summary": "Open speech to text with word timestamps.",
+  "capabilities": [
+   "14 languages",
+   "2B and 450M sizes"
+  ],
+  "scores": [
+   [
+    "English word error rate",
+    "4.39%"
+   ]
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
   "name": "Black Forest Labs FLUX 3.1 Video",
   "lab": "others",
   "maker": "Black Forest Labs",
@@ -3787,6 +7871,46 @@ export const MODELS: Model[] = [
   ],
   "source": "Release trackers",
   "checked": "trackers"
+ },
+ {
+  "name": "Ideogram 4.6 Dev",
+  "lab": "others",
+  "maker": "Ideogram",
+  "date": "2026-12-09",
+  "access": "open-weights",
+  "license": "Ideogram 4.6 Non-Commercial Model Agreement",
+  "makes": [
+   "image"
+  ],
+  "tier": 3,
+  "summary": "Open weights of Ideogram 4.6.",
+  "capabilities": [
+   "9.3B",
+   "Fits a 24GB GPU"
+  ],
+  "source": "theaiengineering.com",
+  "checked": "reference"
+ },
+ {
+  "name": "NVIDIA Nemotron 3.5 Decision",
+  "lab": "others",
+  "maker": "NVIDIA",
+  "date": "2026-12-15",
+  "access": "open-source",
+  "license": "OpenMDW 1.1",
+  "makes": [
+   "text"
+  ],
+  "tier": 3,
+  "summary": "Open 8B model that makes quick choices for AI agents.",
+  "capabilities": [
+   "Picks models and tools",
+   "Reviews actions before they run",
+   "Returns probabilities"
+  ],
+  "context": "128K",
+  "source": "Hugging Face card",
+  "checked": "official"
  },
  {
   "name": "Perplexity Hydra 1 Flash",

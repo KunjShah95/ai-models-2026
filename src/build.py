@@ -115,7 +115,8 @@ FAQ = [
     ('How reliable is this data?',
      f"Each release says how it was checked: {check_n['official']} at the official page or model card, "
      f"{check_n['reference']} from a reference article, and {check_n['trackers']} from release trackers only. "
-     'Scores are as the labs reported them.'),
+     'Scores are as the labs reported them. '
+     'Many dates, licences and sizes come from the release records of The AI Engineering (theaiengineering.com/releases), used under CC BY 4.0.'),
 ]
 
 # ---------- shared page shell ----------
@@ -200,7 +201,7 @@ h2{font:800 clamp(30px,4vw,40px)/1 "Big Shoulders Display","Arial Narrow",sans-s
 .jump{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}.jump a{display:block;min-height:44px;padding:10px 14px;border-radius:8px;background:var(--soft);font-weight:700;text-decoration:none}.jump a:hover{background:var(--ink);color:var(--bg)}
 .cue{margin:0}.cue>div{display:grid;grid-template-columns:120px 1fr;gap:20px;padding:22px 0;border-top:1px solid var(--line);align-items:baseline}.cue dt{font:900 48px/1 "Big Shoulders Display","Arial Narrow",sans-serif}.cue dd{margin:0;font-size:18px;max-width:60ch}
 .pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:64px}.pager a{display:block;padding:20px 22px;border-radius:14px;background:var(--surface);box-shadow:0 0 0 1px var(--line);text-decoration:none;font:800 26px/1.1 "Big Shoulders Display","Arial Narrow",sans-serif}.pager a:hover{background:var(--soft)}.pager small{display:block;margin-bottom:6px;font:500 14px Overpass,sans-serif;color:var(--muted)}.pager a:last-child:not(:first-child){text-align:right}
-footer{margin-top:96px;padding:28px 0 0;border-top:1px solid var(--line);font-size:15px;color:var(--muted);overflow:hidden}footer .wrap{display:flex;flex-wrap:wrap;gap:4px 22px}footer a{padding:8px 0;font-weight:700;color:var(--ink)}footer p{flex:1 0 100%;max-width:70ch}
+footer{margin-top:96px;padding:28px 0 0;border-top:1px solid var(--line);font-size:15px;color:var(--muted);overflow:hidden}footer .wrap{display:flex;flex-wrap:wrap;gap:4px 22px}footer a{padding:8px 0;font-weight:700;color:var(--ink)}footer p a{padding:0;font-weight:400;color:inherit;text-decoration:underline}footer p{flex:1 0 100%;max-width:70ch}
 .track{display:grid;gap:7px;margin:36px 0 0;transform:skewX(-45deg);transform-origin:0 100%;margin-left:-60px;margin-right:-60px}.track i{height:9px;background:var(--l)}
 @media (max-width:820px){.two{display:block}.faq{columns:1}}
 @media (max-width:600px){.wrap{padding:0 16px}header.site .home span{display:none}header.site nav a{padding:0 11px}.board{--cw:min(9.4vw,40px);padding:16px 14px;width:100%}.board,.sign{margin-top:92px}.sign{padding:22px 24px 24px;width:100%}
@@ -302,7 +303,7 @@ def page(path, title, desc, body, schemas=(), crumbs=None, hero=''):
 </main>
 <footer><div class="wrap">
 <a href="/#map">Open the map</a><a href="/models/">All {N} releases</a><a href="/data/models.json">Data (JSON)</a><a href="/data/models.csv">Data (CSV)</a><a href="/llms.txt">llms.txt</a>
-<p>Data covers January 1 to December 24, 2026, last updated {UPDATED:%B} {UPDATED.day}, {UPDATED.year}. Each release says how its details were checked. MIT licence.</p>
+<p>Data covers January 1 to December 24, 2026, last updated {UPDATED:%B} {UPDATED.day}, {UPDATED.year}. Each release says how its details were checked. MIT licence. Many entries adapt release records from <a href="https://theaiengineering.com/releases">The AI Engineering</a>, under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 </div><div class="track" aria-hidden="true">{TRACK}</div></footer>
 </body>
 </html>
@@ -475,6 +476,7 @@ fields = ['name', 'maker_name', 'lab', 'date', 'monthOnly', 'access', 'license',
 clean = [{('maker' if f == 'maker_name' else f): m.get(f) for f in fields} | {'url': f"{SITE}/models/{m['slug']}/"} for m in by_date]
 (dist / 'data').mkdir(exist_ok=True)
 (dist / 'data' / 'models.json').write_text(json.dumps({'title': 'AI model releases of 2026', 'source': SITE, 'license': 'MIT',
+                                                       'credits': 'Entries whose source is theaiengineering.com adapt release records from The AI Engineering (https://theaiengineering.com/releases), CC BY 4.0.',
                                                        'coverage': '2026-01-01 to 2026-12-24', 'updated': UPDATED.isoformat(), 'count': N, 'models': clean}, indent=1, ensure_ascii=False), encoding='utf-8')
 buf = io.StringIO()
 w = csv.writer(buf)

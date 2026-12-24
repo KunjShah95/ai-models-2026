@@ -1,10 +1,10 @@
 # Every AI model released in 2026, on one map
 
-An interactive 3D map of AI model releases from January 1 to December 24, 2026, drawn as a metro system: one line per lab, one stop per model. Built with **React 19 + TypeScript** on top of **Three.js**, bundled by **Vite**.
+An interactive 3D map of AI model releases from January 1 to December 24, 2026, drawn as a metro system: one line per lab, one stop per model, and a yard of parallel tracks for the smaller labs. Built with **React 19 + TypeScript** on top of **Three.js**, bundled by **Vite**.
 
 - **An opening in a metro hall**: the lab lines are set into a terrazzo floor drawn by a WebGL 2 shader, and a split-flap departures board carries the headline and the newest releases. It shows once per visit, and links to something specific skip it
 - **Four views**: a flat **Map** (the default), the **3D ride**, the **Year ring** and the **List**. The first three morph into each other
-- **198 releases from 46 labs**, each marked closed (132), open weights (29) or open source (37), with its licence
+- **415 releases from 62 labs**, each marked closed (242), open weights (59) or open source (114), with its licence
 - Filters for lab, what the model makes, access and how each release was checked, plus fuzzy search
 - The list opens with the year at a glance (busiest months, most active labs, how many you can download, what they make); every part of it filters the list
 - A station card for every stop: summary, capabilities, reported scores, price, context, licence, source and verification
@@ -72,3 +72,5 @@ The site is published at `https://modelsrelease2026.kkshah2005.workers.dev`. To 
 ## Licence
 
 MIT. See `LICENSE`.
+
+Entries in `src/data.js` whose source is `theaiengineering.com` adapt the release records of [The AI Engineering](https://theaiengineering.com/releases), used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Their summaries were rewritten and some releases merged.
