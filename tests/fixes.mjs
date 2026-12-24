@@ -1,4 +1,4 @@
-// Links, going idle, and the list when WebGL is missing.
+// Links, going idle, and the map and list when WebGL is missing.
 import { check, launch, open, sleep } from './page.mjs';
 const b = await launch();
 const pressed = (p, v) => p.getAttribute(`[data-view=${v}]`, 'aria-pressed');
@@ -22,8 +22,10 @@ async function idle() {
 }
 async function noWebgl() {
   const c = await launch(false);
-  const p = await open(c, '', { ready: false }); await p.waitForSelector('#list', { timeout: 30000 });
-  check('without WebGL the list opens', await p.textContent('#list'), (t) => t.includes('Kimi K3'));
+  const p = await open(c, '', { ready: false }); await p.waitForSelector('.lmap', { timeout: 30000 });
+  check('without WebGL the map still works', await p.locator('.stop').count(), (n) => n > 400);
+  await p.click('[data-view=list]'); await p.waitForSelector('#list');
+  check('and the list opens', await p.textContent('#list'), (t) => t.includes('Kimi K3'));
   await sleep(1500);
   check('and no opening is in the way', await p.locator('#stage').count(), 0);
   await c.close();

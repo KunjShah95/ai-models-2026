@@ -1,9 +1,10 @@
 # Every AI model released in 2026, on one map
 
-An interactive 3D map of AI model releases from January 1 to December 24, 2026, drawn as a metro system: one line per lab, one stop per model, and a yard of parallel tracks for the smaller labs. Built with **React 19 + TypeScript** on top of **Three.js**, bundled by **Vite**.
+An interactive map of AI model releases from January 1 to December 24, 2026, drawn as a metro system: one line per lab, one stop per model, flat or in 3D. Built with **React 19 + TypeScript** on top of **Three.js**, bundled by **Vite**.
 
 - **An opening in a metro hall**: the lab lines are set into a terrazzo floor drawn by a WebGL 2 shader, and a split-flap departures board carries the headline and the newest releases. It shows once per visit, and links to something specific skip it
-- **Four views**: a flat **Map** (the default), the **3D ride**, the **Year ring** and the **List**. The first three morph into each other
+- **A map you can read**: one level line per lab, with lab names and months always in sight. **Big releases** fits the whole year across the screen; **Every release** gives all 415 stops a name and a date, and no name ever covers another. Click a lab to see only its line, or a month to jump there
+- **Four views**: the **Map** (the default), the **3D ride**, the **Year ring** and the **List**
 - **415 releases from 62 labs**, each marked closed (242), open weights (59) or open source (114), with its licence
 - Filters for lab, what the model makes, access and how each release was checked, plus fuzzy search
 - The list opens with the year at a glance (busiest months, most active labs, how many you can download, what they make); every part of it filters the list
@@ -17,7 +18,7 @@ An interactive 3D map of AI model releases from January 1 to December 24, 2026, 
 - **Compare** up to three models side by side
 - Saved and followed items stay in the browser (localStorage); nothing is sent anywhere
 - Keyboard shortcuts: `/` or `⌘K` search, `F` filters, `B` what's new, `S` save, `C` compare, arrows step, `1` to `4` views, Space plays, Esc closes
-- If WebGL or the Three.js CDN is unavailable, the page falls back to the full list
+- The map and the list need no WebGL, so they work even if it or the Three.js CDN is unavailable
 
 ## The film
 

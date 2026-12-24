@@ -10,7 +10,7 @@ const SHORT: Record<string, string> = { text: 'Text', code: 'Code', image: 'Imag
 export function MapKey({ store }: { store: Store }) {
   useStore(store);
   const u = store.ui;
-  if (!u.keyOpen || u.film || u.listOpen || u.panelOpen || u.no3d) return null;
+  if (!u.keyOpen || u.film || u.listOpen || u.panelOpen || u.view === 'map') return null;
   return (
     <section className="mapkey" aria-label="How to read this">
       <ul>

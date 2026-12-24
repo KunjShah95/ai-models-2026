@@ -73,7 +73,6 @@ export function ListPanel({ store }: { store: Store }) {
   return (
     <div id="list" className="lscroll" aria-label="All releases as a list" role="region" tabIndex={0}>
       <div className="lwrap">
-        {store.ui.no3d && <p className="note">The 3D map cannot run in this browser, so here is the full list.</p>}
         <Year store={store} />
         {!months.length && (
           <div className="lempty">

@@ -37,7 +37,7 @@ function ViewTabs({ store }: { store: Store }) {
           id={k === 'list' ? 'listBtn' : undefined}
           title={tip}
           aria-pressed={now === k}
-          disabled={store.ui.no3d && k !== 'list'}
+          disabled={store.ui.no3d && (k === 'ride' || k === 'ring')}
           onClick={() => {
             store.setListOpen(k === 'list');
             if (k !== 'list') store.setView(k as View);

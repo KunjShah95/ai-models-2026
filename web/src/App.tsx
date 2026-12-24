@@ -13,6 +13,7 @@ import { ViewControls } from './components/ViewControls';
 import { StationSign } from './components/StationSign';
 import { Latest } from './components/Latest';
 import { StageBar } from './components/StageBar';
+import { LineMap } from './components/LineMap';
 import { MapKey } from './components/MapKey';
 import { Board } from './components/Board';
 import { Palette } from './components/Palette';
@@ -49,9 +50,9 @@ export default function App() {
       // Station labels are drawn on canvas: redraw them once the signage face has arrived.
       document.fonts?.load('700 20px Overpass').then((f) => f.length && scene?.retheme()).catch(() => {});
     } catch (err) {
-      // No WebGL, or the Three.js CDN did not load: the year is still fully readable as a list.
+      // No WebGL, or the Three.js CDN did not load: the map and the list work without it.
       console.error(err);
-      store.patchUI({ no3d: true, ready: true, listOpen: true, stage: false });
+      store.patchUI({ no3d: true, ready: true, stage: false, view: 'map' });
     }
     if (location.hash.length > 1) store.readHash(false);
     addEventListener('hashchange', onHash);
@@ -100,11 +101,12 @@ export default function App() {
   }, []);
 
   return (
-    <div id="app" ref={app} className={store.ui.stage ? 'staged' : ''}>
+    <div id="app" ref={app} className={(store.ui.stage ? 'staged' : '') + (store.mapShown() ? ' mapping' : '')}>
       <canvas id="gl" ref={canvas} aria-hidden="true" />
 
       <div className="shell" inert={store.ui.stage}>
       <Header store={store} />
+      {store.mapShown() && <LineMap store={store} />}
       <StageBar store={store} />
       <FiltersPanel store={store} />
       <ListPanel store={store} />

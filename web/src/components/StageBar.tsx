@@ -3,6 +3,7 @@ import { pick, type Store } from '../lib/store';
 import { useStore } from '../lib/store';
 import { ACCESS, ACCESS_KEYS, LABS, MAKES, MONTHS, RELEASES, VER, VER_KEYS, labColor } from '../lib/models';
 import { IconClose, IconFilter, IconKey } from './Icons';
+import { MapDepth } from './LineMap';
 
 interface Token { id: string; label: string; mark?: ReactNode; off: () => void }
 
@@ -47,7 +48,7 @@ export function StageBar({ store }: { store: Store }) {
             <button className="clear" onClick={() => store.resetFilters()} aria-label="Clear all filters">Clear all</button>
           </div>
         )}
-        {!store.ui.listOpen && !store.ui.keyOpen && (
+        {store.mapShown() ? <MapDepth store={store} /> : !store.ui.listOpen && !store.ui.keyOpen && (
           <button className="fbtn keybtn" id="keyBtn" onClick={() => store.setKeyOpen(true)}><IconKey /><span>How to read this</span></button>
         )}
       </div>
