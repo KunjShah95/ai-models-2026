@@ -7,8 +7,8 @@ Twenty twenty-six. One year of AI.
 Every lab is a line. Every release is a stop.
 
 3
-00:00:11,640 --> 00:00:12,700
-Let's ride.
+00:00:07,900 --> 00:00:12,670
+A hundred and thirty-one releases, from twenty-seven labs. Let's ride.
 
 4
 00:00:13,100 --> 00:00:15,840
@@ -27,20 +27,20 @@ July. Inkling, then Kimi K3. Two open models, two days.
 September third. GPT-6 Astra.
 
 8
-00:00:35,750 --> 00:00:36,790
-The busiest month.
+00:00:33,100 --> 00:00:36,790
+November. Eighteen releases. The busiest month.
 
 9
-00:00:37,010 --> 00:00:40,700
-Pull back, and the year becomes a map. Fourteen lines.
+00:00:37,010 --> 00:00:44,220
+Pull back, and the year becomes a map. Fourteen lines. Twenty-seven labs. A hundred and thirty-one stops.
 
 10
 00:00:44,900 --> 00:00:49,180
 Bend it, and it becomes a clock. The year runs clockwise from the top.
 
 11
-00:00:50,700 --> 00:00:53,480
-Models you can download: sixteen in the first half.
+00:00:50,700 --> 00:00:54,980
+Models you can download: sixteen in the first half. Twenty-six in the second.
 
 12
 00:00:55,900 --> 00:01:00,090
